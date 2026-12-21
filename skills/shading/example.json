@@ -1,0 +1,8 @@
+{
+  "stage": "shading",
+  "inputId": "<host.inputId>",
+  "target": "shop/wall",
+  "params": {
+    "color": "#B793D0"
+  }
+}

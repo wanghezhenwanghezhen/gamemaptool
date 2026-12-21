@@ -1,0 +1,8 @@
+{
+  "stage": "post",
+  "inputId": "<host.inputId>",
+  "params": {
+    "style": "cinema",
+    "exposure": 0.2
+  }
+}

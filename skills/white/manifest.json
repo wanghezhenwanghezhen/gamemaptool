@@ -1,0 +1,16 @@
+{
+  "schema": "gamemaptool/1",
+  "stage": "white",
+  "version": "0.1.0",
+  "provider": "white",
+  "entry": "src/pipeline.mjs",
+  "input": "相同字节的地图快照和经宿主确认的 intake 摘要",
+  "output": "scene.glb、平面与轴测图、四项分析、缺项和版本清单",
+  "workflow": [
+    "references/classification.md",
+    "references/massing.md"
+  ],
+  "scope": "map",
+  "receipt": "candidate",
+  "authority": "host"
+}

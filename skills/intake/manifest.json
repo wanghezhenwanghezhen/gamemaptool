@@ -1,0 +1,16 @@
+{
+  "schema": "gamemaptool/1",
+  "stage": "intake",
+  "version": "0.1.0",
+  "provider": "intake",
+  "entry": "src/pipeline.mjs",
+  "input": "地图单位、地块 ID、来源、版本和可核实的事实。原始地图先由 sourceFromMap 生成 source/1",
+  "output": "intake.json 与 inputSha256、建筑数量、来源记录",
+  "workflow": [
+    "references/order.md",
+    "references/research.md"
+  ],
+  "scope": "map",
+  "receipt": "candidate",
+  "authority": "host"
+}

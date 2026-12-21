@@ -1,0 +1,8 @@
+{
+  "stage": "geometry",
+  "inputId": "<host.inputId>",
+  "target": "shop/wall",
+  "params": {
+    "height": 1.05
+  }
+}

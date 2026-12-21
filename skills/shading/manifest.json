@@ -1,0 +1,16 @@
+{
+  "schema": "gamemaptool/1",
+  "stage": "shading",
+  "version": "0.1.0",
+  "provider": "studio",
+  "entry": "src/scene.mjs",
+  "input": "已核准的静态单材质部件。显式指定目标，不能仅凭检测框或建筑名称选面",
+  "output": "目标材质副本、sRGB 十六进制颜色、粗糙度和金属度读回及回退配方",
+  "workflow": [
+    "references/sheets.md",
+    "references/review.md"
+  ],
+  "scope": "part",
+  "receipt": "candidate",
+  "authority": "host"
+}

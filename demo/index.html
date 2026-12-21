@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Map Tool · 工序试验台</title><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script></head>
+<body><header><b>◩　Game Map Tool</b><span>工序试验台　 /　 0.1</span></header>
+<main><section><div class="bar"><strong id="modelName">门廊样件</strong><button id="shop">载入门廊</button><label class="pick">导入 GLB<input id="file" type="file" accept=".glb"></label><button id="undo">还原</button></div>
+<div id="viewport"></div><div class="bar"><span id="caption">左键旋转 · 滚轮缩放</span><button id="save">保存配方</button></div>
+<output id="msg" role="status">正在启动 Three.js…</output></section>
+<aside><h1>选择工序</h1><nav id="steps"></nav>
+<div id="roster" hidden><p id="names"></p><label><input type="checkbox" id="yes"> 确认此版建筑名单</label></div>
+<div id="edit"><label>可编辑部件<select id="part"></select></label><div id="controls"></div></div>
+<button id="apply">运行所选工序</button>
+<h2>通过技能链接调用</h2><textarea id="prompt" aria-label="技能链接和说明" rows="4" spellcheck="false"></textarea>
+<p>链接指定工序。试验台使用上方参数，仅接受已登记链接。自然语言由接入方解析。</p>
+<button id="link">按链接和当前参数运行</button>
+<details open><summary>执行回执</summary><pre id="receipt">等待运行</pre></details>
+</aside></main><script type="module" src="app.mjs"></script></body></html>

@@ -1,0 +1,16 @@
+{
+  "schema": "gamemaptool/1",
+  "stage": "geometry",
+  "version": "0.1.0",
+  "provider": "studio",
+  "entry": "src/scene.mjs",
+  "input": "静态内嵌 GLB，持久地块和成员标识、单材质活动槽、在宿主授权范围内的部件",
+  "output": "几何候选、原件引用、变换后本地包围盒和回退配方",
+  "workflow": [
+    "references/massing.md",
+    "references/sheets.md"
+  ],
+  "scope": "part",
+  "receipt": "candidate",
+  "authority": "host"
+}

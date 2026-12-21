@@ -1,0 +1,16 @@
+{
+  "name": "gamemaptool",
+  "version": "0.1.0",
+  "description": "Five reproducible building map skills with one host router",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": true,
+  "engines": {"node": ">=22.13"},
+  "scripts": {
+    "sync": "node tools/sync.mjs",
+    "test": "node --test test/*.test.mjs",
+    "start": "node tools/serve.mjs",
+    "demo": "node tools/demo.mjs"
+  },
+  "dependencies": {"three": "0.160.1", "@resvg/resvg-js": "2.6.2"}
+}
