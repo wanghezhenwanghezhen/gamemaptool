@@ -1,17 +1,25 @@
 import {address,execute} from './router.mjs';
 // Resolve semantic IDs from the loaded GLB. Mesh indices are local lookup keys only.
-export function indexParts(gltf,{previewMass=false}={}){
+export function partAddress({parcelId,instanceId,assetId,partId,surfaceId}){
+  if(typeof surfaceId!=='string'||!surfaceId.trim()||surfaceId.length>220)throw Error('Missing surface ID');
+  return [address(parcelId,instanceId),address(assetId,partId),encodeURIComponent(surfaceId)].join('/');
+}
+export function indexParts(gltf,{previewMass=false,massKeys=new Set()}={}){
   const parts=new Map(),excluded=[];
   const {json,associations}=gltf.parser;
   gltf.scene.traverse(o=>{
     if(!o.isMesh)return;
     let parcel,instance,asset,locked=false;
     for(let n=o;n;n=n.parent){
+      const meta=n.userData;
+      locked ||= [[parcel,meta.parcelId],[instance,meta.instanceId],[asset,meta.assetId]]
+        .some(([a,b])=>a!=null&&b!=null&&a!==b);
       parcel??=n.userData.parcelId;instance??=n.userData.instanceId;asset??=n.userData.assetId;
       locked ||= Boolean(n.userData.protected);
     }
     const assoc=associations.get(o);
     const ex=json.meshes[assoc?.meshes]?.primitives[assoc?.primitives??0]?.extras??{};
+    parcel??=ex.parcelId;
     const part=ex.partId??o.userData.partId;
     const member=part??ex.memberId;
     if(!parcel||!member){excluded.push(o.name);return;}
@@ -21,11 +29,15 @@ export function indexParts(gltf,{previewMass=false}={}){
     const conflict=[[ex.instanceId,instance],[ex.assetId,asset],[ex.partId,o.userData.partId],
       [ex.surfaceId,o.userData.surfaceId],[ex.role,o.userData.role],[ex.parcelId,parcel]]
       .some(([a,b])=>a!=null&&b!=null&&a!==b);
-    const key=complete?[address(parcel,ex.instanceId??instance),address(ex.assetId??asset,member),encodeURIComponent(surface)].join('/'):address(parcel,member);
+    const key=complete?partAddress({parcelId:parcel,instanceId:ex.instanceId??instance,assetId:ex.assetId??asset,partId:part,surfaceId:surface}):address(parcel,member);
     if(parts.has(key))throw Error('Ambiguous part ID '+key);
     const role=ex.role??o.userData.role;
+    // Never downgrade incomplete modern IDs to demo addresses.
+    const legacy=previewMass&&role==='building'&&ex.memberId&&!part&&!surface&&!instance&&!asset&&!ex.instanceId&&!ex.assetId;
+    const shell=surface==='shell'&&(role!=='building'||!massKeys.has(key));
+    const glass=[ex.materialIntent,o.userData.materialIntent].some(x=>typeof x==='string'&&/glass|glazing|玻璃/i.test(x));
     parts.set(key,{mesh:o,role,protected:!!(o.isSkinnedMesh||o.isInstancedMesh||o.morphTargetInfluences||
-      ex.protected||locked||conflict||(!previewMass&&!complete)||o.material?.userData?.protected||Array.isArray(o.material)||!o.material?.isMeshStandardMaterial||
+      ex.protected||locked||conflict||(!legacy&&!complete)||shell||glass||o.material?.alphaTest>0||o.material?.userData?.protected||Array.isArray(o.material)||!o.material?.isMeshStandardMaterial||
       o.material.transparent||o.material.transmission>0||!['building','wall','facade','main-wall'].includes(role))});
   });
   return {parts,excluded};

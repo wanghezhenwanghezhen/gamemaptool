@@ -1,7 +1,7 @@
 {
   "schema": "gamemaptool/1",
   "stage": "shading",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "provider": "studio",
   "entry": "src/scene.mjs",
   "input": "已核准的静态单材质部件。显式指定目标，不能仅凭检测框或建筑名称选面",

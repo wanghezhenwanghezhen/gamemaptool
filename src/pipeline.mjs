@@ -3,6 +3,7 @@ import {pathToFileURL} from 'node:url';
 import {readFile,writeFile,mkdir,mkdtemp} from 'node:fs/promises';
 import {verify,root,runtime,revision,sha,lock} from '../tools/sync.mjs';
 import {execute} from './router.mjs';
+export {openCity} from './city.mjs';
 const load=rel=>import(pathToFileURL(join(runtime,rel)));
 export const example=join(runtime,'white/examples/source.json');
 export async function sourceFromMap({format,input,calibration,mapId,floorHeight,out}){
@@ -15,7 +16,7 @@ export async function openMap({source=example,output=join(root,'runs'),...extra}
   if(Object.keys(extra).length)throw Error('Only source and output are accepted. Use the matching paired pipeline for pre-existing handoffs.');
   const bytes=await readFile(source),inputId=sha(bytes);
   const snapshot=JSON.parse(bytes);
-  if(snapshot.layout?.game?.cityDesign!==undefined||snapshot.schema!=='map-edit-assist.source/1')
+  if(snapshot.layout?.game?.policy==='city'||snapshot.layout?.game?.cityDesign!==undefined||snapshot.schema!=='map-edit-assist.source/1')
     throw Error('Unsupported source. City planning requires its matching paired pipeline. Keep the original intake and review records.');
   await verify();
   const {sourceIntake}=await load('intake/src/production-cards.js');

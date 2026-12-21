@@ -1,7 +1,7 @@
 export const stages=Object.freeze(['intake','white','geometry','shading','post']);
 export const styles=Object.freeze(['none','party','painted','anime','artisan','cinema','cel','pop','watercolor']);
 const base='https://github.com/wanghezhenwanghezhen/gamemaptool/blob/';
-export const release='v0.1.1';
+export const release='v0.2.0';
 export function skillURL(stage,ref=release){
   if(!stages.includes(stage))throw Error('Unknown skill');
   return base+ref+'/skills/'+stage+'/SKILL.md';
@@ -24,7 +24,7 @@ export function resolveSkill(req,host={}){
     if(typeof req.prompt!=='string'||req.prompt.length>6000)throw Error('Invalid prompt');
     const links=req.prompt.match(/https?:\/\/[^\s<>"，。、；）]+/g)||[];
     if(links.length!==1)throw Error('Expected exactly one registered link');
-    const refs=[release,'main'];
+    const refs=[release,'main','v0.1.1'];
     if(/^[a-f0-9]{40}$/.test(host.approvedCommit??''))refs.push(host.approvedCommit);
     const found=stages.find(s=>refs.some(v=>skillURL(s,v)===links[0]));
     if(!found||stage&&found!==stage)throw Error('Unregistered or conflicting link');

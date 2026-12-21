@@ -1,7 +1,7 @@
 {
   "schema": "gamemaptool/1",
   "stage": "post",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "provider": "studio",
   "entry": "src/scene.mjs",
   "input": "场景、相机、WebGL 渲染器，深度效果另需可采样深度。生产图须先完成景观二审",

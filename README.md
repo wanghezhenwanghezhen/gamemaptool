@@ -1,6 +1,6 @@
 # GameMapTool
 
-地图规划和建筑美术的五个可调用工序。平台按钮和对话中的技能链接使用同一个解析器、同一个宿主任务和同一种回执。可以直接合入源码。0.1.1 是本地试用版本，内含门廊样件和两栋建筑的公开白模示例。
+地图规划和建筑美术的五个可调用工序。平台按钮和对话中的技能链接使用同一个解析器、同一个宿主任务和同一种回执。可以直接合入源码。0.2.0 支持独立的城市配对入口，内含门廊样件和两栋建筑的公开白模示例。
 
 0.1.1 修正铺地裁切。按选定起点排整砖，末端允许单块裁砖。尾块过短时由最后两块分摊，校验整段长度和砖缝。以前的试验版本请使用原标签复现。
 
@@ -22,15 +22,15 @@ npm start
 
 | 工序 | 可复制到对话框的技能地址 | 宿主动作 |
 |---|---|---|
-| 地图数据导入 | [intake](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.1/skills/intake/SKILL.md) | sourceFromMap、openMap、名单 |
-| 白模分析 | [white](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.1/skills/white/SKILL.md) | 确认名单后生成 GLB、平面图和四份分析 |
-| 几何编辑 | [geometry](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.1/skills/geometry/SKILL.md) | 部件三轴缩放、五类独立候选形体 |
-| 着色 | [shading](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.1/skills/shading/SKILL.md) | 固有色、粗糙度、金属度和恢复 |
-| 后处理 | [post](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.1/skills/post/SKILL.md) | 九种画风含原始、曝光、色调与景深 |
+| 地图数据导入 | [intake](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.2.0/skills/intake/SKILL.md) | sourceFromMap、openMap、名单 |
+| 白模分析 | [white](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.2.0/skills/white/SKILL.md) | 确认名单后生成 GLB、平面图和四份分析 |
+| 几何编辑 | [geometry](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.2.0/skills/geometry/SKILL.md) | 部件三轴缩放、五类独立候选形体 |
+| 着色 | [shading](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.2.0/skills/shading/SKILL.md) | 固有色、粗糙度、金属度和恢复 |
+| 后处理 | [post](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.2.0/skills/post/SKILL.md) | 九种画风含原始、曝光、色调与景深 |
 
 示例提示词
 
-> https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.1/skills/shading/SKILL.md 只把选中主墙改为 #B793D0，保留门窗、屋面和地面。返回变动部件与恢复方式。
+> https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.2.0/skills/shading/SKILL.md 只把选中主墙改为 #B793D0，保留门窗、屋面和地面。返回变动部件与恢复方式。
 
 试验台能从链接选中工序和识别一个明确的十六进制颜色，其余参数由控件给出。完整语义理解由接入平台调用自己的模型。普通聊天只能阅读其可访问的内容。复制链接不会安装软件、注册授权或自动获取用户文件。
 
@@ -53,7 +53,7 @@ const result = await map.dispatch({prompt:skillURL('white'), inputId:map.inputId
 console.log(result.result.reports, map.folder)
 ~~~
 
-地图输入支持已校准的 map-edit-assist.source/1 快照。原始 OSM 或带标定的底图另需 Python 及上游 [GIS 依赖](https://github.com/wanghezhenwanghezhen/map-data-import/blob/fb327b991275d11bc8848cf3f0dce706f43deef2/scripts/requirements.txt)，建议放入独立虚拟环境，用 MAP_IMPORT_PYTHON 指定解释器。可运行 node tools/osm.mjs 复验公开样例。参见 [src/pipeline.mjs](src/pipeline.mjs)。预制配对工单、城市专项设计单和未支持的修订会被拒绝。应返回产生该工单的同版本工具继续，保留原配对与审核结果。
+地图输入支持已校准的 map-edit-assist.source/1 快照。原始 OSM 或带标定的底图另需 Python 及上游 [GIS 依赖](https://github.com/wanghezhenwanghezhen/map-data-import/blob/fb327b991275d11bc8848cf3f0dce706f43deef2/scripts/requirements.txt)，建议放入独立虚拟环境，用 MAP_IMPORT_PYTHON 指定解释器。可运行 node tools/osm.mjs 复验公开样例。参见 [src/pipeline.mjs](src/pipeline.mjs)。常规 openMap 拒绝城市专项和预制配对。已有配对的城市走下文 openCity，缺少配对时返回产生工单的同版本工具补齐。
 
 ## Three.js 适配与限制
 
@@ -68,3 +68,29 @@ console.log(result.result.reports, map.folder)
 总流程采用 [map-production-workflow](https://github.com/wanghezhenwanghezhen/map-production-workflow) 的工序说明。导入和白模用 [map-data-import](https://github.com/wanghezhenwanghezhen/map-data-import) 和 [map-white-model](https://github.com/wanghezhenwanghezhen/map-white-model) 的公开 1.3.0 源码。总流程库自己的 1.2.0 工单脚本保留原版，本项目不混跑两套脚本。画风来自 [three-env-art-studio](https://github.com/wanghezhenwanghezhen/three-env-art-studio) 的指定提交。sync 对原始字节计算 SHA-256，不接受经过换行转换的副本。离线准备可用 node tools/sync.mjs /path/to/verified-files，目录结构应与锁中的四个键及其路径一致。
 
 本仓原创代码采用 [Apache-2.0](LICENSE)。上游内容、依赖包与外部数据遵循各自的许可和使用条件。本仓不重新许可外部作品。仅供本机开发验证的静态服务不能直接作为多用户生产服务。
+
+## 城市规划的配对入口
+
+openMap 继续使用锁定的常规工具。已有规划请走 [openCity](src/city.mjs)，由可信宿主提供本地配对程序。此仓库不含待审规划引擎或城市资产，常规示例无需它。安装包及其依赖要由部署方独立核对。锁文件中的公开白模版本无法替代配对程序。
+
+~~~js
+import {openCity} from './src/pipeline.mjs';
+import {indexParts,partAddress} from './src/scene.mjs';
+async function inspect({directory,output,pairSha256,whiteRunner,confirmRoster,parseGlb,approvedRows}) {
+  const city = await openCity({directory,output,pairSha256,whiteRunner});
+  const inputId = city.inputId;
+  const list = await city.dispatch({stage:'intake',inputId});
+  if (!await confirmRoster(list)) return;
+  city.approveRoster(inputId);
+  const white = await city.dispatch({stage:'white',inputId});
+  const gltf = await parseGlb(await city.glb());
+  const rows = await approvedRows(white);
+  const parts = indexParts(gltf,{massKeys:new Set(rows.map(partAddress))});
+  return {white,parts,folder:city.folder};
+}
+~~~
+
+- city-pair.json 使用 city-pair/1，含 mapId、revision 和 files。files 按文件名记录 source.json、intake.json、planning.json、locations.json、roster.json 原始字节的 SHA-256。宿主单独提供可信的配对摘要，提示词没有路径、执行或审批权限。
+- whiteRunner({input,intake,out}) 须消费原配对并在新目录生成 draft 清单、scene.glb、city-checks.json 和 white-identity.json。程序会核对输入与输出指纹、规划摘要、身份表和版本。见 [合同测试](test/city.test.mjs)。无制作单或多个版本混用时先回原工具补齐。
+- 每个部件按地块、实例、资产、部件和表面寻址。white-identity/2 的 scope 为 massing。交给 openScene 时，以回读模型摘要为 inputId，用相同版本的许可列表分别限制几何和着色。shell 是设计体块外壳。保护、透明、玻璃、身份冲突仍优先禁止修改。
+- 宿主仅在单独预演时设置 previewOnly 为 true。预演不能调用确认方法，结果保留 pending。正式任务另起新目录并确认名单。审核记录和修改写回由平台负责。此前的 v0.1.1 链接仍可解析为当前工序，复现旧实现请使用原标签。
