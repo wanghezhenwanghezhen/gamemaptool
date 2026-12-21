@@ -11,9 +11,9 @@ const sample=await readFile(example),inputId=sha(sample);
 const resources=new Map();
 const add=async (url,file)=>resources.set(url,await readFile(file));
 for(const f of ['index.html','app.mjs','style.css'])await add('/'+f,join(root,'demo',f));
-for(const f of ['router.mjs','scene.mjs'])await add('/src/'+f,join(root,'src',f));
+for(const f of ['router.mjs','scene.mjs','landmark.mjs','surfaces.mjs'])await add('/src/'+f,join(root,'src',f));
 for(const f of Object.keys(lock.studio.files))await add('/studio/'+f.split('/').pop(),join(runtime,'studio',f));
-for(const f of ['build/three.module.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/controls/OrbitControls.js','examples/jsm/utils/BufferGeometryUtils.js'])
+for(const f of ['build/three.module.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/controls/OrbitControls.js','examples/jsm/utils/BufferGeometryUtils.js','examples/jsm/geometries/RoundedBoxGeometry.js'])
   await add('/three/'+f,join(root,'node_modules/three',f));
 resources.set('/meta',Buffer.from(JSON.stringify({inputId,revision,names:JSON.parse(sample).parcels.map(p=>p.name)})));
 const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.html':'text/html','':'application/json'};
@@ -21,7 +21,7 @@ let busy=false,model;
 const server=http.createServer(async(req,res)=>{
   const send=(code,data,type='application/json')=>{
     res.writeHead(code,{'content-type':type,'cache-control':'no-store','X-Content-Type-Options':'nosniff',
-      'Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"});
+      'Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; connect-src 'self' blob:; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"});
     res.end(Buffer.isBuffer(data)?data:JSON.stringify(data));
   };
   if(req.headers.host!==host+':'+port)return send(403,{error:'Host'});
