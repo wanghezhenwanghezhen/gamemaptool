@@ -3,6 +3,21 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {previewPlan} from '../src/layout.mjs';
 import {indexParts} from '../src/scene.mjs';
+test('paving starts with whole units, cuts only at the finishing edge in either direction',()=>{
+  for(const direction of ['forward','reverse']){
+    for(const [limit,count,end] of [[5.09,10,[]],[5.35,10,[.25]],[5.21,9,[.305,.305]],[.62,0,[.305,.305]]]){
+      const spec={id:'path',family:'maps',limit,candidate:{width:.5,pitch:.51,count,end,direction}};
+      const p=previewPlan(T,spec);
+      const widths=p.boxes.map(row=>row[1]);
+      assert.deepEqual(widths,[...Array(count).fill(.5),...end]);
+      const spans=p.boxes.map(([x,w])=>[x,x+w]).sort((a,b)=>a[0]-b[0]);
+      assert.ok(Math.abs(spans[0][0])<1e-6&&Math.abs(spans.at(-1)[1]-limit)<1e-6);
+      spans.slice(1).forEach(([x],i)=>assert.ok(Math.abs(x-spans[i][1]-.01)<1e-6));
+      p.dispose();
+      assert.throws(()=>previewPlan(T,{...spec,limit:limit+.005}),/close/);
+    }
+  }
+});
 test('partial GLB identities stay read-only, inherited protection survives',()=>{
   const scene=new T.Group(),mesh=new T.Mesh(new T.BoxGeometry(),new T.MeshStandardMaterial());
   scene.userData.parcelId='ground';scene.add(mesh);

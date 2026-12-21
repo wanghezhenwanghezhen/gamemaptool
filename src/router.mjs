@@ -1,7 +1,7 @@
 export const stages=Object.freeze(['intake','white','geometry','shading','post']);
 export const styles=Object.freeze(['none','party','painted','anime','artisan','cinema','cel','pop','watercolor']);
 const base='https://github.com/wanghezhenwanghezhen/gamemaptool/blob/';
-export const release='v0.1.0';
+export const release='v0.1.1';
 export function skillURL(stage,ref=release){
   if(!stages.includes(stage))throw Error('Unknown skill');
   return base+ref+'/skills/'+stage+'/SKILL.md';

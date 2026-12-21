@@ -4,18 +4,23 @@ export function previewPlan(T,{id,family,candidate:c,limit,blocked=[],height=.1,
   const positive=x=>Number.isFinite(x)&&x>0;
   if(!id||![height,depth,limit].every(positive))throw Error('Require a measured extent');
   const boxes=[];
-  if(c.count!==undefined&&(!Number.isInteger(c.count)||c.count<1||c.count>2048))throw Error('Invalid count');
+  const cuts=family==='maps'?(c.end??[]):[];
+  if(!Array.isArray(cuts)||cuts.length>2||cuts.some(w=>!positive(w)||w>c.width+1e-6))throw Error('Invalid end cuts');
+  const minimum=cuts.length===2?0:1;
+  if(c.count!==undefined&&(!Number.isInteger(c.count)||c.count<minimum||c.count>2048))throw Error('Invalid count');
   if(family==='landmarks')boxes.push([0,c.width,depth,'detail-envelope']);
   else if(family==='residential')boxes.push([0,limit,c.extension,'balcony']);
   else if(['shops','decoration','maps'].includes(family)){
-    if(!c.count||!positive(c.width))throw Error('No valid modules');
+    if(!Number.isInteger(c.count)||!positive(c.width))throw Error('No valid modules');
+    if(c.direction!==undefined&&!['forward','reverse'].includes(c.direction))throw Error('Invalid direction');
     const gap=family==='shops'?0:c.pitch-c.width;
     if(!Number.isFinite(gap)||gap<0)throw Error('Invalid pitch');
     const widths=Array(c.count).fill(c.width);
-    if(family==='maps'&&c.end?.length){
-      if(c.end.length!==2)throw Error('Invalid cut pair');
-      widths.unshift(c.end[0]);widths.push(c.end[1]);
-    }
+    // Preserve the measured start edge. Only the last two pavers may share a short cut.
+    widths.push(...cuts);
+    if(family==='maps'&&c.end!==undefined&&
+      Math.abs(widths.reduce((a,b)=>a+b,0)+(widths.length-1)*gap-limit)>1e-6)
+      throw Error('Paving plan does not close');
     let start=0;
     for(const w of widths){
       const x=c.direction==='reverse'?limit-start-w:start;

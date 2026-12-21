@@ -1,6 +1,8 @@
 # GameMapTool
 
-地图规划和建筑美术的五个可调用工序。平台按钮和对话中的技能链接使用同一个解析器、同一个宿主任务和同一种回执。可以直接合入源码。0.1.0 是本地试用版本，内含门廊样件和两栋建筑的公开白模示例。
+地图规划和建筑美术的五个可调用工序。平台按钮和对话中的技能链接使用同一个解析器、同一个宿主任务和同一种回执。可以直接合入源码。0.1.1 是本地试用版本，内含门廊样件和两栋建筑的公开白模示例。
+
+0.1.1 修正铺地裁切。按选定起点排整砖，末端允许单块裁砖。尾块过短时由最后两块分摊，校验整段长度和砖缝。以前的试验版本请使用原标签复现。
 
 ## 快速开始
 
@@ -20,15 +22,15 @@ npm start
 
 | 工序 | 可复制到对话框的技能地址 | 宿主动作 |
 |---|---|---|
-| 地图数据导入 | [intake](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.0/skills/intake/SKILL.md) | sourceFromMap、openMap、名单 |
-| 白模分析 | [white](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.0/skills/white/SKILL.md) | 确认名单后生成 GLB、平面图和四份分析 |
-| 几何编辑 | [geometry](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.0/skills/geometry/SKILL.md) | 部件三轴缩放、五类独立候选形体 |
-| 着色 | [shading](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.0/skills/shading/SKILL.md) | 固有色、粗糙度、金属度和恢复 |
-| 后处理 | [post](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.0/skills/post/SKILL.md) | 九种画风含原始、曝光、色调与景深 |
+| 地图数据导入 | [intake](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.1/skills/intake/SKILL.md) | sourceFromMap、openMap、名单 |
+| 白模分析 | [white](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.1/skills/white/SKILL.md) | 确认名单后生成 GLB、平面图和四份分析 |
+| 几何编辑 | [geometry](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.1/skills/geometry/SKILL.md) | 部件三轴缩放、五类独立候选形体 |
+| 着色 | [shading](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.1/skills/shading/SKILL.md) | 固有色、粗糙度、金属度和恢复 |
+| 后处理 | [post](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.1/skills/post/SKILL.md) | 九种画风含原始、曝光、色调与景深 |
 
 示例提示词
 
-> https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.0/skills/shading/SKILL.md 只把选中主墙改为 #B793D0，保留门窗、屋面和地面。返回变动部件与恢复方式。
+> https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.1.1/skills/shading/SKILL.md 只把选中主墙改为 #B793D0，保留门窗、屋面和地面。返回变动部件与恢复方式。
 
 试验台能从链接选中工序和识别一个明确的十六进制颜色，其余参数由控件给出。完整语义理解由接入平台调用自己的模型。普通聊天只能阅读其可访问的内容。复制链接不会安装软件、注册授权或自动获取用户文件。
 
