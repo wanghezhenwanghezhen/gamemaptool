@@ -7,7 +7,49 @@ let phase=document.body.dataset.tool,model=null,image=null,recipe=null,slot='',o
 const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
 const notify=msg=>{$('status').textContent=msg;};
 const toolsRoot=new URL('.',location.href);
-document.body.innerHTML='<header><strong><a href="../hub.html">工具目录</a> / 全局风格化</strong><nav aria-label="独立工具"></nav><a href="../index.html">场景编辑 ↗</a></header><main><section class="view" aria-label="导出地图预览"><p id="empty">打开地图导出的总览图、GLB 或交付目录。</p><canvas id="map" hidden></canvas></section><aside><h1></h1><div class="actions"><button id="open">打开图像或 GLB</button><button id="directory">读交付目录</button></div><input type="file" id="file" accept=".glb,.png,.jpg,.jpeg,.webp" hidden><input type="file" id="folder" webkitdirectory multiple hidden><p id="source"></p><section hidden id="choices"><label>交付视图<select id="asset"></select></label></section><label id="pickSlot" hidden>材质槽<select id="slot"></select></label><div id="controls"></div><p id="status" role="status"></p><hr><div class="actions"><button id="compare" disabled aria-pressed="false">原始对照</button><button id="camera" hidden>切到街景</button><button id="png" disabled>导出预览</button><button id="save" disabled>导出配方</button><button id="load" disabled>读入配方</button></div><input type="file" id="preset" accept=".json" hidden></aside></main>';
+document.body.innerHTML='<header><strong><a href="../hub.html">参数包</a> / 预览</strong><nav aria-label="独立工具"></nav><a href="../index.html">场景编辑 ↗</a></header><main><section class="view" aria-label="导出地图预览"><p id="empty">打开地图导出的总览图、GLB 或交付目录。</p><canvas id="map" hidden></canvas></section><aside><h1></h1><div class="actions"><button id="open">打开图像或 GLB</button><button id="directory">读交付目录</button></div><input type="file" id="file" accept=".glb,.png,.jpg,.jpeg,.webp" hidden><input type="file" id="folder" webkitdirectory multiple hidden><p id="source"></p><section hidden id="choices"><label>交付视图<select id="asset"></select></label></section><label id="pickSlot" hidden>材质槽<select id="slot"></select></label><div id="controls"></div><p id="status" role="status"></p><hr><div class="actions"><button id="compare" disabled aria-pressed="false">原始对照</button><button id="camera" hidden>切到街景</button><button id="png" disabled>导出预览</button><button id="save" disabled>导出配方</button><button id="load" disabled>读入配方</button></div><input type="file" id="preset" accept=".json" hidden></aside></main>';
+
+document.body.classList.toggle('pack',parent!==window&&new URLSearchParams(location.search).has('embedded'));
+if(document.body.classList.contains('pack')){
+ $('open').textContent='打开图像';
+ $('file').accept='.png,.jpg,.jpeg,.webp';
+}
+document.querySelector('.view').insertAdjacentHTML('afterbegin',`
+ <div id="viewModes" hidden>
+  <select id="projection" aria-label="地图视角">
+   <option value="iso">2.5D 等距轴测</option><option value="plan">俯视平面图</option>
+   <option value="stardew">星露谷 2D</option><option value="roam">3D 沉浸街景</option>
+  </select>
+  <button id="anchorView">中心切入 3D</button>
+  <button id="demoClock" aria-pressed="false" title="3 分钟循环一天，演示时间不写入参数包">效果展示</button>
+ </div>
+ <div id="viewTools" hidden><button id="isoLeft">左转</button><button id="isoRight">右转</button><button id="home">复位机位</button></div>
+ <div id="viewPair" hidden><button id="original">A 原始</button><button id="styled">B 风格</button></div>`);
+const viewMode=next=>{
+ mode=next;
+ $('projection').value=mode;
+ $('anchorView').textContent=mode==='roam'?'返回轴测':'中心切入 3D';
+ model?.mode(mode);
+};
+$('projection').onchange=e=>viewMode(e.target.value);
+$('anchorView').onclick=()=>viewMode(mode==='roam'?'iso':'roam');
+$('isoLeft').onclick=()=>model?.rotate(-Math.PI/12);
+$('isoRight').onclick=()=>model?.rotate(Math.PI/12);
+$('home').onclick=()=>{viewMode('iso');model?.home()};
+$('demoClock').onclick=()=>{
+ const active=$('demoClock').getAttribute('aria-pressed')!=='true';
+ $('demoClock').setAttribute('aria-pressed',String(active));
+ model?.demo(active);
+};
+$('original').onclick=()=>{original=true;apply()};
+$('styled').onclick=()=>{original=false;apply()};
+document.addEventListener('gmt-source',()=>{
+ $('projection').value='iso';
+ $('anchorView').textContent='中心切入 3D';
+ $('demoClock').setAttribute('aria-pressed','false');
+ $('viewModes').hidden=$('viewTools').hidden=!model;
+ $('viewPair').hidden=false;$('compare').hidden=true;
+});
 let files=[],activeFile=null,activeModelUrl='',mode='iso',linkedToHost=false;
 const originalEditor=document.querySelector('header > a');
 function editorLink(){
@@ -16,7 +58,7 @@ function editorLink(){
  originalEditor.href=link;originalEditor.target='_blank';originalEditor.rel='noopener';originalEditor.textContent='专业调节面板 ↗';
 }
 function navigate(key,push=true){
-  phase=key;document.title=tools[key].title+'工具 · 全局风格化';document.querySelector('h1').textContent=tools[key].title+'工具';
+  phase=key;document.title=tools[key].title+'工具 · 预览';document.querySelector('h1').textContent=tools[key].title+'工具';
   for(const link of document.querySelectorAll('nav a'))link.setAttribute('aria-current',link.dataset.key===key?'page':'false');
   if(push)history.pushState({},'',new URL(key+'.html'+location.search,toolsRoot));
   editorLink();renderControls();
@@ -55,6 +97,8 @@ function apply(){
   const active=original?newRecipe(recipe.source):recipe;
   if(model)model.apply(active);else post.image($('map'),image,active.post);
   $('compare').setAttribute('aria-pressed',String(original));
+  $('original').setAttribute('aria-pressed',String(original));
+  $('styled').setAttribute('aria-pressed',String(!original));
 }
 async function display(file,info=null){
   const run=++serial,bytes=await file.arrayBuffer(),hash=await digest(bytes);
@@ -73,7 +117,7 @@ async function display(file,info=null){
   try{const saved=localStorage.getItem('map-style/1/'+key);if(saved)recipe=readRecipe(JSON.parse(saved),key,(model?.slots||[]).map(s=>s.id));}catch(e){warning=e.message;}
   original=false;for(const k of ['compare','png','save','load'])$(k).disabled=false;
   $('source').textContent=[info?.mapId,file.name,three?'GLB · '+model.slots.length+' 个材质槽':image.width+' × '+image.height,hash.slice(0,12)].filter(Boolean).join(' · ');
-  renderControls();apply();notify(warning);
+  renderControls();apply();notify(warning);document.dispatchEvent(new CustomEvent('gmt-source',{detail:file}));
 }
 async function selectFiles(entries,preferred){
   const manifest=preferred||entries.find(f=>f.name==='delivery.json')||entries.find(f=>f.name==='manifest.json');

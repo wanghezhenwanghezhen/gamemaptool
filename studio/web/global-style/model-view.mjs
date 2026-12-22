@@ -18,7 +18,7 @@ export async function modelView(canvas,file){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
   renderer.outputColorSpace=T.SRGBColorSpace;renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));
   const scene=new T.Scene(),root=new T.Group();scene.background=new T.Color('#dce5e6');scene.add(root);root.add(model);
-  let frame=0,recipe,closed=false;
+  let frame=0,recipe,closed=false,demoStart=null;
   const camera=createMapCamera(T,redraw);
   camera.frame(sphere.center,sphere.radius);
   const environment=createAtmosphere(T,renderer,scene);environment.fit(sphere.center,sphere.radius);
@@ -44,10 +44,11 @@ export async function modelView(canvas,file){
   function redraw(){if(!frame&&!closed)frame=requestAnimationFrame(draw);}
   function draw(t){
     frame=0;if(closed||!recipe)return;
+    if(demoStart!==null)environment.apply(post.lighting({...recipe.post,hour:(recipe.post.hour+(t-demoStart)/7500)%24}));
     if(environment.active)environment.tick(t/1000);
     const distance=camera.camera.position.distanceTo(sphere.center),r=sphere.radius;
     processor.render(scene,camera.camera,recipe.post,[Math.max(.001,distance-r),distance+r]);
-    if(environment.active&&!document.hidden)redraw();
+    if((environment.active||demoStart!==null)&&!document.hidden)redraw();
   }
   function resize(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.resize(w,h);redraw();}
   const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
@@ -67,7 +68,11 @@ export async function modelView(canvas,file){
    return {key:mesh.uuid,label:mesh.name||mat?.name||'网格',role:[mesh.name,mat?.name,'面 '+h.faceIndex].filter(Boolean).join(' · ')};
   }
  };
-  return {slots,probe,mode:v=>camera.setMode(v,false),apply(next){recipe=next;geometry.apply(root,bounds,next.geometry);shader.apply(slots,next.shader);environment.apply(post.lighting(next.post));redraw();},
+  return {slots,probe,
+    home:()=>camera.home(),rotate:v=>camera.rotate(v),
+    mode:v=>camera.setMode(v,false,v==='roam'?new T.Vector3(...camera.read().look):null),
+    demo(on){demoStart=on?performance.now():null;if(!on&&recipe)environment.apply(post.lighting(recipe.post));redraw();},
+    apply(next){recipe=next;geometry.apply(root,bounds,next.geometry);shader.apply(slots,next.shader);environment.apply(post.lighting(next.post));redraw();},
     read:()=>({camera:camera.read?.(),environment:environment.read(),scale:root.scale.toArray(),slots:slots.length,
       materialSlots:slots.map(s=>({id:s.id,label:s.label,attributes:s.attributes})),unit:'metre',up:'+Y',
       glbToHostMatrix:root.matrixWorld.toArray(),outputColorSpace:renderer.outputColorSpace,

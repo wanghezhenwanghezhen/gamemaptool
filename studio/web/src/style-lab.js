@@ -20,6 +20,8 @@ import {stageTools,mergeStage} from './stage-tools.js';
 import {reportArtFrame} from './art-frame.js';
 
 const T=window.THREE,$=id=>document.getElementById(id),query=new URLSearchParams(location.search);
+const embeddedPack=window.parent!==window&&query.has('embedded');
+document.body.classList.toggle('embeddedPack',embeddedPack);
 const onlyTool=Object.hasOwn(stageTools,query.get('tool'))?query.get('tool'):null;
 import {prepareSemanticExtras} from './semantic-prep.js';
 import {semanticPanel} from './semantic-panel.js';
@@ -516,14 +518,14 @@ async function loadModel(id,file=null,linked=false){
       key=next.userData.semanticModelHash?'glb-'+next.userData.semanticModelHash:id;}
     else{
       if(file?.size>96*1024*1024)throw Error('仅支持 96 MB 内嵌 GLB');
-      const bytes=file?await file.arrayBuffer():await fetch(id==='letter'?'assets/map-art/letter.glb':'assets/postbox.glb').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer();});
+      const bytes=file?await file.arrayBuffer():await fetch('assets/postbox.glb').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer();});
       if(bytes.byteLength>96*1024*1024)throw Error('仅支持 96 MB 内嵌 GLB');
       const sourceHeader=inspectGLB(bytes);
       key=file?'glb-'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join(''):'postbox';
-      if(id==='letter')key='letter';
+
       if(request!==serial)return;
       const admitted=file&&project.reviewedModels.includes(key);
-      next=admitted?await loadShop(T,[materialLightMapPlugin],bytes):await window.decodeAssetBytes(bytes,[materialLightMapPlugin]);name=file?.name??(id==='letter'?'M 形屋顶 · 街角书店':'搪瓷邮筒');
+      next=admitted?await loadShop(T,[materialLightMapPlugin],bytes):await window.decodeAssetBytes(bytes,[materialLightMapPlugin]);name=file?.name??'搪瓷邮筒';
       if(sourceHeader)next.userData.semanticUnits=sourceHeader.extras?.units?.horizontal==='U'?'U':'m';
     }
     if(request!==serial)return;
@@ -587,7 +589,7 @@ async function loadModel(id,file=null,linked=false){
     if(model.userData.ringWorld)try{$('worldDaylight').checked=sessionStorage.getItem('env-art.daylight.'+model.userData.ringWorld.sha256)!=='false';}catch{}$('diagnostic').value='color';boundsSphere.copy(sphere);
     studio.fit(model,bounds);atmosphere.fit(sphere.center,sphere.radius,Boolean(model.userData.ringWorld));placeLights();brushWorldUnit=Math.max(.00001,sphere.radius*.025);
     const local=$('sample').querySelector('[value="local"]');local?.remove();if(file)$('sample').add(new Option(name,'local'));
-    if(['letter','postbox'].includes(id)&&![...$('sample').options].some(o=>o.value===id))$('sample').add(new Option(name,id));
+    if(['postbox'].includes(id)&&![...$('sample').options].some(o=>o.value===id))$('sample').add(new Option(name,id));
     currentFile=file;
     if(Object.hasOwn(examples,id)){
       const u=new URL(location.href);
@@ -694,6 +696,7 @@ async function loadInitial(){
     const id=chosenMap(onlyTool,query);
     if(id==='asset'||query.has('open')&&!query.has('map')&&!query.has('sample')){
       $('load').hidden=true;
+      if(embeddedPack)return;
       const panel=document.createElement('dialog');
       panel.style.cssText='padding:26px;max-width:min(400px,80vw);border:1px solid #cdd8e0;border-radius:12px;color:#172d43';
       panel.innerHTML='<strong>选择要调试的建筑</strong><p>请使用内嵌贴图的 GLB 文件。可调整的部件由模型绑定决定。</p><button type="button">从本机选择 GLB</button> <a href="hub.html">返回专业工具</a>';

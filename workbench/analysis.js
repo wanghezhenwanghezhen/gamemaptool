@@ -70,11 +70,11 @@ function renderAnalysis(){
    return;
  }
  let html=heading+btn('analysisFile',r?'更换白模源文件':'选择白模源文件','primary wide')+
-   '<input hidden type="file" id="analysisInput" accept=".json,.osm,.xml">'+btn('analysisSample','使用公开样例')+
+   '<input hidden type="file" id="analysisInput" accept=".json,.osm,.xml">'+btn('analysisSample','使用默认样例')+
    hint('选择 source.json 或 OSM XML，最多 2 MiB、64 个地块。只在本机处理。OSM 按每层 3 米估算层高。');
  if(message)html+='<p role="alert" class="hint">'+esc(message)+'</p>';
  if(r){
-   html+=row('输入',({sample:'公开样例',osm:'OSM XML',source:'source.json'})[r.kind])+
+   html+=row('输入',({sample:'默认样例',osm:'OSM XML',source:'source.json'})[r.kind])+
      row('地图',r.mapId)+row('建筑名单',r.entities.length+' 项')+
      '<div class="box" style="max-height:185px;overflow:auto;overflow-wrap:anywhere" tabindex="0" aria-label="建筑名单">'+
      r.entities.map(e=>'<div><strong>'+esc(e.name)+'</strong>'+esc(e.id)+' · '+esc(e.category)+'</div>').join('<hr>')+'</div>'+

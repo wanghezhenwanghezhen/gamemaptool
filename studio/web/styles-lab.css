@@ -4,15 +4,15 @@
 
 :root {
   color-scheme:light;
-  --ink:#18342d;
-  --muted:#546a60;
-  --border:#d4ded5;
-  --green:#20604d;
-  --surface:#f7f8f2;
-  --mint:#cbe6b0;
+  --ink:#172d43;
+  --muted:#536d84;
+  --border:#d5e0e9;
+  --green:#23639a;
+  --surface:#ffffff;
+  --mint:#e8f2fc;
   font:14px/1.45 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
   color:var(--ink);
-  background:#e4e9df;
+  background:#f4f7fa;
 }
 
 body {
@@ -31,16 +31,16 @@ button,select {
 button,select,input[type=search],input[type=number] {
   border:1px solid var(--border);
   border-radius:6px;
-  background:#fffefa;
+  background:#ffffff;
   padding:6px 9px;
 }
 
 button:hover,select:hover {
-  border-color:#799a80;
+  border-color:#8ab7dc;
 }
 
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible {
-  outline:2px solid #2d9872;
+  outline:2px solid #23649c;
   outline-offset:2px;
 }
 
@@ -59,8 +59,8 @@ button.primary {
 
 header {
   height:66px;
-  background:#17382e;
-  color:#eff5e9;
+  background:#183b58;
+  color:#eff5fe;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -77,7 +77,7 @@ header {
 }
 
 .brandmark {
-  color:#c6e5a9;
+  color:#c5e4ff;
   font-size:38px;
   line-height:1;
   font-style:normal;
@@ -92,7 +92,7 @@ header {
 
 .brand small {
   font:11px/1.4 system-ui;
-  color:#c6d4c8;
+  color:#cadcee;
 }
 
 .header-actions {
@@ -100,15 +100,15 @@ header {
 }
 
 .header-actions a {
-  color:#e2eee2;
+  color:#e3effa;
   text-decoration:none;
   font-size:12px;
 }
 
 .header-actions .primary {
-  background:#c4e4aa;
-  border-color:#c4e4aa;
-  color:#16352b;
+  background:#c6e4ff;
+  border-color:#c6e4ff;
+  color:#142f48;
   padding:8px 16px;
 }
 
@@ -151,7 +151,7 @@ main {
 }
 
 .viewbar select,.viewbar button {
-  background:#f5f7ef;
+  background:#ffffff;
 }
 
 #viewport {
@@ -159,10 +159,10 @@ main {
   flex:1;
   min-height:180px;
   isolation:isolate;
-  border:1px solid #b2c2b7;
+  border:1px solid #ccdbe9;
   border-radius:12px;
   overflow:hidden;
-  background:#d5dfe0;
+  background:#dce6ee;
 }
 
 #view {
@@ -185,7 +185,7 @@ main {
   left:50%;
   transform:translate(-50%, -50%);
   width:min(85%, 28rem);
-  background:#fcfdf7;
+  background:#ffffff;
   padding:1rem;
   border-radius:.6rem;
   text-align:center;
@@ -212,8 +212,8 @@ main {
   display:inline-flex;
   gap:2px;
   padding:4px;
-  background:#fcfdf7ee;
-  box-shadow:0 2px 10px #203b3321;
+  background:#ffffffee;
+  box-shadow:0 2px 10px #20334a21;
   border-radius:8px;
   pointer-events:auto;
 }
@@ -229,8 +229,8 @@ main {
 }
 
 #liveStyle {
-  color:#273f36;
-  background:#f8f9f2de;
+  color:#273e53;
+  background:#f8faffde;
   border-radius:4px;
   padding:3px 7px;
   font-size:11px;
@@ -263,7 +263,7 @@ aside {
   flex-direction:column;
   min-height:0;
   min-width:0;
-  border-left:1px solid #bdcbbc;
+  border-left:1px solid #cbdbe7;
   background:var(--surface);
 }
 
@@ -283,7 +283,7 @@ h2 {
 .search {
   gap:7px;
   background:white;
-  border:1px solid #c5d3c6;
+  border:1px solid #c5d3e6;
   border-radius:6px;
   padding:0 8px;
 }
@@ -304,7 +304,7 @@ h2 {
 }
 
 .search:focus-within {
-  outline:2px solid #72a789;
+  outline:2px solid #75a9d4;
 }
 
 #sideScroll {
@@ -334,7 +334,7 @@ summary::-webkit-details-marker {
 
 summary::after {
   content:'＋';
-  color:#718278;
+  color:#697f94;
   font-size:13px;
 }
 
@@ -361,12 +361,12 @@ details[open]>summary {
   border:0;
   border-radius:0;
   font-size:12px;
-  background:#edf2e9;
+  background:#e9f3ff;
 }
 
 .scope button[aria-pressed=true] {
   color:white;
-  background:#2c5646;
+  background:#24679e;
 }
 
 small {
@@ -446,7 +446,7 @@ small {
 
 .param {
   padding:6px 0;
-  border-bottom:1px solid #e5e9df;
+  border-bottom:1px solid #e1e9f1;
 }
 
 .param:last-child {
@@ -483,13 +483,13 @@ small {
   margin:4px 0 0;
   accent-color:var(--green);
   cursor:pointer;
-  background:linear-gradient(90deg,transparent 49.7%,#819b88 49.7% 50.3%,transparent 50.3%);
+  background:linear-gradient(90deg,transparent 49.7%,#809bb7 49.7% 50.3%,transparent 50.3%);
 }
 
 .savebar {
   border-top:1px solid var(--border);
   padding-block:10px;
-  background:#eff3e9;
+  background:#eff5fa;
 }
 
 .savebar .primary {
@@ -508,7 +508,7 @@ small {
 
 #notice {
   font-size:11px;
-  color:#345e4a;
+  color:#315d83;
 }
 
 #notice:not(:empty) {
@@ -604,7 +604,7 @@ small {
   }
   aside {
     border-left:0;
-    border-top:1px solid #bdcbbc;
+    border-top:1px solid #cbdbe7;
   }
   #sideScroll {
     overflow:visible;
@@ -634,7 +634,7 @@ small {
 }
 
 #phaseNav{display:flex;gap:5px;margin:8px 0}#phaseNav button{flex:1}
-#phaseNav button[aria-pressed=true]{background:#1d473d;color:#fff}
+#phaseNav button[aria-pressed=true]{background:#23649c;color:#fff}
 #sideScroll>details[hidden]{display:none}
 
 #shopControls{padding:14px 16px;background:var(--panel,#fff)}
@@ -656,3 +656,25 @@ small {
 .ins-title {display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
 .ins-title a {color:var(--green);font-size:.85rem;white-space:nowrap}
 @media(max-width:650px){.ins-head {flex-wrap:wrap}.ins-title {flex-basis:100%}}
+
+
+/* Keep the same blue controls in the window and the standalone route. */
+body{background:#f5f8fb}
+header{background:white;color:#162f49;border-bottom:1px solid var(--border)}
+.brandmark,.header-actions a{color:#215f94}.brand small{color:var(--muted)}
+.header-actions .primary{background:#e9f3fd;color:#225f95;border:1px solid #d7e5f2;border-radius:6px}
+#openModel{color:#fff;background:#23649c}
+.workspace{background:#f5f8fb;padding:10px 14px 8px}
+.viewbar button,.viewbar select,.camera-actions button{border:1px solid #cfdeeb;background:white;border-radius:6px}
+button:hover,.viewbar select:hover{border-color:#76a6cf}
+input{accent-color:#23649c}
+aside{background:#fff}
+#viewport{border-radius:8px;border-color:#ccdce7}
+#demoClock[aria-pressed=true]{background:#e3f1ff;color:#165e98}
+.embeddedPack header,.embeddedPack .viewbar>div:first-child{display:none}
+.embeddedPack .viewbar{justify-content:flex-start}
+.embeddedPack .view-actions{gap:6px}
+.embeddedPack .view-actions :is(select,button){min-height:32px;font-size:13px}
+@media(min-width:651px){.embeddedPack main{height:100dvh}}
+@media(max-width:990px) and (min-width:651px){.embeddedPack main{grid-template-columns:minmax(0,1fr) 294px}.embeddedPack .workspace{padding:8px}}
+@media(max-width:650px){.embeddedPack .workspace{padding:7px}.embeddedPack .view-actions :is(select,button){padding-inline:6px;font-size:12px}.embeddedPack .view-actions{gap:4px}}

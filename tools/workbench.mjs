@@ -18,7 +18,7 @@ export async function buildWorkbench({profile=pavilion(),extension='',settings={
   if(!model||sha(model)!==book.modelSHA||book.baselineSHA!==book.modelSHA)throw Error('Host supplied a different model');
   const modules={},imports={},docs={};
   for(const [name,rel] of Object.entries({three:'build/three.module',loader:'examples/jsm/loaders/GLTFLoader',
-    utils:'examples/jsm/utils/BufferGeometryUtils',orbit:'examples/jsm/controls/OrbitControls'}))
+    utils:'examples/jsm/utils/BufferGeometryUtils',exporter:'examples/jsm/exporters/GLTFExporter',TextureUtils:'examples/jsm/utils/TextureUtils',orbit:'examples/jsm/controls/OrbitControls'}))
     modules[name]=await text(join(root,'node_modules/three',rel+'.js'));
   for(const name of ['router','scene','context','surfaces','dispatch'])modules[name]=await text(join(root,'src',name+'.mjs'));
   const studio=await studioResources();
@@ -36,10 +36,10 @@ export async function buildWorkbench({profile=pavilion(),extension='',settings={
     for(const f of ['SKILL.md','manifest.json','prompt.md','example.json'])docs['hub/skills/'+stage+'/'+f]=await text(join(root,'skills',stage,f));
   for(const f of await readdir(join(runtime,'map-production-workflow/references')))
     if(f.endsWith('.md'))docs['workflow/references/'+f]=await text(join(runtime,'map-production-workflow/references',f));
-  const app=(await Promise.all(['app.js','actions.js','support.js','white.js','analysis.js','assist.js','pins.js','panels.js'].map(source))).join('\n');
-  const meta={retired:[],...settings,book,docs,bookHash:sha(json(book)),postHash:sha(studio.get('/studio/post.js')),
+  const app=(await Promise.all(['app.js','actions.js','support.js','white.js','analysis.js','assist.js','pins.js','panels.js','flow.js','plans.js','scenes.js'].map(source))).join('\n');
+  const meta={retired:[],previousSHA:"75b72ca1b7a97931d448330c3075e19d3858733542b73694f9a3eb74887dfca2",...settings,book,docs,bookHash:sha(json(book)),postHash:sha(studio.get('/studio/post.js')),
     sha:sha(json([revision,app,modules,docs,extension])),revision};
-  const pieces={'/*STYLE*/':(await Promise.all(['main.css','pins.css','panels.css'].map(source))).join('\n'),__MODULES__:json({imports}),__META__:json(meta),
+  const pieces={'/*STYLE*/':(await Promise.all(['main.css','pins.css','panels.css','flow.css','plans.css'].map(source))).join('\n'),__MODULES__:json({imports}),__META__:json(meta),
     __MODEL__:model.toString('base64'),'/*APP*/':app+'\n'+extension+'\nboot().catch(e=>{$("loading").textContent="无法加载 · "+e.message;console.error(e)});'};
   return (await source('index.html')).replace(/\/\*(?:STYLE|APP)\*\/|__(?:MODULES|MODEL|META)__/g,k=>pieces[k]);
 }

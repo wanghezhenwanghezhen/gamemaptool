@@ -14,12 +14,12 @@ async function modelStore(key,bytes){
 async function loadWhite(bytes,recipe){
  const hash=await hex(bytes);
  must(hash===recipe.modelSHA&&recipe.approved===recipe.fingerprint&&recipe.steps[1].result.evidence.model===hash,'白模交接版本不同');
- const info={modelSHA:hash,source:recipe.fileHash,revision:recipe.inputId,roster:recipe.approved,count:recipe.entities.length};
+ const info={modelSHA:hash,source:recipe.fileHash,revision:recipe.inputId,roster:recipe.approved,count:recipe.entities.length,rosterNames:recipe.entities.map(e=>[e.id,e.name])};
  await modelStore(hash,bytes);
  await readMap({name:String(recipe.mapId).slice(0,100)+' · 白模',kind:'white',raw:JSON.stringify(info)},hash);
  resetPlacement();
  // Keep the new building outside the white-model bounds until a placement is chosen.
- state={...state,x:metaMap.stagingX};go(2);notify('白模已载入。场景内白模受保护，点击可试放当前单体。')
+ state={...state,x:metaMap.stagingX};go(2);notify('白模已载入。场景内白模受保护，打开场地分析可放置单体。')
 }
 async function restoreWhite(o,expected){
  const info=JSON.parse(o.raw),hash=info.modelSHA;
@@ -28,7 +28,17 @@ async function restoreWhite(o,expected){
  must(b instanceof Uint8Array&&b.length<=33554432&&await hex(b)===hash,'本地白模丢失或变化，请重新核验名单');
  const doc=JSON.parse(new TextDecoder().decode(b.subarray(20,20+new DataView(b.buffer,b.byteOffset).getUint32(12,true))));
  must(![...(doc.images||[]),...(doc.buffers||[])].some(v=>v.uri),'白模仅接受内嵌资源');
- const obj=(await new GLTFLoader().parseAsync(b.slice().buffer,'')).scene;
+ const gltf=await new GLTFLoader().parseAsync(b.slice().buffer,'');
+ const obj=gltf.scene,namesById=new Map(info.rosterNames||[]);
+ obj.traverse(m=>{
+  if(!m.isMesh)return;
+  const a=gltf.parser.associations.get(m);
+  const p=doc.meshes[a?.meshes]?.primitives[a?.primitives??0]?.extras??{};
+  const id=p.parcelId??m.userData.parcelId;
+  if(id&&!['ground','site','road','water'].includes(p.role??m.userData.role)){
+   m.userData.gmtBuilding=id;m.userData.gmtName=namesById.get(id)||id;
+  }
+ });
  const box=new T.Box3().setFromObject(obj),c=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),span=Math.max(size.x,size.z);
  must(Number.isFinite(span)&&span>0&&span<50000,'白模范围无效');
  obj.position.set(-c.x,-box.min.y,-c.z);

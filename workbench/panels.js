@@ -9,11 +9,12 @@
  dialog.querySelector('button').onclick=leave;
  $('studioTools').onclick=()=>{
   if(!panel.hasAttribute('src'))panel.src='./studio/hub.html?embedded=1';
+  else panel.contentWindow?.gmtRefreshScenes?.();
   dialog.showModal();
  };
  const groups=[
   [ ...(local?[['旧地图分层','index.html?map=old5313&tool=geometry'],['故宫核心街区','index.html?map=palace&tool=geometry']]:[]) ],
-  [ ['构件与材质','component-materials.html'], ...(local?[['商店分件灰模','index.html?map=gray-shop&tool=geometry'],['商店主墙试色','index.html?map=repair-p08&tool=shader'],['整栋着色','index.html?map=repair-p08-building&tool=shader'],['字母屋顶','index.html?sample=letter&tool=geometry']]:[]) ],
+  [ ['构件与材质','component-materials.html'], ...(local?[['商店分件灰模','index.html?map=gray-shop&tool=geometry'],['商店主墙试色','index.html?map=repair-p08&tool=shader'],['整栋着色','index.html?map=repair-p08-building&tool=shader']]:[]) ],
   [ ['水面试池','water.html'],['岸线复测','shoreline-review.html'] ],
   [ ...(local?[['北京二环 · 太学门','index.html?map=ring2&tool=post&look=none']]:[]),['批量对照','map-art.html'+(local?'?map=ring2':'')],['平面图对照','compare.html'],['材质目录','r04-gallery/directory/index.html'],['试片画廊','r04-gallery/index.html'],['色板版本','troubleshooting.html#paletteVersions'],['R04 查表','material-reference-r04.html'] ]
  ];

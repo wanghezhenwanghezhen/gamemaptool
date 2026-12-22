@@ -131,7 +131,7 @@ export function createEditorPanel(host){
     if(!scene())return;options();
     const selection=targets(),style=displayStyle(selection[0])??current().style,mixed=selection.some(e=>displayStyle(e)!==style);
     for(const b of $('profiles').children)b.setAttribute('aria-pressed',!mixed&&b.dataset.profile===style);
-    $('profileHint').textContent=mixed?'选区含多种配方。点击配方可统一套用。':style==='verse'?'建筑名悬在屋顶上方，随视角移动。':style==='letter'?'在街角书店查看 M 形屋顶与入口。':(profiles[style].sourceOfValues??profiles[style].edition??'显示模型的原始材质。');
+    $('profileHint').textContent=mixed?'选区含多种配方。点击配方可统一套用。':style==='verse'?'建筑名悬在屋顶上方，随视角移动。':style==='letter'?'字母造型取决于当前模型的屋顶几何。':(profiles[style].sourceOfValues??profiles[style].edition??'显示模型的原始材质。');
     $('skyPreset').value=scene().skyPreset??'auto';
     const skyId=scene().skyPreset??scene().style;
     const skyName=skyPresets[skyId]??({letter:skyPresets.accent,lowpoly:skyPresets.soft})[skyId]??'基础天色';

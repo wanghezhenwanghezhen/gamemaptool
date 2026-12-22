@@ -2,8 +2,8 @@
 <style>/*STYLE*/</style><script type="importmap">__MODULES__</script></head>
 <body>
 <header>
- <div class="brand"><svg viewBox="0 0 34 34" fill="none"><rect x="1" y="1" width="32" height="32" rx="8" fill="#153652"/><path d="M7 11L24 7v5L7 16zM7 18h20v4H7zM15 13h4v15h-4z" fill="#fff"/><path d="M24 18h4v4h-4z" fill="#8bdbcc"/></svg><div>GameMapTool<small>建筑与地图　 /　0.6</small></div></div>
- <nav id="nav" aria-label="工作区"></nav><div class="actions"><button id="progress" data-ic="list">项目详情</button><button id="save" class="primary" data-ic="save">保存候选</button></div>
+ <div class="brand"><svg viewBox="0 0 34 34" fill="none"><rect x="1" y="1" width="32" height="32" rx="8" fill="#153652"/><path d="M7 11L24 7v5L7 16zM7 18h20v4H7zM15 13h4v15h-4z" fill="#fff"/><path d="M24 18h4v4h-4z" fill="#8bdbcc"/></svg><div>GameMapTool<small>建筑与地图　 /　0.7</small></div></div>
+ <nav id="nav" aria-label="工作区"></nav><div class="actions"><button id="progress" data-ic="list">项目详情</button></div>
 </header>
 <div id="mobile"><button data-ic="layers" id="treeBtn">项目</button><button data-ic="sliders" id="toolsBtn">参数</button></div>
 <main>
@@ -26,11 +26,14 @@
     <div class="scale"><div id="ruler"></div><span id="measure"></span></div><div id="guide"></div>
     <div id="toast" role="status" hidden></div>
   </section>
-  <div class="info"><div><strong id="picked">主墙</strong><span id="pickDesc"></span></div><button id="next" class="soft"></button></div>
+  <div class="info">
+    <div class="planPick"><button id="planMenu" aria-haspopup="dialog"><strong id="planName">方案 1</strong> ▾<small id="planState"></small></button><button id="addPlan" data-ic="plus" aria-label="新增方案" title="新增方案"></button></div>
+    <button id="planAlert" class="soft" hidden></button><button id="save" class="primary" data-ic="save">保存当前方案</button><button id="next" class="soft"></button>
+  </div>
  </div>
  <aside id="right"><div class="sideTitle"><b id="rightTitle">效果优化</b><button class="icon" id="reset" data-ic="reset" title="还原本区调整"></button></div><div id="detail"></div></aside>
 </main>
-<footer><span><b id="led"></b><span id="status">正在加载</span></span><span id="stats"></span><div class="flex"></div><button id="issues">依赖版本</button><button id="about">GameMapTool　0.6</button></footer>
+<footer><span><b id="led"></b><span id="status">正在加载</span></span><span id="stats"></span><div class="flex"></div><button id="issues">依赖版本</button><button id="about">GameMapTool　0.7</button></footer>
 <dialog id="dlg"><div class="sideTitle"><b id="dlgTitle"></b><button class="icon" id="close" title="关闭" data-ic="close"></button></div><div id="body"></div></dialog>
 <input id="inMap" type="file" accept=".osm,.geojson,.json" hidden>
 <script id="meta" type="application/json">__META__</script>

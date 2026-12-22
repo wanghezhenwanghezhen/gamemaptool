@@ -1,8 +1,7 @@
-
 // Local annotations are review input only. Never grant permissions or change the production scene.
 ;(()=>{
  const points=[],ray=new T.Raycaster(),vec=new T.Vector3();
- const labels={save:'保存当前候选版本',saveHere:'保存当前候选版本',import:'选择地图文件',grid:'切换米制网格',home:'复位当前机位',compare:'同机位对照原始外观',undo:'撤销本机调整',redo:'重做本机调整',capture:'导出当前画面',progress:'查看项目与工单',history:'查看版本、下载回执',reset:'还原当前工作区调整',isolate:'只看当前构件或恢复整栋',prompt:'选择已登记的工序',style:'切换后期画风',studioTools:'打开专业工具窗口'};
+ const labels={save:'保存当前方案',saveHere:'保存当前方案',planMenu:'查看或切换已存方案',addPlan:'基于当前方案新增',openDesk:'',import:'选择地图文件',grid:'切换米制网格',home:'复位当前机位',compare:'同机位对照原始外观',undo:'撤销本机调整',redo:'重做本机调整',capture:'导出当前画面',progress:'查看项目与工单',history:'查看版本、下载回执',reset:'还原当前工作区调整',isolate:'只看当前构件或恢复整栋',prompt:'选择已登记的工序',style:'切换后期画风',studioTools:'打开专业工具窗口'};
  const clean=(value,max=100)=>String(value??'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,max);
  const control='button, a[href], [role="button"], input:not([type="hidden"]), select, [role="tab"], textarea';
  const ctrlName=el=>clean(el.getAttribute('aria-label')||el.title||el.labels?.[0]?.innerText||el.innerText||el.id||el.tagName);
@@ -11,23 +10,128 @@
  bar.id='pinList';bar.type='button';bar.title='右键在控件或画布标注，按数字编辑';
  bar.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>标注</span><b id="pinCount" hidden></b>';
  $('capture').before(bar);
- const dlg=document.createElement('dialog');
+ const dlg=document.createElement('dialog'),quick=document.createElement('div');
  dlg.id='pinDialog';dlg.setAttribute('aria-labelledby','pinTitle');
- dlg.innerHTML='<div class="sideTitle"><b id="pinTitle">标注</b><button id="pinClose" class="icon" aria-label="关闭标注">'+icon('close')+'</button></div>'+
- '<div class="pinContent"><p class="pinHelp">右键标注控件或预览，右键编号取消。按数字或点编号编辑。本页临时保留，刷新前请复制。</p>'+
- '<div id="pinTabs" role="group" aria-label="选择标注"></div><div id="pinForm" hidden>'+
- '<div class="box"><strong id="pinLabel"></strong><div id="pinRole"></div><div id="pinAccess"></div><small id="pinContext"></small></div>'+
- '<label for="pinNote" id="pinCaption">补充说明（必填）</label><textarea id="pinNote" placeholder="希望调整什么？需要保持哪些细节？" maxlength="600" required></textarea>'+
- '<div class="pinRow"><button id="pinRemove">取消这处标注</button><button id="pinSave" class="primary">保存说明</button></div>'+
- '<hr><label for="pinInstruction">整体要求（可选）</label><textarea id="pinInstruction" placeholder="例如，让 1、2 的材质保持一致" maxlength="900"></textarea>'+
- '<p id="pinScope"></p><div class="pinRow"><button id="pinCopy" class="border">复制标注请求</button><button id="pinAnalyze" class="primary">AI 分析</button></div>'+
- '<small id="pinProvider"></small><div id="pinAnswer" role="status" aria-live="polite"></div><textarea id="pinFallback" readonly hidden aria-label="待复制的标注请求"></textarea></div></div>';
- document.body.append(dlg);
- let active=null,drawPending=false,numeric='',timer,analysisTicket=0;
- const help=$('pinAnswer');
+ dlg.innerHTML=`<div class="sideTitle">
+  <div id="pinMove" tabindex="0" role="group" title="拖动标题移动，或按方向键微调"><span aria-hidden="true">⠿</span><b id="pinTitle">标注</b></div>
+  <button id="pinMin" type="button" title="收起" class="icon">−</button>
+  <button id="pinMax" type="button" title="放大" class="icon">□</button>
+  <button id="pinClose" type="button" class="icon" aria-label="关闭标注">${icon('close')}</button></div>
+ <div class="pinContent">
+  <p class="pinHelp">右键添加或取消标注，点编号写备注。拖动标题栏移开窗口。刷新前请复制。</p>
+  <div id="pinTabs" role="group" aria-label="选择标注"></div><div id="pinForm" hidden>
+  <div class="box"><strong id="pinLabel"></strong><div id="pinRole"></div><div id="pinAccess"></div><small id="pinContext"></small></div>
+  <label for="pinNote" id="pinCaption">备注</label><textarea id="pinNote" placeholder="希望怎么修改？" maxlength="600"></textarea>
+  <div class="pinRow"><button id="pinRemove">取消这处标注</button><button id="pinSave" class="border">保存备注</button></div>
+  <hr><label for="pinInstruction">整体要求</label>
+  <textarea id="pinInstruction" placeholder="例如，让 1、2 的颜色一致，保留 3 的轮廓" maxlength="900"></textarea>
+  <p id="pinScope" aria-live="polite"></p>
+  <div class="pinRow"><button id="pinCopy" class="border">复制完整请求</button><button id="pinAnalyze" class="primary">发送分析</button></div>
+  <small id="pinProvider"></small><div id="pinAnswer" role="status" aria-live="polite"></div><textarea id="pinFallback" readonly hidden aria-label="待复制的标注请求"></textarea></div></div>
+  <button id="pinResize" title="拖动或按方向键缩放" aria-label="调整标注窗口大小"></button>`;
+ quick.id='pinQuick';quick.hidden=true;quick.setAttribute('role','group');quick.setAttribute('aria-labelledby','pinQuickTitle');
+ quick.innerHTML=`<div><label id="pinQuickTitle" for="pinQuickNote"></label><button id="pinQuickClose" class="icon" aria-label="收起备注">${icon('close')}</button></div>
+  <textarea id="pinQuickNote" maxlength="600" rows="2" placeholder="写备注，可稍后补充"></textarea>
+  <div><button id="pinQuickMore">全部标注</button><button id="pinQuickDone" class="primary" title="回车完成，Shift + 回车换行">完成</button></div>`;
+ document.body.append(dlg,quick);
+ let active=null,editing=null,drawPending=false,numeric='',timer,analysisTicket=0;
+ const help=$('pinAnswer'),note=$('pinNote'),quickNote=$('pinQuickNote'),instruction=$('pinInstruction');
  function invalidate(){
   analysisTicket++;$('pinAnalyze').disabled=false;help.textContent='';$('pinFallback').hidden=true;
  }
+ // The review panel is non-modal. When the editor is itself modal, host both
+ // layers inside it to keep the rest of that editor interactive.
+ const layer=()=>document.activeElement?.closest('dialog:modal')||[...document.querySelectorAll('dialog:modal')].at(-1)||document.body;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
+ let rect,compact=false,expanded=false;
+ function layout(){
+  const w=Math.max(1,innerWidth-16),h=Math.max(1,innerHeight-16);
+  if(!rect)rect={x:w-444,y:Math.max(8,(innerHeight-640)/2),w:440,h:640};
+  rect.w=clamp(rect.w,Math.min(308,w),w);rect.h=clamp(rect.h,Math.min(246,h),h);
+  const ww=compact?Math.min(w,270):expanded?Math.min(w,780):rect.w;
+  const hh=compact?46:expanded?h:rect.h;
+  rect.x=clamp(rect.x,8,innerWidth-ww-8);rect.y=clamp(rect.y,8,innerHeight-hh-8);
+  Object.assign(dlg.style,{left:rect.x+'px',top:rect.y+'px',width:ww+'px',height:hh+'px'});
+  dlg.classList.toggle('isCompact',compact);
+  $('pinMin').setAttribute('aria-label',compact?'展开':'收起');$('pinMax').setAttribute('aria-label',expanded?'还原':'放大');
+  $('pinMin').title=compact?'展开':'收起';$('pinMin').textContent=compact?'+':'−';
+  $('pinMax').title=expanded?'还原':'放大';$('pinMax').textContent=expanded?'❐':'□';
+  schedule();
+ }
+ function drag(el,resize){
+  let start=null;
+  const move=(base,dx,dy)=>{
+   if(resize){expanded=false;rect={...base,w:base.w+dx,h:base.h+dy}}
+   else rect={...base,x:base.x+dx,y:base.y+dy};
+   layout();
+  };
+  el.onpointerdown=e=>{
+   if(e.button!==0||start)return;
+   start={id:e.pointerId,x:e.clientX,y:e.clientY,rect:{...rect,w:dlg.offsetWidth,h:dlg.offsetHeight}};
+   if(!resize)start.rect={...rect};
+   el.setPointerCapture(e.pointerId);e.preventDefault();
+  };
+  el.onpointermove=e=>{if(e.pointerId===start?.id)move(start.rect,e.clientX-start.x,e.clientY-start.y)};
+  el.onlostpointercapture=el.onpointercancel=()=>{start=null};
+  el.onkeydown=e=>{
+   if(!e.key.startsWith('Arrow'))return;
+   e.preventDefault();const step=e.shiftKey?20:6;
+   move(rect,e.key==='ArrowRight'?step:e.key==='ArrowLeft'?-step:0,e.key==='ArrowDown'?step:e.key==='ArrowUp'?-step:0);
+  };
+ }
+ drag($('pinMove'),false);drag($('pinResize'),true);
+ $('pinMin').onclick=()=>{compact=!compact;expanded=false;layout()};
+ $('pinMax').onclick=()=>{expanded=!expanded;compact=false;layout()};
+ function positionQuick(p){
+  const r=p.button.getBoundingClientRect(),w=quick.offsetWidth,h=quick.offsetHeight;
+  const x=r.x+r.width/2,y=r.y+r.height/2;
+  const choices=[[x+22,y-22],[x-w-22,y-22],[x-w/2,y+22],[x-w/2,y-h-22],
+   [x+22,y-h+22],[x-w-22,y-h+22]];
+  function overlap(box,a,b){return Math.max(0,Math.min(a+w,box.right)-Math.max(a,box.left))*Math.max(0,Math.min(b+h,box.bottom)-Math.max(b,box.top))}
+  const panel=dlg.open?dlg.getBoundingClientRect():null;
+  const spots=points.filter(q=>q!==p&&!q.button.hidden).map(q=>q.button.getBoundingClientRect());
+  const [best]=choices.map(([a,b])=>{
+   const left=clamp(a,8,innerWidth-w-8),top=clamp(b,8,innerHeight-h-8);
+   const score=overlap(r,left,top)*1e4+spots.reduce((s,box)=>s+overlap(box,left,top)*8,0)+
+    (panel?overlap(panel,left,top):0)+Math.abs(left-a)+Math.abs(top-b);
+   return {left,top,score};
+  }).sort((a,b)=>a.score-b.score);
+  Object.assign(quick.style,{left:best.left+'px',top:best.top+'px'});
+ }
+ function hideQuick(){editing=null;quick.hidden=true}
+ function editQuick(p){
+  clearTimeout(timer);numeric='';
+  if(!p||!points.includes(p))return;
+  const owner=p.dialog||document.body;if(quick.parentNode!==owner)owner.append(quick);
+  editing=p;quick.hidden=false;
+  $('pinQuickTitle').textContent=(points.indexOf(p)+1)+'　'+p.label;
+  quickNote.value=p.note;quickNote.focus({preventScroll:true});
+  quickNote.setSelectionRange(p.note.length,p.note.length);
+  schedule();
+ }
+ function outside(e){
+  if(editing&&!quick.contains(e.target)&&!e.target.closest('.gmt-pin'))hideQuick();
+ }
+ document.addEventListener('pointerdown',outside,true);
+ document.addEventListener('close',e=>{
+  if(e.target===dlg)return;
+  if(e.target.contains(quick)){hideQuick();document.body.append(quick)}
+  if(e.target.contains(dlg)){dlg.close();document.body.append(dlg)}
+  schedule();
+ },true);
+ $('pinQuickDone').onclick=$('pinQuickClose').onclick=hideQuick;
+ $('pinQuickMore').onclick=()=>{refs=[];open(editing)};
+ quickNote.oninput=()=>{if(editing)updateNote(editing,quickNote.value)};
+ quickNote.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();hideQuick()}
+ };
+ function escape(e){
+  if(e.key!=='Escape'||e.isComposing)return;
+  if(editing){e.preventDefault();e.stopPropagation();hideQuick()}
+  else if(dlg.open&&dlg.getClientRects().length&&dlg.parentNode===layer()){e.preventDefault();e.stopPropagation();dlg.close()}
+ }
+ document.addEventListener('keydown',escape,true);
+ window.addEventListener('resize',()=>{if(dlg.open)layout()});
  const surface=mesh=>compare&&book.geometry&&mesh.userData.slot?.editable&&originalGeometry?originalGeometry:mesh.geometry;
  function inScene(obj){
   for(let parent=obj;parent;parent=parent.parent){
@@ -72,7 +176,7 @@
   }
   if(slot){
    const edit=slot.key===wall.key&&slot.editable&&!slot.protected;
-   return {...at,kind:'part',label:clean(book.name)+' · '+(zones[slot.region]||'构件'),
+   return {...at,kind:'part',label:clean(book.name)+' · '+(zones[regionOf(slot)]||'构件'),
     role:clean([slot.node,slot.materialName,slot.role].filter(Boolean).join(' · '),185),
     access:edit?'允许主墙试色 · '+(book.geometry&&!slot.geometryLocked?'允许受限几何调整':'几何只读'):'保护面 · 只读，可提出修改意见',
     key:clean(slot.surfaceId||slot.key,140)};
@@ -91,7 +195,7 @@
  }
  function controlPoint(el,x,y){
   const b=el.getBoundingClientRect(),label=ctrlName(el);
-  const action=labels[el.id]||(el.dataset.zone?'切换工作区':el.dataset.part?'选择构件分组':el.dataset.tab?'切换参数页':el.dataset.view?'切换预览显示':el.dataset.value?'调整参数 '+el.dataset.value:el.dataset.color?'试用色卡 '+el.dataset.color:el.matches('select')?'选择选项':el.matches('input,textarea')?'输入参数':el.matches('a')?'打开链接':'界面操作');
+  const action=(el.id==='openDesk'&&zone===2?'查看景观铺地规则与素材库':labels[el.id])||(el.dataset.zone?'切换工作区':el.dataset.part?'选择构件分组':el.dataset.tab?'切换参数页':el.dataset.view?'切换预览显示':el.dataset.value?'调整参数 '+el.dataset.value:el.dataset.color?'试用色卡 '+el.dataset.color:el.matches('select')?'选择选项':el.matches('input,textarea')?'输入参数':el.matches('a')?'打开链接':'界面操作');
   const dialog=el.closest('dialog');
   return {kind:'control',label,role:action,access:el.matches(':disabled,[aria-disabled=true]')?'当前控件已禁用':'仅标注，不触发控件',
    el,dialog,signature:signature(el),u:Math.min(.90,Math.max(.10,(x-b.left)/b.width)),v:Math.min(.85,Math.max(.15,(y-b.top)/b.height))};
@@ -135,15 +239,19 @@
   if(!points.length||drawPending)return;
   drawPending=true;requestAnimationFrame(()=>{
    drawPending=false;
-   if(dlg.open)return;
    // Do not allow the previous bubbles to hide their own anchors when hit-testing.
    for(const p of points)p.button.style.pointerEvents='none';
+   if(editing)quick.style.pointerEvents='none';
    const boxes=points.map(p=>p.dialog&&!p.dialog.open?null:anchor(p));
    points.forEach((p,i)=>{
     const b=p.button,pos=boxes[i];b.style.pointerEvents='';
     if(!pos){b.hidden=true;return}
     b.hidden=false;b.style.left=Math.min(innerWidth-14,Math.max(14,pos[0]))+'px';b.style.top=Math.min(innerHeight-14,Math.max(14,pos[1]))+'px';
    });
+   if(editing){
+    quick.style.pointerEvents='';
+    if(editing.button.hidden)hideQuick();else positionQuick(editing);
+   }
   });
  }
  function refresh(){
@@ -151,7 +259,7 @@
   bar.setAttribute('aria-label','标注 '+points.length+' 处');
   points.forEach((p,i)=>{
    p.button.dataset.pin=i+1;p.button.textContent=i+1;
-   p.button.title=(i+1)+' · '+p.label+'，点击编辑，右键取消';
+   p.button.title=(i+1)+' · '+p.label+'　'+(p.note.trim()||'点此填写备注');
    p.button.setAttribute('aria-label',p.button.title);
   });
   if($('pinOpen'))$('pinOpen').textContent='标注 '+points.length+' 处';
@@ -161,29 +269,32 @@
  function remove(p){
   clearTimeout(timer);numeric='';
   const index=points.indexOf(p);if(index<0)return;
-  points.splice(index,1);p.button.remove();invalidate();
-  refs=[];needsReview=Boolean($('pinInstruction').value.trim());
+  hideQuick();points.splice(index,1);p.button.remove();invalidate();
+  refs=[];needsReview=needsReview||numbers(instruction.value).some(n=>n>=index+1);
   if(active===p)active=null;
   refresh();
-  if(dlg.open)open(points[index]||points.at(-1));
+  if(dlg.open)open(active||points[index]||points.at(-1),false);
  }
  function add(p){
   clearTimeout(timer);numeric='';
   const b=document.createElement('button');
-  Object.assign(p,{button:b,zone:names[zone],note:''});b.className='gmt-pin';b.type='button';b.hidden=true;
+  Object.assign(p,{button:b,zone:p.frame?'专业工具':names[zone],note:''});b.className='gmt-pin';b.type='button';b.hidden=true;
   (p.dialog||document.body).append(b);points.push(p);
-  b.onclick=()=>{refs=[];open(p)};refs=[];invalidate();refresh();
-  if(!p.dialog)notify('标注 '+points.length+' · '+p.label+'　按数字补充说明');
+  b.onclick=()=>{refs=[];invalidate();if(dlg.open)open(p,false);editQuick(p)};
+  refs=[];invalidate();refresh();
+  if(dlg.open)open(p,false);
+  editQuick(p);
  }
  let needsReview=false,refs=[];
- function open(p=points[0]){
-  clearTimeout(timer);numeric='';
-  active=p||null;
-  if(!dlg.open){
-   const owner=document.querySelector('dialog[open]')||document.body;
-   if(dlg.parentNode!==owner)owner.append(dlg);
-   dlg.showModal();
+ function open(p=points[0],focus=true){
+  clearTimeout(timer);numeric='';hideQuick();active=p||null;
+  const owner=layer();
+  if(!dlg.open||dlg.parentNode!==owner){
+   if(dlg.open)dlg.close();
+   owner.append(dlg);dlg.show();
   }
+  if(focus)compact=false;
+  layout();
   $('pinForm').hidden=!p;
   $('pinTitle').textContent=p?'标注 '+(points.indexOf(p)+1)+' / '+points.length:'标注与反馈';
   $('pinTabs').replaceChildren(...points.map((item,i)=>{
@@ -194,13 +305,12 @@
   if(!p)return;
   $('pinLabel').textContent=p.zone+'　/　'+p.label;
   $('pinRole').textContent=p.role;$('pinAccess').textContent=p.access;
-  $('pinContext').textContent=p.kind==='control'?'已读取控件名称与用途':p.kind==='viewport'?'画面相对坐标 '+[p.u,p.v].map(x=>Math.round(x*100)+'%').join('，'):p.kind==='map'?'已记录地图位置。换图后请重新定位。':'已记录表面位置，转动到背面时标记会隐藏。';
-  $('pinCaption').textContent='标注 '+(points.indexOf(p)+1)+' 的说明（必填）';
+  $('pinContext').textContent=p.frame?'专业工具内的画面标注，仅用于定位。':p.kind==='control'?'已读取控件名称与用途':p.kind==='viewport'?'画面相对坐标 '+[p.u,p.v].map(x=>Math.round(x*100)+'%').join('，'):p.kind==='map'?'已记录地图位置。换图后请重新定位。':'已记录表面位置，转动到背面时标记会隐藏。';
+  $('pinCaption').textContent='标注 '+(points.indexOf(p)+1)+' 的备注';
   $('pinNote').value=p.note;
-  $('pinScope').textContent=refs.length?'本次只分析标注 '+refs.map(q=>points.indexOf(q)+1).join('、'):'本次分析全部 '+points.length+' 处标注';
-  $('pinReview').hidden=!needsReview;
+  describeScope();
   $('pinProvider').textContent=typeof window.gameMapToolAnalyzePins==='function'?'本机根据控件信息、命中部件和说明判断调整类型，不上传、不执行修改。':'当前已定位控件和表面。此环境未接入 AI，可复制请求。';
-  describePoint();$('pinNote').focus();
+  describePoint();if(focus)note.focus();
  }
  function describePoint(){
   if(!active)return;
@@ -212,25 +322,83 @@
  review.textContent='确认已核对新的标注编号';review.className='border wide';
  review.onclick=()=>{needsReview=false;review.hidden=true;help.textContent='';};
  $('pinInstruction').after(review);
- bar.onclick=()=>{refs=[];open(active||points[0])};
+ bar.onclick=()=>{refs=[];invalidate();open(active||points[0])};
  $('pinClose').onclick=()=>dlg.close();
- dlg.addEventListener('close',()=>{if(!dlg.open&&dlg.parentNode!==document.body)document.body.append(dlg);if(refs.length){refs=[];invalidate()}schedule()});
+ dlg.addEventListener('close',()=>{if(!dlg.open){if(dlg.parentNode!==document.body)document.body.append(dlg);refs=[];invalidate()}schedule()});
  $('pinRemove').onclick=()=>{if(active)remove(active)};
- $('pinNote').oninput=()=>{if(active){active.note=$('pinNote').value;invalidate();describePoint()}};
- $('pinInstruction').oninput=invalidate;
- $('pinSave').onclick=()=>{
-  if(!$('pinNote').value.trim()){help.textContent='请先写明希望修改的内容。';$('pinNote').focus();return}
-  active.note=$('pinNote').value;dlg.close();
- };
+ note.oninput=()=>{if(active)updateNote(active,note.value)};
+ instruction.oninput=()=>{invalidate();describeScope()};
+ $('pinSave').onclick=()=>{if(active)updateNote(active,note.value);dlg.close()};
+ // Extract only references in the user's overall instruction, never in a per-pin
+ // note. Ignore dimensions, decimal values, ratios, durations and hex colors.
+ function numbers(input){
+  const digits='零一二三四五六七八九';
+  const text=input.replace(/[０-９]/g,v=>String.fromCharCode(v.charCodeAt(0)-65248))
+   .replace(/[①-⑳]/g,v=>'@'+(v.charCodeAt(0)-9311)+' ')
+   .replace(/#[0-9a-f]{3,8}\b/gi,' ').replace(/https?:\/\/[^\s]+/gi,' ');
+  const result=[];
+  for(const m of text.matchAll(/\d+|[一二两三四五六七八九十]{1,3}/gu)){
+   const raw=m[0],before=text.slice(0,m.index).trimEnd(),after=text.slice(m.index+raw.length).trimStart();
+   const prefix=/(?:标注(?:点)?|编号|第|@|#|图钉|点位)\s*$/.test(before);
+   const suffix=/^(?:号|处|个点|个标注|点位|标注)/.test(after);
+   const explicit=prefix||suffix;
+
+   if(!prefix&&/^号色/.test(after))continue;
+   if(!suffix&&/^(?:毫米|厘米|千米|米|公分|平方|英尺|英寸|像素|分米|层|个|组|件|栋|块|秒|分|时|小时|天|次|遍|倍|级|档|号色|度|步|行|列|条|楼|页|点钟|[a-z_%％°×])/i.test(after))continue;
+   if(/\d[:：.．×*\/\-–~]\s*$/.test(before))continue;
+   if(/^(?:[.:：．×*\/\-–~]\s*\d)/.test(after))continue;
+   if(!explicit&&(/[a-z_\-+×*＝=]/i.test(before.slice(-1))||/(?:到|为|宽|高|长|亮度|强度|曝光|尺寸|比例|角度|缩放|调成|增加|减小|减少|放大|缩小|提高|降低|第几|调整至|调整为|调整到)$/.test(before)))continue;
+   let number=Number(raw);
+   if(!Number.isInteger(number)){
+    if(!explicit&&!(/^[、,，和与及]\s*[一二三四五六七八九十]/.test(after)||
+      /[一二三四五六七八九十][、,，和与及]$/.test(before)&&!/^[致起样个次]/.test(after)))continue;
+    const [a,b]=raw.replace('两','二').split('十');
+    number=b===undefined?digits.indexOf(a):(a?digits.indexOf(a):1)*10+(b?digits.indexOf(b):0);
+   }
+   if(!explicit&&number>99)continue;
+   if((number>0||number===0&&explicit)&&!result.includes(number))result.push(number);
+  }
+  return result;
+ }
+ function selection(){
+  const ids=numbers(instruction.value);
+  const invalid=ids.filter(n=>!points[n-1]);
+  const subset=ids.length?ids.map(n=>points[n-1]).filter(Boolean):refs.length?refs:points;
+  return {invalid,subset};
+ }
+ function describeScope(){
+  const {invalid,subset}=selection();
+  $('pinScope').textContent=invalid.length?'没有标注 '+invalid.join('、')+'，请核对编号。':
+   '自动附带 '+subset.map(p=>points.indexOf(p)+1+' '+p.label).join('、')+' 的位置、识别信息及备注。';
+  $('pinReview').hidden=!needsReview;
+ }
+ function updateNote(p,value){
+  p.note=value;invalidate();
+  if(active===p){
+   if(note.value!==value)note.value=value;
+   describePoint();
+  }
+  if(editing===p&&quickNote.value!==value)quickNote.value=value;
+  p.button.title=(points.indexOf(p)+1)+' · '+p.label+'　'+(p.note.trim()||'点此填写备注');
+  p.button.setAttribute('aria-label',p.button.title);
+ }
  function request(){
   if(!points.length)return;
-  const subset=refs.length?points.filter(p=>refs.includes(p)):points;
-  const missing=subset.find(p=>!p.note.trim());
-  if(missing){open(missing);help.textContent='请补充标注 '+(points.indexOf(missing)+1)+' 的说明。';return}
+  const {subset,invalid}=selection();
+  if(invalid.length){help.textContent='请改正无效编号 '+invalid.join('、')+' 后再发送。';instruction.focus();return}
   if(needsReview){help.textContent='编号已变更，请核对整体要求中引用的数字。';return}
-  return {points:subset.map(({kind,label,zone,role,access,note},i)=>({
-   number:points.indexOf(subset[i])+1,kind,label,zone,role,access,note:note.trim()
-  })),instruction:$('pinInstruction').value.trim()};
+  const raw=instruction.value.trim();
+  const missing=subset.find(p=>!p.note.trim());
+  if(missing&&(!raw||!/[a-z\u3400-\u9fff]/i.test(raw.replace(/标注|编号|和|与|第|号|点|[一二两三四五六七八九十]/gu,'')))){
+   open(missing);help.textContent='请补充标注 '+(points.indexOf(missing)+1)+' 的备注或整体要求。';return;
+  }
+  const rows=subset.map(p=>({number:points.indexOf(p)+1,kind:p.kind,label:p.label,zone:p.zone,role:p.role,access:p.access,
+   note:p.note.trim(),position:p.kind==='viewport'?'画面相对坐标 '+[p.u,p.v].map(x=>Math.round(x*100)+'%').join('，'):p.key||p.signature||''}));
+  const message=['请逐点核对控件功能或建筑部件，结合人工说明给出修改建议。仅分析，不改动原件。',
+   raw?'整体要求　'+raw:'',
+   ...rows.map(p=>[p.number+'. '+p.zone+' / '+p.label,p.role,p.access,p.position,'人工备注　'+(p.note||'未单独备注，参照整体要求')].filter(Boolean).join('\n'))
+   ].filter(Boolean).join('\n\n');
+  return {points:rows,instruction:raw,message};
  }
  $('pinAnalyze').onclick=async()=>{
   const body=request();if(!body)return;
@@ -250,9 +418,7 @@
  };
  $('pinCopy').onclick=async()=>{
   const body=request();if(!body)return;
-  const text=['请逐点核对控件功能或建筑部件，结合人工说明给出修改建议。仅分析，不改动原件。',
-   ...body.points.map(p=>[p.number+'. '+p.zone+' / '+p.label,p.role,p.access,'人工说明　'+p.note].join('\n')),
-   body.instruction?'整体要求　'+body.instruction:''].filter(Boolean).join('\n\n');
+  const text=body.message;
   try{await navigator.clipboard.writeText(text);help.textContent='已复制 '+body.points.length+' 处标注。'}
   catch{const fallback=$('pinFallback');fallback.hidden=false;fallback.value=text;fallback.select();help.textContent='已选中，请按 Ctrl+C 复制。'}
  };
@@ -272,7 +438,7 @@
    }
    refs=ids.map(i=>points[i-1]);invalidate();open(refs[0]||points[0]);
   }
-  $('pinReferences').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();jump()}};
+  $('pinReferences').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();jump()}};
   $('pinOpen').onclick=jump;
   input.addEventListener('keydown',e=>{
    if(e.key==='Enter'&&!e.isComposing&&/^\s*\d+(?:[、,，\s]+\d+)*\s*$/.test(input.value)){
@@ -297,16 +463,16 @@
    const p=points.find(pt=>pt.button===marker);
    if(p)remove(p);return;
   }
-  if(dlg.open||t.closest('#pinList,.pinPrompt'))return;
+  if(t.closest('#pinList,.pinPrompt,#pinQuick,#pinDialog'))return;
   const el=t.closest(control);
   if(t!==canvas&&(!el||el.matches('input[type=password]')))return;
   e.preventDefault();e.stopPropagation();
   if(press&&performance.now()-press.time<3000&&Math.hypot(press.x-e.clientX,press.y-e.clientY)>5)return;
-  if(points.length>=99){notify('当前最多可标注 99 处。请先复制反馈或取消部分标注。');return}
   if(el){
    const old=points.find(p=>p.el===el);
    if(old){remove(old);return}
   }
+  if(points.length>=99){notify('当前最多可标注 99 处。请先复制反馈或取消部分标注。');return}
   add(t===canvas?canvasPoint(e.clientX,e.clientY):controlPoint(el,e.clientX,e.clientY));
  },true);
  function digit(e){
@@ -348,7 +514,7 @@
   let start;
   d.addEventListener('pointerdown',e=>{start=e.button===2?[e.clientX,e.clientY]:null},true);
   d.addEventListener('contextmenu',e=>{
-   if(e.shiftKey||!ready||dlg.open||!$('studioDialog').open)return;
+   if(e.shiftKey||!ready||!$('studioDialog')?.open)return;
    const el=e.target.closest(control+', canvas');
    if(!el||el.matches('input[type=password]'))return;
    e.preventDefault();e.stopPropagation();
@@ -362,13 +528,15 @@
    item.dialog=$('studioDialog');item.frame=true;item.signature='';
    if(isCanvas){
     const hit=d.defaultView.gmtProbe?.(x,y),r=el.getBoundingClientRect();
-    Object.assign(item,{kind:hit?'part':'viewport',label:clean((hit&&partNames[hit.role.split(' · ')[0]])||hit?.label||'专业工具预览'),hit:hit?.key,
+    Object.assign(item,{kind:hit?'part':'viewport',label:clean((hit&&partNames[hit.role?.split(' · ')[0]])||hit?.label||'专业工具预览'),hit:hit?.key,
      role:clean(hit?.role||'画面位置 · 未命中模型表面'),access:'仅定位，沿用当前编辑器的权限',
      u:(x-r.left)/r.width,v:(y-r.top)/r.height});
    }
-   add(item);item.zone='专业工具';
+   add(item);
   },true);
   d.addEventListener('keydown',digit,true);
+  d.addEventListener('keydown',escape,true);
+  d.addEventListener('pointerdown',outside,true);
   for(const event of ['scroll','pointerup','wheel','change','click','input'])d.addEventListener(event,schedule,true);
   new MutationObserver(schedule).observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
   d.addEventListener('load',e=>{if(e.target.tagName==='IFRAME')connect(e.target)},true);
@@ -383,6 +551,6 @@
  document.addEventListener('scroll',schedule,true);
  new ResizeObserver(schedule).observe(canvas);
  new MutationObserver(records=>{
-  if(points.length&&records.some(r=>!r.target.closest?.('.gmt-pin,#pinDialog')&&(r.type!=='attributes'||r.target!==canvas)))schedule();
+  if(points.length&&records.some(r=>!r.target.closest?.('.gmt-pin,#pinDialog,#pinQuick')&&(r.type!=='attributes'||r.target!==canvas)))schedule();
  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open','class']});
 })();

@@ -35,11 +35,6 @@ function refresh(){
     $('walk').textContent=$('target').value==='asset'?'打开已选模型 ↗':'打开'+(testMaps[targetSelect.value]?.name||examples[targetSelect.value])+' ↗';}
   const cards=styles.map(s=>{
     const card=make('section');card.className='profile';card.append(make('h3',s.name));
-    const pair=make('div');pair.className='pair';
-    if(s.refs)for(const [field,caption] of [['smallScene','参考场景'],['projectImage',s.code==='letter'?'屋顶俯视':'故宫同机位']]){
-      if(!s.refs[field])continue;
-      const fig=make('figure'),img=make('img'),link=make('a');img.alt=s.name+' · '+caption;img.src=s.refs[field];link.href=img.src;link.target='_blank';link.rel='noopener';link.append(img);fig.append(link,make('figcaption',caption));pair.append(fig);
-    }
     const skill=make('p',s.skills.join(' · '));skill.className='skills';
     const link=make('a','在所选场景查看 ↗');link.href=urlFor(s,$('target').value,stageList);link.target='_blank';link.rel='noopener';
     const prompt=make('div'),reference=make('div');prompt.className=reference.className='interpretation';
@@ -57,7 +52,7 @@ function refresh(){
       const action=make('a',title),url=urlFor(s,$('target').value,['geometry','shader','post']);
       url.searchParams.set('tool',id);url.searchParams.set('view','iso');action.href=url.href;editors.append(action);
     }
-    const sample=make('details');sample.hidden=!s.refs;sample.append(make('summary','已有工程样张'),pair);card.append(prompt,reference,sample,editors,skill);
+    card.append(prompt,reference,editors,skill);
     if(!needFile)card.append(link);
     return card;
   });$('profiles').replaceChildren(...cards);

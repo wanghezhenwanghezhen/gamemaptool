@@ -1,0 +1,27 @@
+.info{container-type:inline-size;justify-content:flex-start;gap:8px}
+.info button{white-space:nowrap;flex:none}
+.planPick,.planRow,#mapReview{display:flex;align-items:center;gap:6px}
+.planPick{margin-right:auto;flex:1;min-width:0}
+#planMenu{flex:0 1 auto;min-width:0;display:flex;text-align:left;gap:5px;padding-inline:4px}
+#planName{display:block;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+#planState{color:#546f89;white-space:nowrap}
+#addPlan{width:30px;padding:4px;color:#21659e;background:#edf5fc}
+#planInput{display:block;width:100%;margin:8px 0;padding:9px 12px;border:1px solid #bdccda;border-radius:7px}
+#planError{color:#aa3c31}
+.planRow{justify-content:flex-end}
+#planRows{display:grid;gap:8px;max-height:47dvh;overflow:auto}
+#planRows button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;text-align:left;padding:12px;border:1px solid #dce5ed;white-space:normal}
+#planRows [aria-pressed=true]{border-color:#22659d;background:#eaf3fc}
+#planRows strong,#planRows small{overflow-wrap:anywhere}
+#planRows span,#planRows small{font-size:12px;color:#45647e}
+#planRows small{grid-column:1/-1}
+#mapReview{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:white;box-shadow:0 4px 20px #17375222;border-radius:10px;padding:8px;z-index:5;max-width:96%;width:max-content;flex-wrap:wrap;font-size:13px;justify-content:center}
+#mapReview button{padding:7px 9px;font-size:13px}
+#parts .part:disabled,#parts .part:disabled svg,#parts .part:disabled .count{color:#8d98a4;background:transparent;cursor:not-allowed;opacity:1}
+#buildingTint{height:32px;padding:2px;min-width:50px;cursor:pointer}
+#siteDialog{padding:0;width:min(1110px,92vw);max-width:92vw;height:min(760px,88dvh);max-height:88dvh;overflow:hidden}
+#siteDialog[open]{display:grid;grid-template-rows:54px minmax(0,1fr)}
+#siteDialog iframe{width:100%;height:100%;border:0}
+@container(max-width:610px){#planState,.info #save svg{display:none}#planAlert,#save,#next{padding-inline:7px;font-size:12px}}
+@container(max-width:430px){#planAlert{position:absolute;bottom:66px;left:12px;z-index:4;background:#eff6fe;border:1px solid #ccddea}#planMenu{gap:2px;font-size:12px}#addPlan{width:22px}.planPick{gap:2px}}
+@media(max-width:480px){.info{padding-inline:5px;gap:4px}#mapReview{top:65px}#mapReview b{width:100%;text-align:center}}

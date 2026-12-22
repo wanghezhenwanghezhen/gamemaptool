@@ -1,4 +1,3 @@
-
 /* Review annotations use the host workbench color and control tokens. */
 #pinList{gap:5px;padding:5px 7px;color:var(--blue)}
 #pinCount{padding:0 5px;min-width:19px;line-height:19px;border-radius:12px;background:var(--blue);color:white;font-size:11px}
@@ -33,4 +32,39 @@ button.gmt-pin:hover:not(:disabled){background:#0c426e}
  .pinPrompt{grid-template-columns:minmax(0,1fr) auto}
  .pinPrompt label{grid-column:1/-1}
  #pinDialog textarea{font-size:16px}
+}
+
+#pinDialog,#pinQuick{margin:0;padding:0;position:fixed;inset:auto;border:1px solid #c7d7e6;
+ background:white;color:var(--text);border-radius:11px;box-shadow:0 10px 36px #0d305329,0 2px 6px #0d305314;
+ overflow:hidden;z-index:230;max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px)}
+#pinDialog[open]{display:flex;flex-direction:column}
+#pinDialog>.sideTitle{height:45px;padding:0 7px;display:flex;align-items:center;gap:2px}
+#pinDialog #pinTitle{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+#pinDialog .pinContent{flex:1;min-height:0;padding:12px 16px 18px;overflow:auto;overscroll-behavior:contain}
+#pinDialog.isCompact .pinContent,#pinDialog.isCompact #pinResize{display:none}
+#pinMove{display:flex;flex:1;gap:7px;align-items:center;height:100%;padding-left:6px;touch-action:none;cursor:grab;user-select:none}
+#pinMove:active{cursor:grabbing}
+#pinMove:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+#pinMove span{color:var(--soft);font-size:18px}
+#pinMin,#pinMax{font:18px/1 Arial;color:#486886}
+#pinResize{position:absolute;right:0;bottom:0;width:20px;height:20px;
+ padding:0;touch-action:none;cursor:nwse-resize;z-index:3;border-radius:0 0 10px 0;
+ background:linear-gradient(135deg,transparent 45%,#7996b2 46% 51%,transparent 52% 61%,#7996b2 62% 67%,transparent 68%)}
+#pinResize:hover{background-color:var(--tint)}
+#pinDialog textarea,#pinQuick textarea{font:inherit;line-height:1.45;width:100%;padding:7px 9px;color:var(--text);border:1px solid #c7d6e5;border-radius:6px;resize:vertical}
+#pinDialog .pinHelp,#pinScope,#pinProvider{font-size:12px}
+#pinScope{max-height:80px;overflow:auto}
+#pinQuick{z-index:255;width:262px;padding:7px 10px 10px;overflow:auto;line-height:1.5}
+#pinQuick textarea:focus,#pinDialog textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+#pinQuick>div{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#pinQuick>div:last-child{margin-top:6px}
+#pinQuickTitle{margin:0;font-weight:600;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#pinQuick textarea{display:block;min-height:52px;max-height:96px;resize:none}
+#pinQuickClose{width:26px;height:26px;flex:none}
+#pinQuickDone,#pinQuickMore{padding:4px 11px;font-size:13px}
+#pinQuickMore{color:var(--blue);margin-left:-7px}
+@media(max-width:600px){
+ #pinDialog textarea,#pinQuick textarea{font-size:16px}
+ #pinDialog .pinContent{padding:10px 12px 15px}
+ #pinDialog .pinRow{gap:4px}#pinDialog .pinRow button{padding:6px 9px}
 }

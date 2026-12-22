@@ -11,7 +11,7 @@ const registered = {
 
 };
 export const testMaps=Object.freeze(Object.fromEntries(Object.entries(registered).filter(([id])=>project.maps.includes(id))));
-export const examples=Object.freeze({postbox:'搪瓷邮筒',...(project.letter?{letter:'字母屋顶'}:{})});
+export const examples=Object.freeze({postbox:'搪瓷邮筒'});
 const storageKey='env-art.processing-map.v1';
 export function chosenMap(stage,query=new URLSearchParams(location.search)){
   let stored;
@@ -26,8 +26,11 @@ export function rememberMap(id){
   try{sessionStorage.setItem(storageKey,id);}catch{}
 }
 export function mapOptions(select){
-  for(const [id,m] of Object.entries(testMaps))select.add(new Option(m.name,id));
-  for(const [id,label] of Object.entries(examples))select.add(new Option(label,id));
+  const current=new URLSearchParams(location.search).get('map');
+  for(const [id,m] of Object.entries(testMaps)){
+    if(!id.startsWith('ring2')&&id!==current)continue;
+    select.add(new Option((id==='ring2'?'全地图 · ':id==='ring2-building'?'建筑 · ':'')+m.name,id));
+  }
 }
 function register(group,id,name,category,editable){
   group.name=name;

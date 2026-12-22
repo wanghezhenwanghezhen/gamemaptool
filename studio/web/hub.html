@@ -9,15 +9,20 @@
 </head>
 <body>
 <header id="head" hidden><strong>GameMapTool</strong><span>专业工具</span><a href="../index.html">返回工作台</a></header>
-<main id="library">
-  <div class="bar">
-    <h1>参数包</h1>
-    <div class="switch" role="group" aria-label="参数范围">
-      <button id="global" aria-pressed="true">全局</button><button id="building" aria-pressed="false">建筑</button>
-    </div>
-    <span id="local">仅保存到当前浏览器</span>
+<div class="bar">
+  <div class="switch" role="group" aria-label="专业工具">
+    <button id="packages" aria-pressed="true" aria-controls="library">参数包</button>
+    <button id="preview" aria-pressed="false" aria-controls="bench">预览</button>
   </div>
-  <p class="lead" id="scopeHelp"></p>
+  <span id="local">仅保存到当前浏览器</span>
+  <div id="editorBar" hidden>
+    <span id="title"></span>
+    <button id="apply" class="blue">试用</button>
+    <button id="keep">存为新包</button>
+    <button id="export">导出 JSON</button>
+  </div>
+</div>
+<main id="library">
   <section id="columns" aria-label="三项专业工具"></section>
   <div class="find">
     <label for="find">查找参数包</label>
@@ -26,24 +31,22 @@
     <span id="count" aria-live="polite"></span>
   </div>
   <div id="feedback" role="status"></div>
-  <details><summary>导入格式与使用限制</summary>
-    <p>全局支持 map-style/1。上传后仅复用所选工序，载入原文件时核对来源与材质槽。纯图片仅支持后处理。建筑支持 env-art.stage/1。请在同一模型和工序中使用，模型的可调部位取决于分件和绑定。建筑后处理也支持 env-art.post v1。</p>
-    <p>上传 JSON 只读入本机。内置参数需在编辑器内点“试用”后生效，调试会更新该编辑器的浏览器草稿。已有调整请先导出。切换工作台或端口时，需重新选择文件和导入参数。这里不会改写工程原件或提交工单。</p>
+  <details><summary>上传与使用范围</summary>
+    <p>通用参数可用在整张地图或单栋建筑。点“复制”可另起名称。内置包改名只改本机显示，不会改变参数。</p>
+    <p>仅上传本机 JSON，单包上限 2 MiB。已绑定来源、部件或多个材质槽的旧配方仍核对原文件和权限，改名不解除绑定。支持 map-style/1、env-art.stage/1、env-art.post v1 与 gmt.parameters/1。</p>
+    <p>调试只更新浏览器草稿，不回写工程或工单。按来源保存的旧配方可在预览中继续调节和导出。</p>
   </details>
 </main>
 <section id="bench" hidden>
-  <div id="editorBar">
-    <button id="back">← 参数包</button>
-    <span id="title"></span>
-    <button id="apply" class="blue">试用</button>
-    <button id="keep">存为新包</button>
-    <button id="export">导出 JSON</button>
-  </div>
-  <div id="status" role="status"></div>
+  <div id="sourceBar"><label for="processingScene">加工场景</label><select id="processingScene"></select><button id="importModel">导入 GLB</button><input id="sourceFile" type="file" accept=".glb" hidden><span id="status" role="status"></span></div>
   <div id="mount"></div>
 </section>
 <dialog id="saveDialog">
- <form id="saveForm"><label for="name">参数包名称</label><input id="name" type="text" maxlength="48" required autocomplete="off"><div class="buttons"><button type="button" id="cancel">取消</button><button class="blue">保存到本机</button></div></form>
+ <form id="saveForm"><label for="name">参数包名称</label><input id="name" type="text" maxlength="48" required autocomplete="off"><div class="buttons"><button type="button" id="cancel">取消</button><button class="blue" id="submitName">保存到本机</button></div></form>
+</dialog>
+<dialog id="manage">
+ <h2 id="manageTitle"></h2><p id="manageHint"></p>
+ <div class="buttons"><button id="rename">改名</button><button id="duplicate">复制并改名</button><button id="download">导出</button><button id="remove">移除</button><button id="dismiss">关闭</button></div>
 </dialog>
 <input id="uploadFile" type="file" accept=".json,application/json" hidden>
 <script type="module" src="hub.js"></script>

@@ -1,6 +1,6 @@
 # GameMapTool
 
-建筑与地图制作系统 · 0.6.0
+建筑与地图制作系统 · 0.7.0
 
 - `npm start` 打开 [GameMapTool 工作台](http://127.0.0.1:15314/)。前期分析、建筑制作、地图编辑、效果优化共享同一项目。各区可以打开，实际操作取决于文件、选区、工单和绑定。
 - `src/`、`studio/` 与 `skills/` 提供五个工序、语义身份、版本锁和候选回执。`npm run lab` 仅供开发回归，工作台不需要启动该服务。两者校验同一 `studio/lock.json`。所有项目模块都随本仓提供。
@@ -14,11 +14,11 @@
 
 地标项目可接入[分件灰模、材质与装配复核流程](landmarks.md)。示例服务提供所需的浏览器模块，项目宿主负责提供语义灰模、编辑权限和配方。
 
-旧版浏览器候选保留原键。新版本按模型、登记表和工作台版本分开保存。同源同模型时可在「依赖版本」中导出 0.3 候选 JSON，请在对应旧版本查看。旧审批不自动沿用。
+在画布下方点击方案名切换或重命名，用加号新增副本。切换前自动保存当前方案。建筑修改保存后可以暂缓同步，确认同步后还需审核地图效果，可还原。右键标注后在点旁填备注，整体要求里的编号在发送本机分析前补全。旧版浏览器候选保留原键。新版本按模型、登记表和工作台版本分开保存。同源同模型时可在「依赖版本」中导出 0.3 候选 JSON，请在对应旧版本查看。旧审批不自动沿用。
 
 ## 专业工具与验证
 
-在[专业工具](http://127.0.0.1:15314/?panel=tools)窗口切换全局和建筑参数包。几何、着色和后处理分别提供调试、保存与上传。样本、材质目录、批量对照和水面试验从所属工作区进入。详见[操作说明](docs/studio.md)。
+在[专业工具](http://127.0.0.1:15314/?panel=tools)窗口切换「参数包」和「预览」。加工场景可选当前地图、已识别的建筑或当前制作单体。通用参数包可以复制、改名后在不同对象间试用。几何、着色和后处理分别提供调试、保存与上传。样本、材质目录、批量对照和水面试验从所属工作区进入。详见[操作说明](docs/studio.md)。
 
 详见[整合说明](docs/studio.md)及[地图测试清单](docs/map-package-tests.md)。配置好 GIS 环境后运行 `npm run test:maps`。`npm run sync` 同时核对编辑器文件及七个共用模块。`npm run export:packages` 的 Studio 目标仍然仅输出七个核心文件，避免整仓覆盖旧工程。
 
@@ -40,15 +40,15 @@ npm start
 
 | 工序 | 可复制到对话框的技能地址 | 宿主动作 |
 |---|---|---|
-| 地图数据导入 | [intake](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.6.0/skills/intake/SKILL.md) | sourceFromMap、openMap、名单 |
-| 白模分析 | [white](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.6.0/skills/white/SKILL.md) | 确认名单后生成 GLB、平面图和四份分析 |
-| 几何编辑 | [geometry](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.6.0/skills/geometry/SKILL.md) | 部件三轴缩放、五类独立候选形体 |
-| 着色 | [shading](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.6.0/skills/shading/SKILL.md) | 固有色、粗糙度、金属度和恢复 |
-| 后处理 | [post](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.6.0/skills/post/SKILL.md) | 九种画风含原始、曝光、色调与景深 |
+| 地图数据导入 | [intake](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.7.0/skills/intake/SKILL.md) | sourceFromMap、openMap、名单 |
+| 白模分析 | [white](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.7.0/skills/white/SKILL.md) | 确认名单后生成 GLB、平面图和四份分析 |
+| 几何编辑 | [geometry](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.7.0/skills/geometry/SKILL.md) | 部件三轴缩放、五类独立候选形体 |
+| 着色 | [shading](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.7.0/skills/shading/SKILL.md) | 固有色、粗糙度、金属度和恢复 |
+| 后处理 | [post](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.7.0/skills/post/SKILL.md) | 九种画风含原始、曝光、色调与景深 |
 
 示例提示词
 
-> https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.6.0/skills/shading/SKILL.md 只把选中主墙改为 #B793D0，保留门窗、屋面和地面。返回变动部件与恢复方式。
+> https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.7.0/skills/shading/SKILL.md 只把选中主墙改为 #B793D0，保留门窗、屋面和地面。返回变动部件与恢复方式。
 
 试验台能从链接选中工序和识别一个明确的十六进制颜色，其余参数由控件给出。完整语义理解由接入平台调用自己的模型。普通聊天只能阅读其可访问的内容。复制链接不会安装软件、注册授权或自动获取用户文件。
 
