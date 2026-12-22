@@ -61,7 +61,7 @@ export async function snapshot() {
 export async function coreLock(moduleBytes) {
   const files={'modules.lock.json':sha(moduleBytes)};
   const required=['package-lock.json','studio/lock.json','tools/studio.mjs','tools/sync.mjs','tools/modules.mjs',
-    'src/dispatch.mjs','src/router.mjs','src/context.mjs','src/pipeline.mjs','src/scene.mjs','src/city.mjs','src/city-tools.mjs',
+    'src/dispatch.mjs','src/router.mjs','src/context.mjs','src/pipeline.mjs','src/scene.mjs','src/city.mjs','src/placement.mjs','src/city-tools.mjs',
     ...stages.flatMap(k=>['manifest.json','example.json','SKILL.md','prompt.md'].map(n=>'skills/'+k+'/'+n))];
   for(const path of required)files[path]=sha(await read(path));
   return {repository:'wanghezhenwanghezhen/gamemaptool',release,files};

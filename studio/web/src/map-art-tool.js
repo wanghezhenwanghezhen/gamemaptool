@@ -36,7 +36,8 @@ function refresh(){
   const cards=styles.map(s=>{
     const card=make('section');card.className='profile';card.append(make('h3',s.name));
     const pair=make('div');pair.className='pair';
-    if(s.refs)for(const [field,caption] of [['smallScene','街角小场景'],['projectImage',s.code==='letter'?'屋顶俯视':'故宫同机位']]){
+    if(s.refs)for(const [field,caption] of [['smallScene','参考场景'],['projectImage',s.code==='letter'?'屋顶俯视':'故宫同机位']]){
+      if(!s.refs[field])continue;
       const fig=make('figure'),img=make('img'),link=make('a');img.alt=s.name+' · '+caption;img.src=s.refs[field];link.href=img.src;link.target='_blank';link.rel='noopener';link.append(img);fig.append(link,make('figcaption',caption));pair.append(fig);
     }
     const skill=make('p',s.skills.join(' · '));skill.className='skills';

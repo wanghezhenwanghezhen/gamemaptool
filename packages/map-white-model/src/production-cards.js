@@ -63,13 +63,18 @@ function resolveRoute(p,binding,catalog,base){
   }
   return {category:category??null,...(binding.researchSubject?.name===p.name && binding.researchSubject?.source?.trim()?{researchSubject:{name:p.name,source:binding.researchSubject.source}}:{}),method:category==='地标建筑'?'gemini-stage-gaps':category?'versioned-library':'await-classification',
     basis:binding.basis??p.classification?.basis?.category??(classified?'snapshot.classification':mapped.length?p.sourceRef:null),alternatives,
+    ...(category==='地标建筑'?{research:{state:'route-only',invocationVerified:false}}:{}),
     decision:binding.categoryDecision??null,sources,issues,
     status:issues.length?'needs-review':category==='地标建筑'?'research-by-gap':'matched'};
 }
 
-function shared(p){
-  const result=[...(p.facts??[])];
-  if(p.use&&!result.some(f=>f.field==='use'&&f.scope==='whole-building'))result.push({field:'use',value:p.use,scope:'whole-building',source:p.sourceRef??p.heightSource,
+function shared(p,isGame){
+  // A station role drives the game graph. It is never observed evidence of use.
+  const role=isGame ? p.gameDecision?.role??p.use : undefined;
+  const use=isGame ? p.gameDecision?.observedUse : p.use;
+  const result=(p.facts??[]).filter(f=>!isGame||f.field!=='use'||f.value!==role||
+    (f.status==='confirmed'&&f.source&&f.value!=='名片'));
+  if(use&&use!==role&&!result.some(f=>f.field==='use'&&f.scope==='whole-building'))result.push({field:'use',value:use,scope:'whole-building',source:p.sourceRef??p.heightSource,
     status:p.provenance==='adopted-design-proposal'?'design':'observed'});
   if(p.height!=null && !result.some(f=>f.field==='height'&&f.scope==='whole-building'))result.push({field:'height',value:p.height,scope:'whole-building',unit:'axis-vertical',
     source:p.heightSource,status:['osm.height','reviewed.source'].includes(p.heightSource)?'observed':'design'});
@@ -149,16 +154,26 @@ export function productionCards({project,scene,inventory,opt,write,inputHash}){
     const binding=config.bindings.find(b=>b.entityId===p.id)??{entityId:p.id};
     const route=resolveRoute(p,binding,config.catalog??[],base);
     const methodPlan=designControls(p,route,project.units,binding.methodInputs,project.revision,file=>checkedFile(base,file));
-    const facts=shared(p),injection=stageInjections(p,facts,binding,project.revision,{...project.source?.context,designSources:route.sources,horizontalUnit:project.units.horizontal,verticalUnit:project.units.vertical}),cards=[],key=digest(p.id).slice(0,20);
+    const facts=shared(p,project.source.format==='game-grid'),injection=stageInjections(p,facts,binding,project.revision,{...project.source?.context,designSources:route.sources,horizontalUnit:project.units.horizontal,verticalUnit:project.units.vertical}),cards=[],key=digest(p.id).slice(0,20);
     const isGame=project.source.format==='game-grid';
     let polygon=p.geometry;
     if(isGame){
       const [x,y,w,h]=p.rect;
       polygon={type:'Polygon',coordinates:[[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]]]};
     }
-    const boundary={field:isGame?'game-plot':'source-footprint',geometry:polygon,units:project.units,appliesTo:p.id,
+    const footprint=p.gameDecision?.footprint;
+    const metersPerCell=project.layout?.game?.metersPerCell??footprint?.metersPerCell;
+    const blockedPlot=isGame ? p.gameDecision?.footprint?.mode!=='source-footprint'
+      : project.source.format==='osm'&&(!p.geometry||
+        (p.geometry.type==='MultiPolygon'&&p.geometry.coordinates.length!==1));
+    const placementReview={
+      scope:isGame?'illustrative-game-layout':'source-layout',
+      singleReplacement:blockedPlot?'blocked':'pending-review',
+      required:['source-outline','member-identity','metric-scale','orientation','height-evidence',
+        'ground-and-paving','landscape-and-access','before-after-review']};
+    const boundary={placementReview,...(isGame?{footprint:footprint??null}:{}),field:isGame?'game-plot':'source-footprint',geometry:polygon,units:project.units,appliesTo:p.id,
       interpretation:project.source.format==='work-order' ? 'work-order plot boundary in metres' :
-        project.source.format==='game-grid'?'game plot in U, 3 metres per cell':project.source.format==='osm'?'observed building outline or adopted design footprint':'calibrated design cell boundary',
+        project.source.format==='game-grid'?('illustrative game plot in U, '+(metersPerCell??'unknown')+' metres per cell'):project.source.format==='osm'?'observed building outline or adopted design footprint':'calibrated design cell boundary',
       strength:'required',source:isGame?project.revision:p.sourceRef??project.source.sha256};
     const priorEntity=prev?.entities.find(e=>e.id===p.id);
     let inherited=[];

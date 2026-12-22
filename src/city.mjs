@@ -1,3 +1,4 @@
+import {placementCheck} from './placement.mjs';
 import {join} from 'node:path';
 import {mkdir,mkdtemp,readFile,writeFile} from 'node:fs/promises';
 import {isDeepStrictEqual as same} from 'node:util';
@@ -115,6 +116,14 @@ export async function openCity({directory,output,pairSha256,whiteRunner,previewO
     }
   };
   return {folder,inputId,
+    async reviewReplacement(proposal,receipts={}){
+      check(status==='ready'&&!working,'not ready');
+      await readPair(folder,pairSha256);
+      check(proposal?.whiteSHA===model&&sha(await readFile(join(dest,'scene.glb')))===model,'white model changed');
+      const parcel=data.source.parcels.find(p=>p.id===proposal.sourceId);
+      const review=placementCheck(parcel,proposal,receipts);
+      return {...review,pairSha256,whiteSHA:model,sceneHash:proposal.sceneHash,previewOnly};
+    },
     approveRoster(pin){
       check(!working&&!previewOnly&&status==='roster'&&pin===inputId,'no matching roster');
       status='approved';

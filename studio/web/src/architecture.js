@@ -1,3 +1,4 @@
+import {identities as roleIdentities} from './role-palette.js';
 import {archControls,profiles,validateArchValues,identityRamps,candidateTones,toneKeys} from './architecture-profiles.js';
 import {createBuildingLabels} from './building-labels.js';
 import {installArchitectureShader} from './architecture-shader.js';
@@ -144,7 +145,7 @@ export function createArchitecture(T,root,annotationBounds=null){
         const programVariant=cacheKey===T.Material.prototype.customProgramCacheKey?hook.toString():cacheKey.call(original);
         const native=original.isShaderMaterial||original.isRawShaderMaterial||hook!==T.Material.prototype.onBeforeCompile;
         const archRole=role??null;
-        const identity=supplied?.identityFamily??md.identityFamily??md.identity_family??ud.identity_family??post?.[1]??ids[archRole];
+        const identity=supplied?.identityFamily??md.identityFamily??md.identity_family??ud.identity_family??post?.[1]??ids[archRole]??roleIdentities[archRole];
         const tones=tonesFrom(supplied?.tones??md.requested_tones??md.tones??ud.requested_tones);
         const wall=walls.has(archRole)&&!locked&&e.category!=='prop'&&!ground;
         slots.push({mesh,index,original,role:archRole,key,label:post||!role?original.name||key:labels[key]||key,locked,native,

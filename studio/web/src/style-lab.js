@@ -12,7 +12,6 @@ import {disposeSampleTree} from './dispose.js';
 import {createArchitecture,profiles} from './architecture.js';
 import {handoffFile,takeFile} from './stage-handoff.js';
 import {examples,testMaps,chosenMap,rememberMap,mapOptions,loadTestMap,visibleLayerHit,applyWorldDaylight} from './test-maps.js';
-import {createDistrict} from './district.js';
 import {createAtmosphere,materialLightMapPlugin} from './lighting-weather.js';
 import {createEditorPanel} from './editor-panel.js';
 import {studioDocument,restoreDocument,writeDocument,defaultMaterial,defaultEnvironment,effectiveEnvironment,envBase} from './editor-settings.js';
@@ -363,7 +362,7 @@ function setMaterialClose(enabled){
     rig.restorePose({mode:'roam',position:eye.toArray(),look:pivot.toArray()});
     $('projection').value='roam';setProjection(false);
   }else{
-    $('projection').value='iso';setProjection(false);rig.home();frameDistrict();
+    $('projection').value='iso';setProjection(false);rig.home();frameScene();
   }
   post.resetHistory();invalidate();
 }
@@ -403,14 +402,14 @@ $('worldDaylight').onchange=()=>{
   invalidate();
 };
 $('financeView').onclick=()=>{financeView();rememberView('finance');};
-$('worldOverview').onclick=()=>{rememberView(null);$('projection').value='iso';setProjection(false);rig.home();frameDistrict();invalidate();};
-function frameDistrict(){
+$('worldOverview').onclick=()=>{rememberView(null);$('projection').value='iso';setProjection(false);rig.home();frameScene();invalidate();};
+function frameScene(){
   if(model?.userData.ringWorld&&rig.mode==='iso'){
     const [a,b]=model.userData.ringWorld.bounds,camera=rig.camera;
     const viewBox=new T.Box3(new T.Vector3(...a),new T.Vector3(...b)).applyMatrix4(camera.matrixWorldInverse);
     const size=viewBox.getSize(new T.Vector3()),aspect=camera.right/camera.top;
     rig.zoom(Math.max(size.y,size.x/aspect)/(1.84*camera.top));
-  }else if(sceneKey==='district')rig.zoom(.84);else if(shopCase(model))rig.zoom(.82);
+  }else if(model?.userData.testMapId==='ring2')rig.zoom(.56);else if(shopCase(model))rig.zoom(.82);
 }
 function setProjection(animate=true,anchor=null){rig.setMode($('projection').value,animate===true,anchor,limitSightline);
   $('anchorView').disabled=!model||Boolean(model.userData.boardSize);
@@ -439,12 +438,23 @@ function switchAtCenter(){
   setProjection(true,anchor);rememberView(null);
 }
 $('anchorView').onclick=()=>{$('projection').value=rig.mode==='roam'?'iso':'roam';switchAtCenter();};
-$('projection').onchange=()=>['iso','roam'].includes($('projection').value)&&!model?.userData.boardSize?switchAtCenter():setProjection(true);$('home').onclick=()=>{if(shopCase(model)&&materialClose){setMaterialClose(false);return;}rig.home();frameDistrict();post.resetHistory?.();};
+$('projection').onchange=()=>['iso','roam'].includes($('projection').value)&&!model?.userData.boardSize?switchAtCenter():setProjection(true);$('home').onclick=()=>{if(shopCase(model)&&materialClose){setMaterialClose(false);return;}rig.home();frameScene();post.resetHistory?.();};
 $('isoLeft').onclick=()=>rig.rotate(-Math.PI/12);
 $('isoRight').onclick=()=>rig.rotate(Math.PI/12);
 const directions={left:[-1,0],right:[1,0],up:[0,1],down:[0,-1]};
 for(const b of $('navigation').children)b.onclick=()=>rig.step(...directions[b.dataset.move]);
 const canvas=$('view'),ray=new T.Raycaster();
+window.gmtProbe=(x,y)=>{
+  if(!model)return;
+  const box=canvas.getBoundingClientRect(),r=new T.Raycaster();
+  r.setFromCamera(new T.Vector2(2*(x-box.left)/box.width-1,1-2*(y-box.top)/box.height),rig.camera);
+  for(const h of r.intersectObject(model,true)){
+   const mesh=h.object;
+   if(!mesh.isMesh||!mesh.visible||!visibleLayerHit(h))continue;
+   const mat=Array.isArray(mesh.material)?mesh.material[h.face?.materialIndex??0]:mesh.material;
+   return {key:mesh.uuid,label:arch.pick(mesh)?.name||mesh.name||mat?.name||'网格',role:[mesh.name,mat?.name,'面 '+h.faceIndex].filter(Boolean).join(' · ')};
+  }
+ };
 function pick(e){
   if(!model)return;const r=canvas.getBoundingClientRect();
   ray.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),rig.camera);
@@ -482,7 +492,7 @@ function bindRecord(){
   stopDemo();
   for(const e of arch.entities)geometryMaterials.delete(e);
   const review=shopCase(model);
-  const initial=review?'none':artPreview?artCode:sceneKey==='district'?'soft':'none';
+  const initial=review?'none':artPreview?artCode:model?.userData.testMapId==='ring2'?'soft':'none';
   if(review&&artPreview){const saved=restoreDocument().scenes[sceneKey];if(saved)doc.scenes[sceneKey]=saved;}
   record=doc.scenes[sceneKey]??={style:initial,entities:{},env:defaultEnvironment(doc,initial)};
   for(const e of arch.entities){
@@ -504,7 +514,6 @@ async function loadModel(id,file=null,linked=false){
     let name,key;
     if(Object.hasOwn(testMaps,id)){next=await loadTestMap(T,id,[materialLightMapPlugin],options);name=testMaps[id].name;next.userData.testMapId=id;
       key=next.userData.semanticModelHash?'glb-'+next.userData.semanticModelHash:id;}
-    else if(id==='district'){next=createDistrict(T);name='街角街区';key='district';}
     else{
       if(file?.size>96*1024*1024)throw Error('仅支持 96 MB 内嵌 GLB');
       const bytes=file?await file.arrayBuffer():await fetch(id==='letter'?'assets/map-art/letter.glb':'assets/postbox.glb').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer();});
@@ -534,7 +543,7 @@ async function loadModel(id,file=null,linked=false){
     $('captureStatus').textContent='';
     // A map's beauty depth covers the entire built scene, including streets and paving.
     // Dedicated object reviews keep their own foreground mask.
-    paintSubject=model.userData.testMapId||id==='district'?null:model;
+    paintSubject=model.userData.testMapId?null:model;
     rig.setBoard(model.userData.boardSize,Boolean(model.userData.ringWorld));const flat=Boolean(model.userData.boardSize);
     $('projection').querySelector('[value="roam"]').disabled=flat;$('projection').options[0].textContent=flat?'2.5D 分层地图':model.userData.ringWorld?'实体整图 · 等距轴测':'2.5D 等距轴测';
     if(flat&&$('projection').value==='roam')$('projection').value='iso';setProjection(false);
@@ -578,7 +587,7 @@ async function loadModel(id,file=null,linked=false){
     if(model.userData.ringWorld)try{$('worldDaylight').checked=sessionStorage.getItem('env-art.daylight.'+model.userData.ringWorld.sha256)!=='false';}catch{}$('diagnostic').value='color';boundsSphere.copy(sphere);
     studio.fit(model,bounds);atmosphere.fit(sphere.center,sphere.radius,Boolean(model.userData.ringWorld));placeLights();brushWorldUnit=Math.max(.00001,sphere.radius*.025);
     const local=$('sample').querySelector('[value="local"]');local?.remove();if(file)$('sample').add(new Option(name,'local'));
-    if(['letter','district','postbox'].includes(id)&&![...$('sample').options].some(o=>o.value===id))$('sample').add(new Option(name,id));
+    if(['letter','postbox'].includes(id)&&![...$('sample').options].some(o=>o.value===id))$('sample').add(new Option(name,id));
     currentFile=file;
     if(Object.hasOwn(examples,id)){
       const u=new URL(location.href);
@@ -596,8 +605,8 @@ async function loadModel(id,file=null,linked=false){
       if(!linked){u.searchParams.delete('model');u.searchParams.delete('name');}
       history.replaceState(null,'',u);
     }
-    $('sample').value=id;doc.lastSample=id==='local'?'district':id;$('modelName').textContent=name;$('meshCount').textContent=model.userData.ringWorld?'155 × 55 米 · '+count+' 个实体网格':flat?(count-1)+' 个可见物件图层 · 平面缩放与调色':count+' 个网格';$('hit').textContent='';
-    panel.notice('');paint(arch.entities);applyLighting();rig.frame(sphere.center,sphere.radius);frameDistrict();
+    $('sample').value=id;doc.lastSample=id==='local'?'':id;$('modelName').textContent=name;$('meshCount').textContent=model.userData.ringWorld?'155 × 55 米 · '+count+' 个实体网格':flat?(count-1)+' 个可见物件图层 · 平面缩放与调色':count+' 个网格';$('hit').textContent='';
+    panel.notice('');paint(arch.entities);applyLighting();rig.frame(sphere.center,sphere.radius);frameScene();
     if(initialPose?.key===sceneKey){materialClose=Boolean(review&&initialPose.materialClose);resize();rig.restorePose(initialPose);$('projection').value=rig.mode;setProjection(false);}else if(review&&query.get('inspect')==='1')setMaterialClose(true);
     else if(model.userData.ringWorld){
       const view=new URL(location.href).searchParams.get('view');
@@ -661,7 +670,7 @@ $('presetFile').onchange=async e=>{
     }else if(p.format==='env-art.post'&&p.version===1&&p.values&&typeof p.values==='object'&&!Array.isArray(p.values))record.env.look=validateStyle(p.values);
     else if(p.format==='env-art.studio'&&p.version===2&&p.document&&p.document.scenes?.[p.sceneKey]){
       const next=studioDocument(p.document);doc.defaults={...doc.defaults,...next.defaults};doc.scenes={...doc.scenes,...next.scenes};
-      if(Object.hasOwn(testMaps,p.sceneKey)||p.sceneKey==='district'||p.sceneKey==='postbox'){await loadModel(p.sceneKey);}
+      if(Object.hasOwn(testMaps,p.sceneKey)||p.sceneKey==='postbox'){await loadModel(p.sceneKey);}
       else bindRecord();
       if(p.sceneKey!==sceneKey)panel.notice('已导入；打开同一 GLB 后将按文件指纹绑定。');
     }else throw Error('请选择风格台工程或 v1 后处理预设');
@@ -681,7 +690,20 @@ async function loadInitial(){
     if(url.protocol!=='blob:'||url.origin!==location.origin)throw Error('请选择本机 GLB');
     const response=await fetch(url);if(!response.ok)throw Error('请重新选择本机 GLB');
     await loadModel('local',new File([await response.blob()],query.get('name')||'本机模型.glb'),true);
-  }else {await loadModel(chosenMap(onlyTool,query));}
+  }else {
+    const id=chosenMap(onlyTool,query);
+    if(id==='asset'||query.has('open')&&!query.has('map')&&!query.has('sample')){
+      $('load').hidden=true;
+      const panel=document.createElement('dialog');
+      panel.style.cssText='padding:26px;max-width:min(400px,80vw);border:1px solid #cdd8e0;border-radius:12px;color:#172d43';
+      panel.innerHTML='<strong>选择要调试的建筑</strong><p>请使用内嵌贴图的 GLB 文件。可调整的部件由模型绑定决定。</p><button type="button">从本机选择 GLB</button> <a href="hub.html">返回专业工具</a>';
+      document.body.append(panel);panel.querySelector('button').onclick=()=>$('modelFile').click();
+      panel.oncancel=e=>e.preventDefault();
+      window.addEventListener('scene-loading',()=>{panel.close();panel.remove()},{once:true});panel.showModal();
+      return;
+    }
+    await loadModel(id);
+  }
 }
 loadInitial().catch(e=>{panel.notice(e.message);window.dispatchEvent(new CustomEvent('scene-load-failed',{detail:e.message}));});
 window.styleLab={solar:()=>solar?.read()??null,get semantic(){return partEditor;},parkWater:()=>({supported:parkWater?.supported??false,missing:parkWater?.missing??[],choice:waterChoice(),explicit:record?.parkWaterMode??null,mapDefault:model?.userData.ringWorld?.parkWaterDefault??null,surfaces:parkWater?.read()??[]}),labels:()=>arch?.readLabels()??[],world:()=>model?.userData.ringWorld?{...model.userData.ringWorld,stage:onlyTool,mapId:model.userData.testMapId,

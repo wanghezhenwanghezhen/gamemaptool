@@ -36,10 +36,10 @@ export async function buildWorkbench({profile=pavilion(),extension='',settings={
     for(const f of ['SKILL.md','manifest.json','prompt.md','example.json'])docs['hub/skills/'+stage+'/'+f]=await text(join(root,'skills',stage,f));
   for(const f of await readdir(join(runtime,'map-production-workflow/references')))
     if(f.endsWith('.md'))docs['workflow/references/'+f]=await text(join(runtime,'map-production-workflow/references',f));
-  const app=(await Promise.all(['app.js','actions.js','support.js','white.js','analysis.js'].map(source))).join('\n');
+  const app=(await Promise.all(['app.js','actions.js','support.js','white.js','analysis.js','assist.js','pins.js','panels.js'].map(source))).join('\n');
   const meta={retired:[],...settings,book,docs,bookHash:sha(json(book)),postHash:sha(studio.get('/studio/post.js')),
     sha:sha(json([revision,app,modules,docs,extension])),revision};
-  const pieces={'/*STYLE*/':await source('main.css'),__MODULES__:json({imports}),__META__:json(meta),
+  const pieces={'/*STYLE*/':(await Promise.all(['main.css','pins.css','panels.css'].map(source))).join('\n'),__MODULES__:json({imports}),__META__:json(meta),
     __MODEL__:model.toString('base64'),'/*APP*/':app+'\n'+extension+'\nboot().catch(e=>{$("loading").textContent="无法加载 · "+e.message;console.error(e)});'};
   return (await source('index.html')).replace(/\/\*(?:STYLE|APP)\*\/|__(?:MODULES|MODEL|META)__/g,k=>pieces[k]);
 }
@@ -54,7 +54,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
       res.writeHead(404);return res.end();
     }
     res.writeHead(200,{'content-type':'text/html;charset=utf-8','cache-control':'no-store','X-Content-Type-Options':'nosniff',
-      'Content-Security-Policy':"default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' data:; connect-src 'self' blob: data:; frame-ancestors 'none'; base-uri 'none'"});
+      'Content-Security-Policy':"default-src 'none'; frame-src 'self'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' data:; connect-src 'self' blob: data:; frame-ancestors 'none'; base-uri 'none'"});
     res.end(html);
   }).listen(port,host,()=>console.log('GameMapTool http://'+host+':'+port+'/'));
 }

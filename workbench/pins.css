@@ -1,0 +1,36 @@
+
+/* Review annotations use the host workbench color and control tokens. */
+#pinList{gap:5px;padding:5px 7px;color:var(--blue)}
+#pinCount{padding:0 5px;min-width:19px;line-height:19px;border-radius:12px;background:var(--blue);color:white;font-size:11px}
+button.gmt-pin,button.gmt-pin:hover:not(:disabled){
+ position:fixed;z-index:120;min-width:24px;height:24px;border-radius:50%;transform:translate(-50%,-50%);
+ color:white;background:#135b99;border:2px solid white;box-shadow:0 1px 4px #0c385b73;
+ padding:0 3px;font-size:12px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;
+}
+button.gmt-pin:hover:not(:disabled){background:#0c426e}
+#pinDialog{width:min(560px,94vw);max-height:min(90dvh,790px)}
+#pinTitle{font-size:16px}
+#pinDialog .pinContent{padding:14px 20px 20px;overflow-wrap:anywhere}
+#pinDialog .pinHelp{color:var(--soft);font-size:13px;margin:0 0 12px}
+#pinTabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;max-height:110px;overflow:auto}
+#pinTabs button{display:block;text-align:left;max-width:100%;text-overflow:ellipsis;overflow:hidden;font-size:13px;padding:5px 8px;border:1px solid var(--line)}
+#pinTabs button[aria-pressed=true]{border-color:#a8c6e1}
+#pinDialog .box{line-height:1.65}
+#pinDialog label{display:block;margin:13px 0 6px;font-size:13px;font-weight:600}
+#pinDialog textarea{display:block;width:100%;height:64px;font-size:14px;line-height:1.55;resize:vertical}
+#pinDialog hr{border:0;border-top:1px solid var(--line);margin:15px 0 0}
+#pinDialog .pinRow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0}
+#pinScope,#pinContext,#pinProvider{font-size:12px;color:var(--soft);margin:6px 0}
+#pinRemove{color:#953f30}
+#pinReview{color:#94411a}
+#pinAnswer:not(:empty){color:#193b59;padding:12px;background:var(--paper);border-radius:7px;margin-top:10px;white-space:pre-wrap;max-height:210px;overflow:auto}
+.pinPrompt{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px}
+.pinPrompt small{grid-column:1/-1}
+#pinReferences{min-width:0;border:1px solid #cdd8e3;border-radius:6px;padding:7px 9px}
+@media(max-width:600px){
+ #pinList span{display:none}
+ #pinDialog .pinContent{padding:10px 12px 15px}
+ .pinPrompt{grid-template-columns:minmax(0,1fr) auto}
+ .pinPrompt label{grid-column:1/-1}
+ #pinDialog textarea{font-size:16px}
+}

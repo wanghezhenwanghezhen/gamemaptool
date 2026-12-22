@@ -7,7 +7,7 @@ let phase=document.body.dataset.tool,model=null,image=null,recipe=null,slot='',o
 const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
 const notify=msg=>{$('status').textContent=msg;};
 const toolsRoot=new URL('.',location.href);
-document.body.innerHTML='<header><strong><a href="../hub.html">工具目录</a> / 全局风格化</strong><nav aria-label="独立工具"></nav><a href="../index.html?sample=district">街景调节台 ↗</a></header><main><section class="view" aria-label="导出地图预览"><p id="empty">打开地图导出的总览图、GLB 或交付目录。</p><canvas id="map" hidden></canvas></section><aside><h1></h1><div class="actions"><button id="open">打开图像或 GLB</button><button id="directory">读交付目录</button></div><input type="file" id="file" accept=".glb,.png,.jpg,.jpeg,.webp" hidden><input type="file" id="folder" webkitdirectory multiple hidden><p id="source"></p><section hidden id="choices"><label>交付视图<select id="asset"></select></label></section><label id="pickSlot" hidden>材质槽<select id="slot"></select></label><div id="controls"></div><p id="status" role="status"></p><hr><div class="actions"><button id="compare" disabled aria-pressed="false">原始对照</button><button id="camera" hidden>切到街景</button><button id="png" disabled>导出预览</button><button id="save" disabled>导出配方</button><button id="load" disabled>读入配方</button></div><input type="file" id="preset" accept=".json" hidden></aside></main>';
+document.body.innerHTML='<header><strong><a href="../hub.html">工具目录</a> / 全局风格化</strong><nav aria-label="独立工具"></nav><a href="../index.html">场景编辑 ↗</a></header><main><section class="view" aria-label="导出地图预览"><p id="empty">打开地图导出的总览图、GLB 或交付目录。</p><canvas id="map" hidden></canvas></section><aside><h1></h1><div class="actions"><button id="open">打开图像或 GLB</button><button id="directory">读交付目录</button></div><input type="file" id="file" accept=".glb,.png,.jpg,.jpeg,.webp" hidden><input type="file" id="folder" webkitdirectory multiple hidden><p id="source"></p><section hidden id="choices"><label>交付视图<select id="asset"></select></label></section><label id="pickSlot" hidden>材质槽<select id="slot"></select></label><div id="controls"></div><p id="status" role="status"></p><hr><div class="actions"><button id="compare" disabled aria-pressed="false">原始对照</button><button id="camera" hidden>切到街景</button><button id="png" disabled>导出预览</button><button id="save" disabled>导出配方</button><button id="load" disabled>读入配方</button></div><input type="file" id="preset" accept=".json" hidden></aside></main>';
 let files=[],activeFile=null,activeModelUrl='',mode='iso',linkedToHost=false;
 const originalEditor=document.querySelector('header > a');
 function editorLink(){
@@ -114,3 +114,26 @@ if(window.parent!==window){
 }
 window.addEventListener('pagehide',()=>{model?.close();image?.close();});
 
+
+
+// The same-origin pack window can read the currently open source and change only the selected stage.
+if (window.parent!==window && location.pathname.endsWith('/'+phase+'.html')) {
+  const fromLibrary=()=>{try{return parent.location.origin===location.origin&&(parent.location.pathname.endsWith('/hub.html')||parent.location.pathname.endsWith('/studio/'));}catch{return false;}};
+  if(fromLibrary())window.mapStylePack=Object.freeze({
+    read(){
+      if(!fromLibrary()||!recipe)throw Error('请先打开要调试的文件。');
+      return {stage:phase,recipe:structuredClone(recipe),model:Boolean(model),slot,slots:(model?.slots||[]).map(s=>s.id)};
+    },
+    apply(stage,patch){
+      if(!fromLibrary()||!recipe||stage!==phase)throw Error('请打开相应工序并载入文件。');
+      if(phase!=='post'&&!model)throw Error('图片仅支持后处理，请打开 GLB。');
+      const checked=readRecipe(patch,recipe.source,(model?.slots||[]).map(s=>s.id));
+      if(phase==='shader'&&!Object.keys(checked.shader).length)throw Error('尚未指定可调材质槽。');
+      const next=structuredClone(recipe);
+      next[phase]=phase==='shader'?{...next.shader,...checked.shader}:checked[phase];
+      recipe=next;original=false;apply();renderControls();persist();
+      return structuredClone(recipe[phase]);
+    }
+  });
+}
+window.gmtProbe=(x,y)=>model?.probe(x,y);

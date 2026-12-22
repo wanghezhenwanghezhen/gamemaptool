@@ -2,7 +2,7 @@
 <style>/*STYLE*/</style><script type="importmap">__MODULES__</script></head>
 <body>
 <header>
- <div class="brand"><svg viewBox="0 0 34 34" fill="none"><rect x="1" y="1" width="32" height="32" rx="8" fill="#153652"/><path d="M7 11L24 7v5L7 16zM7 18h20v4H7zM15 13h4v15h-4z" fill="#fff"/><path d="M24 18h4v4h-4z" fill="#8bdbcc"/></svg><div>GameMapTool<small>建筑与地图　 /　0.5</small></div></div>
+ <div class="brand"><svg viewBox="0 0 34 34" fill="none"><rect x="1" y="1" width="32" height="32" rx="8" fill="#153652"/><path d="M7 11L24 7v5L7 16zM7 18h20v4H7zM15 13h4v15h-4z" fill="#fff"/><path d="M24 18h4v4h-4z" fill="#8bdbcc"/></svg><div>GameMapTool<small>建筑与地图　 /　0.6</small></div></div>
  <nav id="nav" aria-label="工作区"></nav><div class="actions"><button id="progress" data-ic="list">项目详情</button><button id="save" class="primary" data-ic="save">保存候选</button></div>
 </header>
 <div id="mobile"><button data-ic="layers" id="treeBtn">项目</button><button data-ic="sliders" id="toolsBtn">参数</button></div>
@@ -15,7 +15,7 @@
   <button id="house" class="item building" data-ic="cube">当前建筑</button>
   <div id="parts"></div>
   <div class="flex"></div>
-  <div class="sideFoot"><button id="studioTools" data-ic="layers" onclick="window.open('./studio/hub.html','_blank','noopener')">专业工具</button><button id="history" data-ic="clock">版本与回执</button><button id="prompt" data-ic="terminal">Prompt 调用</button></div>
+  <div class="sideFoot"><button id="studioTools" data-ic="layers">专业工具</button><button id="history" data-ic="clock">版本与回执</button><button id="prompt" data-ic="terminal">Prompt 调用</button></div>
  </aside>
  <div id="middle">
   <div class="strip"><span id="crumb">当前建筑</span><div class="actions"><button class="icon" title="撤销" id="undo" data-ic="undo"></button><button class="icon" title="重做" id="redo" data-ic="redo"></button><i></i><button id="compare" data-ic="compare">对照原样</button><button class="icon" title="导出当前画面" id="capture" data-ic="camera"></button></div></div>
@@ -30,7 +30,7 @@
  </div>
  <aside id="right"><div class="sideTitle"><b id="rightTitle">效果优化</b><button class="icon" id="reset" data-ic="reset" title="还原本区调整"></button></div><div id="detail"></div></aside>
 </main>
-<footer><span><b id="led"></b><span id="status">正在加载</span></span><span id="stats"></span><div class="flex"></div><button id="issues">依赖版本</button><button id="about">GameMapTool　0.5</button></footer>
+<footer><span><b id="led"></b><span id="status">正在加载</span></span><span id="stats"></span><div class="flex"></div><button id="issues">依赖版本</button><button id="about">GameMapTool　0.6</button></footer>
 <dialog id="dlg"><div class="sideTitle"><b id="dlgTitle"></b><button class="icon" id="close" title="关闭" data-ic="close"></button></div><div id="body"></div></dialog>
 <input id="inMap" type="file" accept=".osm,.geojson,.json" hidden>
 <script id="meta" type="application/json">__META__</script>

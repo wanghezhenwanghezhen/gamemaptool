@@ -8,7 +8,8 @@ import random
 import sys
 from pathlib import Path
 from statistics import median
-from shapely.geometry import shape, MultiPoint
+from shapely.geometry import shape, MultiPoint, Polygon
+from shapely.ops import unary_union
 from shapely import contains_xy, prepare
 
 
@@ -624,26 +625,59 @@ def best_slot(g, kind, pin=False):
     return next(options(g, kind, pin), None)
 
 
-def recipe(p, r, kind):
+def source_recipe(p, r):
+    """Place imported convex pieces as one entity. Never fit by stretching or rotating."""
     x, y, w, h = unit(r)
-    tags = p["rawTags"]
-    b = tags.get("building")
-    model = {
-        "名片": "公共组团",
-        "服务": "公共组团",
-        "居住": "院落",
-        "商店": "退台商厦" if w * h >= 120 else "沿街店面",
-    }[kind]
-    if kind == "名片":
-        if b in ("gatehouse", "gate"):
-            model = "门楼台基"
-        elif b == "train_station":
-            model = "站房双翼"
-        elif b == "tower" or tags.get("man_made") == "tower":
-            model = "圆形层台"
-        elif tags.get("tourism") == "museum":
-            model = "台阶柱廊"
-    model = cfg["forms"].get(p["id"], model)
+    k = cfg["metersPerCell"]
+    geom = p.get("geometry")
+    pieces = p.get("members", [])
+    if not geom or not pieces:
+        return None, "missing-source"
+    poly = shape(geom)
+    if poly.is_empty or not poly.is_valid or poly.geom_type not in ("Polygon", "MultiPolygon"):
+        return None, "invalid-source"
+    if poly.geom_type == "MultiPolygon" and len(poly.geoms) != 1:
+        return None, "multiple-footprints"
+    left, top, right, bottom = poly.bounds
+    if right - left > w * k + 1e-7 or bottom - top > h * k + 1e-7:
+        return None, "plot-too-small"
+    ox, oy = x + w / 2 - (left + right) / (2 * k), y + h / 2 - (top + bottom) / (2 * k)
+    height = p.get("height")
+    z = (height if height and height > 0 else 6) / k
+    result, cells, ids = [], [], set()
+    for m in pieces:
+        pts = m.get("outlineXY") or []
+        if (m.get("role") != "building" or m.get("group") != p["id"] or len(pts) < 3
+                or not m.get("id") or m["id"] in ids):
+            return None, "invalid-members"
+        ids.add(m["id"])
+        cell = Polygon(pts)
+        if not cell.is_valid or not cell.equals(cell.convex_hull):
+            return None, "invalid-members"
+        cells.append(cell)
+        loop = [[a / k + ox, b / k + oy] for a, b in pts]
+        a, b, c, d = cell.bounds
+        result.append(dict(id=m["id"], name=p["name"], group=p["id"], role="building",
+                           rect=[a / k + ox, b / k + oy, (c - a) / k, (d - b) / k],
+                           outlineXY=loop, rings=[[[u, v, t] for u, v in loop] for t in (0, z)],
+                           base=0, height=z, heightSource=p["heightSource"] if height and height > 0
+                           else "design.placeholder", color="#fcfcf8"))
+    if not math.isclose(sum(cell.area for cell in cells), poly.area) or not unary_union(cells).equals(poly):
+        return None, "incomplete-members"
+    return (z, result, "OSM 原轮廓"), [ox, oy]
+
+
+def recipe(p, r, kind):
+    if p["id"] not in cfg.get("forms", {}):
+        fitted, why = source_recipe(p, r)
+        if fitted:
+            return fitted
+        # Keep the station, reserve a protected site, never invent a replacement building.
+        return 0, [dict(id=p["id"] + "/reserved", group=p["id"], role="site", protected=True,
+                        name=p["name"], rect=unit(r), height=0, color="#dadad4")], "待复核 · " + why
+    # Explicit game forms are illustrative and may intentionally use several masses.
+    x, y, w, h = unit(r)
+    model = cfg["forms"][p["id"]]
     nominal = {"名片": 6.8, "居住": 3.1, "服务": 4, "商店": 3.6}[kind]
     if p["id"] in cfg["story"]:
         nominal = 8.5
@@ -739,10 +773,24 @@ def place(i, kind, g, r, reason, priority):
     chosen.add(i)
     names.add(p["name"])
     z, ms, model = recipe(p, r, kind)
+    exact = model == "OSM 原轮廓"
+    explicit = i in cfg.get("forms", {})
+    k = cfg["metersPerCell"]
+    footprint = dict(mode="source-footprint" if exact else "game-design" if explicit else "reserved",
+                     geometryM=p.get("geometry"), memberIds=[m.get("id") for m in p.get("members", [])],
+                     metersPerCell=k, sourceHeightM=p.get("height"), osmVersion=p.get("osmVersion"),
+                     review="verify-footprint-and-site" if exact else "block-single-replacement")
+    if exact:
+        a, b = p["members"][0]["outlineXY"][0]
+        u, v = ms[0]["outlineXY"][0]
+        footprint["offsetU"] = [u - a / k, v - b / k]
+    elif not explicit:
+        warnings.append(i + " " + model)
     cat = {"名片": "地标建筑", "商店": "商店建筑", "居住": "居民区"}.get(kind)
     dec = dict(
         sourceId=i,
         sourceRectM=p["rect"],
+        footprint=footprint,
         heightSource=p["heightSource"],
         observedUse=p.get("use"),
         observedHeightM=p.get("height") if p["heightSource"] == "osm.height" else None,
@@ -773,8 +821,8 @@ def place(i, kind, g, r, reason, priority):
             entranceNodes=[key(g)],
             entrance=center(g),
             use=kind,
-            height=z,
-            heightSource="design.placeholder",
+            height=z or None,
+            heightSource=ms[0]["heightSource"] if exact else "design.placeholder",
             gameDecision=dec,
             members=ms,
         )

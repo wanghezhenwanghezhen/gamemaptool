@@ -1,6 +1,6 @@
 # Codex 使用入口
 
-本模块由 [GameMapTool v0.5.0](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.5.0/packages/map-data-import) 维护。旧独立仓库仅作兼容分发。在 GameMapTool 仓库根目录执行 `npm ci`，使用本仓两包及同一份根依赖。以下版本小节说明功能沿革。
+本模块由 [GameMapTool v0.6.0](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.6.0/packages/map-data-import) 维护。旧独立仓库仅作兼容分发。在 GameMapTool 仓库根目录执行 `npm ci`，使用本仓两包及同一份根依赖。以下版本小节说明功能沿革。
 
 ## 游戏城市地图规划 · 1.4.0-rc.2
 
@@ -25,11 +25,11 @@
 
 ## Codex 单地块白模工单 · 兼容 1.2.0 协议
 
-保留工单原有设计要求。使用当前 GameMapTool 本地副本的 [工作流](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.5.0/packages/map-production-workflow) 目录。执行端须能读取本地项目并运行 Node.js 22.13+。
+保留工单原有设计要求。使用当前 GameMapTool 本地副本的 [工作流](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.6.0/packages/map-production-workflow) 目录。执行端须能读取本地项目并运行 Node.js 22.13+。
 
 ```text
 请依据当前工单已有的地图规划和本次设计要求制作白模。请读取并遵循以下工作流，在本单目录校验脚本、复核约束、逐栋建单、生成并检查候选。保留原工单、地形、底模和导出器。按平台原有授权交付，列出未决项和真实导出状态。未经授权不要上传工单或调用付费接口。
-https://raw.githubusercontent.com/wanghezhenwanghezhen/gamemaptool/v0.5.0/packages/map-production-workflow/CODEX.md
+https://raw.githubusercontent.com/wanghezhenwanghezhen/gamemaptool/v0.6.0/packages/map-production-workflow/CODEX.md
 ```
 
 
@@ -52,7 +52,7 @@ SHA-256 d91b415666b353d9a3b1aa0eeed7f82e263190e7898b4aaaf1c4ae5cde46ea13
 
 ## 2　组织逐栋信息和方案
 
-用本单及已核资料判断建筑类别、空间构成、设计取向。记录逐项依据。分类不确定时留空并汇总，不把地标身份泛化到配楼。城市特色和设计补充均可选。需要额外资料时先查绑定的资料库。仅在明确允许联网研究、具备相应凭据且地标仍有缺项时，按[取证与采纳](https://raw.githubusercontent.com/wanghezhenwanghezhen/gamemaptool/v0.5.0/packages/map-production-workflow/references/research.md)先建名单、再取证与复核。无授权则不调用付费 API。保留未解项。已知设计任务可直接进入下一步。
+用本单及已核资料判断建筑类别、空间构成、设计取向。记录逐项依据。分类不确定时留空并汇总，不把地标身份泛化到配楼。城市特色和设计补充均可选。需要额外资料时先查绑定的资料库。仅在明确允许联网研究、具备相应凭据且地标仍有缺项时，按[取证与采纳](https://raw.githubusercontent.com/wanghezhenwanghezhen/gamemaptool/v0.6.0/packages/map-production-workflow/references/research.md)先建名单、再取证与复核。无授权则不调用付费 API。保留未解项。已知设计任务可直接进入下一步。
 
 自行编写 design.json，按场地边界和道路安排体量。每栋可有若干主体，连桥单独列出。以下是字段示意，按本单填数值，不沿用示例方案。
 
@@ -63,7 +63,7 @@ SHA-256 d91b415666b353d9a3b1aa0eeed7f82e263190e7898b4aaaf1c4ae5cde46ea13
 
 完整复制本次 binding。rect 按最终地图朝向，从地块西北角起算，依次为向东、向南、宽、深。base 从陆面起算，height 为构件自身高度。primitive 默认为 box，也支持 cylinder。独立楼栋用不同且稳定的 buildingId。桥使用 `"kind":"bridge","connects":["A","B"]` 替换主体 kind 和 buildingId，须有独立 id、name、rect、base、height、basis。桥两端与矩形主体相对的面接触，顶层连桥顶标高与两端屋顶齐平。不得用空隙、点接触或穿入主体冒充连接。
 
-分类写在每个 buildings 条目的 classification 中，字段为 category、space、design，取值见 --inspect 的 axes。classification.basis 用同名键记录依据。选词和词包见[分类规则](https://raw.githubusercontent.com/wanghezhenwanghezhen/gamemaptool/v0.5.0/packages/map-production-workflow/references/classification.md)。入口按最终地图朝向填写 north、east、south、west 或 none。
+分类写在每个 buildings 条目的 classification 中，字段为 category、space、design，取值见 --inspect 的 axes。classification.basis 用同名键记录依据。选词和词包见[分类规则](https://raw.githubusercontent.com/wanghezhenwanghezhen/gamemaptool/v0.6.0/packages/map-production-workflow/references/classification.md)。入口按最终地图朝向填写 north、east、south、west 或 none。
 
 ## 3　生成、验收、交还宿主
 

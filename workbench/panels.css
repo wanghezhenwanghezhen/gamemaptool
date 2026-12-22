@@ -1,0 +1,11 @@
+#studioDialog{width:min(1160px,94vw);max-width:94vw;height:min(790px,92dvh);max-height:92dvh;overflow:hidden;border:1px solid #cddbe5;border-radius:14px;padding:0;background:white}
+#studioDialog[open]{display:grid;grid-template-rows:54px minmax(0,1fr)}
+#studioDialog iframe{width:100%;height:100%;border:0}
+#studioDialog::backdrop{background:#0d253b69}
+#resources{margin:16px 0 8px;border-top:1px solid #dfe8ef}
+.gmtLinks{padding:9px 1px;font-size:12px;line-height:1.6}
+.gmtLinks summary{cursor:pointer;font-weight:600}
+.gmtLinks div{display:flex;flex-wrap:wrap;gap:8px 14px;padding:8px 0}
+.gmtLinks a{color:#196299;text-decoration:none}
+.gmtLinks a:hover{text-decoration:underline}
+#pinAnswer{white-space:pre-line}

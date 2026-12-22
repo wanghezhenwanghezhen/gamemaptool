@@ -4,7 +4,7 @@
 </style><header><h1>平面图对照</h1><span>色彩与后处理预览</span></header>
 <main><article><div class="bar"><button id="full" aria-pressed="true">全图</button><button id="detail" aria-pressed="false">中心近看</button><button id="compare" aria-pressed="false">对照当前材质原图</button></div>
 <figure><canvas id="view" aria-label="图片预览"></canvas></figure><figcaption id="caption" aria-live="polite"></figcaption><p id="error" role="alert"></p></article>
-<aside><section><h2>地图材质</h2><label>画面<select id="mode"><option value="original">几何</option><option value="realistic">着色</option><option value="lowpoly">后期</option></select></label><small>切换画面可分别换图，原图对照保留当前画面。刷新后恢复样张。</small><p><input aria-label="替换当前图" id="photo" type="file" accept="image/png,image/jpeg,image/webp"></p><a href="hub.html">返回工具目录</a></section>
+<aside><section><h2>地图材质</h2><label>画面<select id="mode"><option value="original">几何</option><option value="realistic">着色</option><option value="lowpoly">后期</option></select></label><small>分别为三个画面选择本机图片。图片仅在本窗口使用，刷新后清空。</small><p><input aria-label="替换当前图" id="photo" type="file" accept="image/png,image/jpeg,image/webp"></p><a href="hub.html">返回工具目录</a></section>
 <section><h2>整图色彩</h2><div id="color"></div></section><section><h2>时间与天气</h2><div id="time"></div><label>天气<select id="weather"><option value="clear">晴天</option><option value="rain">雨</option><option value="fog">雾</option><option value="snow">雪</option></select></label><div id="strength"></div><small>在地图导出图上调色和叠加天气。原机位已烘焙的建筑投影保留。</small></section>
 <section class="bar"><button id="reset">恢复中性参数</button><button id="save">保存当前预览 PNG</button></section></aside></main>
 <script>
@@ -54,7 +54,7 @@ const post = {
   }
 };
 
-const sources={"original": "previews/geometry.jpg", "realistic": "previews/shader.jpg", "lowpoly": "previews/post.jpg"}, spec={"maps": {"original": {"sha256": "7299663d1cda16d10ea506e48704510dfca1f27c21875e4c92e20f0a5bce4995"}, "realistic": {"sha256": "744b12ddac9193dfebc0bd4ca6518c674147c69651c186013f6adc7ea44c8b5a"}, "lowpoly": {"sha256": "1f804175bf650160294f02e536f45f74a59c6499cf7de7377680f8dd3a1d0003"}}};
+const spec={maps:{original:{},realistic:{},lowpoly:{}}};
 const $=id=>document.getElementById(id);
 const createCanvas=()=>document.createElement('canvas');
 const toned=createCanvas(),result=createCanvas(),view=$('view');
@@ -78,8 +78,9 @@ slider('strength','intensity','天气强度',0,1,.01,pct);
 function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;render().catch(e=>{$('error').textContent=e.message})})}
 async function render(){
  const generation=++request,mode=$('mode').value;
- if(!loaded.has(mode)){const img=new Image();img.src=sources[mode];loaded.set(mode,img.decode().then(()=>img))}
- const img=await loaded.get(mode);if(generation!==request)return;
+ $('error').textContent='';
+ if(!loaded.has(mode)){view.hidden=true;$('save').disabled=true;$('caption').textContent='请先选择本机图片';return;}
+ const img=await loaded.get(mode);if(generation!==request)return;view.hidden=false;$('save').disabled=false;
  if(toned.width!==img.width||toned.height!==img.height){toned.width=img.width;toned.height=img.height}
  const c=toned.getContext('2d');c.filter=settings.saturation===1?'none':'saturate('+settings.saturation+')';c.drawImage(img,0,0);c.filter='none';
  post.image(result,toned,settings);

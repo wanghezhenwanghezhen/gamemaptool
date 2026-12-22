@@ -66,7 +66,7 @@
           <div id="loadIssue" role="alert" hidden>
             <p id="loadReason"></p>
             <button type="button" id="retryLoad">重新加载</button>
-            <a id="archiveMap" href="index.html?sample=district&amp;tool=geometry">查看示例街区</a>
+            <a id="archiveMap" href="hub.html">返回专业工具</a>
           </div>
           <div class="camera-actions" aria-label="地图机位">
             <button id="isoLeft" aria-label="轴测向左旋转 15 度" title="向左旋转 15°">左转</button>
@@ -179,7 +179,7 @@
           <details data-panel="shader" data-group="色板 色号 HKIA 潮流 HEX 配色 角色">
             <summary>色板与槽位</summary>
             <div id="palette" class="body"></div>
-            <div class="body"><a href="hub.html#palette" target="_blank" rel="noopener">色板来源与版本</a></div>
+            <div class="body"><a href="troubleshooting.html#paletteVersions" target="_blank" rel="noopener">色板来源与版本</a></div>
           </details>
           <details data-panel="post" data-group="模式 条件 天气 时钟 时间 时段">
             <summary>环境编辑模式</summary>
@@ -297,7 +297,7 @@
       const issue = document.getElementById('loadIssue');
       const canvas = document.getElementById('view');
       const stage = new URLSearchParams(location.search).get('tool');
-      if(['geometry','shader','post'].includes(stage))document.getElementById('archiveMap').href='index.html?sample=district&tool='+stage;
+
       function showIssue(message) {
         document.getElementById('load').hidden = true;
         document.getElementById('loadReason').textContent = message;
@@ -314,7 +314,7 @@
       window.addEventListener('scene-load-failed', e => showIssue(e.detail));
       window.addEventListener('scene-loading', () => { issue.hidden = true; });
       if(['new5313','beijing-ring','beijing155','beijing155-layers'].includes(new URLSearchParams(location.search).get('map'))){
-        showIssue('该规划白模已停用。新地图待提供，可单独查看示例街区。');
+        showIssue('该规划白模已停用。请从专业工具选择当前模型。');
         document.getElementById('retryLoad').hidden = true;
       }else import('./src/style-lab.js').catch(error => {
         const detail = String(error.message || error);

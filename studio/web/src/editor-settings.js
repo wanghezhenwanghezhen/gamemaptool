@@ -62,7 +62,7 @@ export function studioDocument(obj={}){
     const lightAnchor=record(anchor)&&Array.isArray(anchor.ids)&&typeof anchor.name==='string'?{ids:anchor.ids.filter(safeKey),name:anchor.name}:null;
     scenes[k]={semanticGeometry:Array.isArray(v.semanticGeometry)?v.semanticGeometry:[],semanticMaterials:Array.isArray(v.semanticMaterials)?v.semanticMaterials:[],...(['soft','verse','reign','marvel','accent','pokemon','none'].includes(v.skyPreset)?{skyPreset:v.skyPreset}:{}),...(v.parkWaterMode?{parkWaterMode:parkWaterStyle(v.parkWaterMode)}:{}),style:validStyle(v.style),entities,env:environment(v.env),lightAnchor,recipeLight:numeric({light:v.recipeLight},archControls).light};
   }
-  return {defaults,scenes,lastSample:obj.lastSample==='postbox'?'postbox':'district'};
+  return {defaults,scenes,lastSample:obj.lastSample==='postbox'?'postbox':''};
 }
 export function restoreDocument(){try{return studioDocument(JSON.parse(localStorage.getItem(storeKey)||'{}'));}catch{return studioDocument();}}
 export function defaultMaterial(doc,style){

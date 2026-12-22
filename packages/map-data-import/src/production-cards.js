@@ -62,13 +62,18 @@ function resolveRoute(p,binding,catalog,base){
   }
   return {category:category??null,...(binding.researchSubject?.name===p.name && binding.researchSubject?.source?.trim()?{researchSubject:{name:p.name,source:binding.researchSubject.source}}:{}),method:category==='地标建筑'?'gemini-stage-gaps':category?'versioned-library':'await-classification',
     basis:binding.basis??p.classification?.basis?.category??(classified?'snapshot.classification':mapped.length?p.sourceRef:null),alternatives,
+    ...(category==='地标建筑'?{research:{state:'route-only',invocationVerified:false}}:{}),
     decision:binding.categoryDecision??null,sources,issues,
     status:issues.length?'needs-review':category==='地标建筑'?'research-by-gap':'matched'};
 }
 
-function shared(p){
-  const result=[...(p.facts??[])];
-  if(p.use&&!result.some(f=>f.field==='use'&&f.scope==='whole-building'))result.push({field:'use',value:p.use,scope:'whole-building',source:p.sourceRef??p.heightSource,
+function shared(p,isGame){
+  // A station role drives the game graph. It is never observed evidence of use.
+  const role=isGame ? p.gameDecision?.role??p.use : undefined;
+  const use=isGame ? p.gameDecision?.observedUse : p.use;
+  const result=(p.facts??[]).filter(f=>!isGame||f.field!=='use'||f.value!==role||
+    (f.status==='confirmed'&&f.source&&f.value!=='名片'));
+  if(use&&use!==role&&!result.some(f=>f.field==='use'&&f.scope==='whole-building'))result.push({field:'use',value:use,scope:'whole-building',source:p.sourceRef??p.heightSource,
     status:p.provenance==='adopted-design-proposal'?'design':'observed'});
   if(p.height!=null && !result.some(f=>f.field==='height'&&f.scope==='whole-building'))result.push({field:'height',value:p.height,scope:'whole-building',unit:'axis-vertical',
     source:p.heightSource,status:['osm.height','reviewed.source'].includes(p.heightSource)?'observed':'design'});
@@ -110,8 +115,17 @@ export function sourceIntake(opt){
   const entities=productionRows(project).map(p=>{
     const b=config.bindings.find(v=>v.entityId===p.id)??{};
     const route=resolveRoute(p,b,config.catalog??[],path.dirname(path.resolve(opt.production??opt.input)));
-    const facts=shared(p);
-    return {id:p.id,name:p.name,...identity(p),gameDecision:p.gameDecision,methodPlan:designControls(p,route,project.units,b.methodInputs,project.revision,file=>checkedFile(path.dirname(path.resolve(opt.production??opt.input)),file)),injection:stageInjections(p,facts,b,project.revision,{...project.source?.context,designSources:route.sources,horizontalUnit:project.units.horizontal,verticalUnit:project.units.vertical}),route,facts,cards:stages.map(stage=>({stage,...stageFacts(facts,stage)}))};
+    const isGame=project.source.format==='game-grid';
+    const facts=shared(p,isGame);
+    const blockedPlot=isGame ? p.gameDecision?.footprint?.mode!=='source-footprint'
+      : project.source.format==='osm'&&(!p.geometry||
+        (p.geometry.type==='MultiPolygon'&&p.geometry.coordinates.length!==1));
+    const placementReview={
+      scope:isGame?'illustrative-game-layout':'source-layout',
+      singleReplacement:blockedPlot?'blocked':'pending-review',
+      required:['source-outline','member-identity','metric-scale','orientation','height-evidence',
+        'ground-and-paving','landscape-and-access','before-after-review']};
+    return {id:p.id,name:p.name,...identity(p),placementReview,gameDecision:p.gameDecision,methodPlan:designControls(p,route,project.units,b.methodInputs,project.revision,file=>checkedFile(path.dirname(path.resolve(opt.production??opt.input)),file)),injection:stageInjections(p,facts,b,project.revision,{...project.source?.context,designSources:route.sources,horizontalUnit:project.units.horizontal,verticalUnit:project.units.vertical}),route,facts,cards:stages.map(stage=>({stage,...stageFacts(facts,stage)}))};
   });
   const report={schema:'map-edit-assist.intake/1',revision:project.revision,inputSha256:digest(bytes),mapId:project.mapId,
     configSha256:opt.production?digest(fs.readFileSync(opt.production)):null,claims,entities};

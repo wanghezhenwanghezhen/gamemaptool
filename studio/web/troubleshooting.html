@@ -84,6 +84,17 @@
         <li>按模型米制量取草缘宽度、草皮厚度及草叶到铺面和水岸的距离，和该场地设计值比较。分别保存俯视和人视的同机位对照。</li>
       </ol>
     </section>
+    <section id="paletteVersions"><h2>色板来源与版本</h2><p id="paletteList">正在读取版本…</p>
+    <a href="src/palette-sources.json">校验清单</a></section>
+    <script type="module">
+      import {project} from './src/project.js';
+      const el=document.querySelector('#paletteList');
+      try{
+        const pins=await (await fetch('./src/palette-sources.json')).json();
+        el.textContent=Object.entries(pins).map(([key,p])=>(key==='hkia'?'200 色':'48 色')+' · '+p.version+' · '+
+          (project.palettes.includes(key)?'已配置，读取时核对摘要':'需宿主提供')).join('　/　');
+      }catch{el.textContent='无法读取色板清单，请核查工具版本。'}
+    </script>
   </main>
 </body>
 </html>

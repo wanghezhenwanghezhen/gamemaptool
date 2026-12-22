@@ -21,7 +21,7 @@ function fixture(){
   for(const p of parcels){
     const [x,y,w,h]=p.rect;
     p.geometry={type:'Polygon',coordinates:[[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]]]};
-    p.classification={};p.members=[];
+    p.classification={};p.members=[{id:p.id+'/m1',group:p.id,role:'building',outlineXY:p.geometry.coordinates[0].slice(0,4)}];
   }
   const xy=[[0,0],[240,0],[240,240],[0,240],[0,0]];
   return {revision:'test-1',schema:'map-edit-assist.source/1',stage:'candidate',
@@ -59,11 +59,22 @@ test('synthetic survey, reviewed 12-parcel city, mismatched pair and GLB readbac
   city.approveRoster(plan.pairSha256); // Test fixture only.
   const white=await send('white');
   assert.equal(white.result.objects,12);
-  assert.equal(white.result.parts,35);
+  // One source polygon per entity. Generic game blocks must not replace the 12 outlines.
+  assert.equal(white.result.parts,12);
+  const saved=JSON.parse(await readFile(path('layout/source.json')));
+  assert.ok(saved.parcels.every(p=>p.gameDecision.footprint.mode==='source-footprint' &&
+    p.members.length===1 && p.members[0].role==='building'));
   assert.equal(white.result.evidence.review,'pending');
   const glb=await city.glb();
   assert.equal(sha(glb),white.result.evidence.model);
   assert.equal(glb.toString('ascii',0,4),'glTF');
+  const subject=saved.parcels[0];
+  const proposal={sourceId:subject.id,whiteSHA:sha(glb),sceneHash:'2'.repeat(64),
+    heightM:5,heightSource:'osm.height',units:'m',up:'Y',scale:1,yawDegrees:0,hullAreaM2:72,
+    minClearanceM:0,groundRetained:true,neighborOverlap:0,replaced:subject.members.map(m=>m.id)};
+  assert.equal((await city.reviewReplacement(proposal)).state,'trial-only');
+  assert.equal((await city.reviewReplacement({...proposal,replaced:['fictional']})).state,'blocked');
+  await assert.rejects(city.reviewReplacement({...proposal,whiteSHA:'wrong'}),/white model changed/);
   const second=path('other.json');
   await save(second,{...design,story:[...design.story].reverse()});
   const other=await planCity({input,roadView,brief:second,out:path('other')});

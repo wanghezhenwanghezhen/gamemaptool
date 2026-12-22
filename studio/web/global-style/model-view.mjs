@@ -56,7 +56,18 @@ export async function modelView(canvas,file){
   canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;};
   canvas.onwheel=e=>{e.preventDefault();camera.zoom(Math.exp(Math.sign(e.deltaY)*.12));};
   const visibility=()=>{if(!document.hidden)redraw();};document.addEventListener('visibilitychange',visibility);
-  return {slots,mode:v=>camera.setMode(v,false),apply(next){recipe=next;geometry.apply(root,bounds,next.geometry);shader.apply(slots,next.shader);environment.apply(post.lighting(next.post));redraw();},
+  const probe=(x,y)=>{
+  if(!root)return;
+  const box=canvas.getBoundingClientRect(),r=new T.Raycaster();
+  r.setFromCamera(new T.Vector2(2*(x-box.left)/box.width-1,1-2*(y-box.top)/box.height),camera.camera);
+  for(const h of r.intersectObject(root,true)){
+   const mesh=h.object;
+   if(!mesh.isMesh||!mesh.visible)continue;
+   const mat=Array.isArray(mesh.material)?mesh.material[h.face?.materialIndex??0]:mesh.material;
+   return {key:mesh.uuid,label:mesh.name||mat?.name||'网格',role:[mesh.name,mat?.name,'面 '+h.faceIndex].filter(Boolean).join(' · ')};
+  }
+ };
+  return {slots,probe,mode:v=>camera.setMode(v,false),apply(next){recipe=next;geometry.apply(root,bounds,next.geometry);shader.apply(slots,next.shader);environment.apply(post.lighting(next.post));redraw();},
     read:()=>({camera:camera.read?.(),environment:environment.read(),scale:root.scale.toArray(),slots:slots.length,
       materialSlots:slots.map(s=>({id:s.id,label:s.label,attributes:s.attributes})),unit:'metre',up:'+Y',
       glbToHostMatrix:root.matrixWorld.toArray(),outputColorSpace:renderer.outputColorSpace,

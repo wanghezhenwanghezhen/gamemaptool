@@ -1,6 +1,8 @@
 import {project} from './project.js';
 import {loadShop,shopMap,shopBuildingMap} from './shop-wall.js';
 const registered = {
+  'ring2-building':{name:project.subjectLabel||'当前建筑',format:'glb'},
+  ring2:{name:project.siteLabel||'当前地块',format:'glb'},
   'gray-shop': {name:'故宫商店 · 分件灰模', format:'glb'},
   [shopBuildingMap]: {name:'北京商店 · 整栋着色', format:'glb'},
   [shopMap]: {name:'北京商店 · 主墙专项试色', format:'parts'},
@@ -9,7 +11,7 @@ const registered = {
 
 };
 export const testMaps=Object.freeze(Object.fromEntries(Object.entries(registered).filter(([id])=>project.maps.includes(id))));
-export const examples=Object.freeze({district:'街角街区',postbox:'搪瓷邮筒',...(project.letter?{letter:'字母屋顶'}:{})});
+export const examples=Object.freeze({postbox:'搪瓷邮筒',...(project.letter?{letter:'字母屋顶'}:{})});
 const storageKey='env-art.processing-map.v1';
 export function chosenMap(stage,query=new URLSearchParams(location.search)){
   let stored;
@@ -17,7 +19,7 @@ export function chosenMap(stage,query=new URLSearchParams(location.search)){
   const retired=id=>id==='beijing155'||id==='beijing155-layers'||id==='new5313';
   if(retired(stored)){stored=null;try{sessionStorage.removeItem(storageKey);}catch{}}
   const requested=query.get('map');
-  return [requested,query.get('sample'),stored,project.defaultMap,'district'].find(v=>Object.hasOwn(testMaps,v)||Object.hasOwn(examples,v));
+  return [requested,query.get('sample'),query.has('resumeView')?stored:null,project.defaultMap].find(v=>Object.hasOwn(testMaps,v)||Object.hasOwn(examples,v))||'asset';
 }
 export function rememberMap(id){
   if(!Object.hasOwn(testMaps,id)&&!Object.hasOwn(examples,id))return;
@@ -171,6 +173,21 @@ function bindWorldDaylight(root,meta,data){
   return new Set(rows.map(r=>r.original)).size;
 }
 export async function loadTestMap(T,id,plugins,options={}){
+  if(id==='ring2'||id==='ring2-building'){
+    const single=id==='ring2-building';
+    const response=await fetch(single?'local-test-maps/ring2/building.glb':'local-test-maps/ring2/map.glb',{cache:'no-store',signal:options.signal});
+    if(!response.ok)throw Error('尚未载入二环场地');
+    const bytes=await response.arrayBuffer();
+    const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+    if(sha!==(single?project.buildingSHA:project.ringSHA))throw Error('场地版本已变化，请核对后重开');
+    const root=await window.decodeAssetBytes(bytes,plugins);
+    root.userData.semanticModelHash=sha;root.userData.semanticUnits='m';
+    root.traverse(o=>{
+      if(o.userData.entityId===project.subject)o.userData.entityName=project.subjectLabel||'当前建筑';
+      if(!single&&o.isMesh&&o.userData.entityId!==project.subject){o.userData.mapEditable=false;o.userData.protected=true;}
+    });
+    return root;
+  }
   if(id==='gray-shop'){
     const base='local-shop-review/semantic-gray';
     const [manifest,model]=await Promise.all([fetch(base+'.json',{cache:'no-store',signal:options.signal}),fetch(base+'.glb',{cache:'no-store',signal:options.signal})]);
@@ -203,4 +220,3 @@ export function visibleLayerHit(hit){
   const y=Math.min(image.height-1,Math.max(0,Math.floor((1-hit.uv.y)*image.height)));
   return mask[(y*image.width+x)*4+3]>=128;
 }
-
