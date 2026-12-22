@@ -1,0 +1,60 @@
+{
+  "revision": "R04",
+  "catalogSha256": "78b49c545860624aa6a9efb3771b1d53c2ff7a8c63e5a0ee02b36de4389c9565",
+  "catalogCommit": "420b3f25f90535427e9b1164be1b543b30a6aaaf",
+  "catalog": "https://github.com/wanghezhenwanghezhen/lowpoly-material-library/blob/420b3f25f90535427e9b1164be1b543b30a6aaaf/catalog/r04.json",
+  "scopes": {
+    "outdoor": {
+      "index": "materials/outdoor/index.json",
+      "revision": "R03",
+      "recipes": 91,
+      "hardscapeIndex": "assets/hardscape/index.json",
+      "hardscapeEntries": 175
+    },
+    "indoor": {
+      "index": "materials/indoor/index.json",
+      "idPrefix": "IN-",
+      "recipes": 120,
+      "palettes": 360
+    },
+    "objects": {
+      "index": "materials/objects/index.json",
+      "idPrefix": "PR-",
+      "recipes": 120,
+      "palettes": 360
+    }
+  },
+  "upstreamSkill": "3293acc49e9fb8b4611aa3c363d39778cc06f5c7",
+  "moduleSource": "https://github.com/wanghezhenwanghezhen/outdoor-material-components/tree/bd9aad1913b244b9f5d895df3e346f74bc303d55",
+  "geometry": {
+    "sample": "P03",
+    "sha256": "04f0aeeadd5a57ee36c435009ff3ba0c0dac0c16025ef83094d34d1d26defa28",
+    "units": "m",
+    "glTFUp": "Y",
+    "slotPolicy": "Preserve face groups, UVs and normal/ORM. Per-face baseColor is opt-in."
+  },
+  "frames": {
+    "count": 960,
+    "modes": [
+      "neutral",
+      "P1",
+      "P2",
+      "P3"
+    ]
+  },
+  "review": "design_candidate",
+  "directoryCommit": "420b3f25f90535427e9b1164be1b543b30a6aaaf",
+  "directory": {
+    "sha256": "338523c09be086992eaf963aa5b760e147f5ea0b6122ca6f00c5b3e72eb2a1de",
+    "entries": 518,
+    "branches": 20,
+    "scopes": [
+      "outdoor",
+      "indoor",
+      "objects",
+      "prefab"
+    ],
+    "source": "catalog/directory.js",
+    "R04RecipeRelease": "ab9d21a4515df8c3413dcb7fd97d7bf229b6d58d"
+  }
+}

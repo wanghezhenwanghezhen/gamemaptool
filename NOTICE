@@ -11,3 +11,10 @@ Upstream assets and runtime code are not relicensed by this distribution.
 
 The studio/ modules are distributed by their author wanghezhenwanghezhen
 as part of GameMapTool. See studio/README.md for source lineage.
+
+The bundled studio/web application includes the author's Three Env Art Studio,
+adapted for local hosting. It includes offline Three.js (MIT) builds.
+See studio/web/r04-gallery/THREE-MIT-LICENSE.txt and assets/three-r160.js
+under studio/web. Gallery materials and P03 have separate attribution and
+Creative Commons Attribution 4.0 terms in studio/web/r04-gallery/NOTICE.md,
+P03-source.md and LICENSES. The gallery viewer uses its own offline engine.

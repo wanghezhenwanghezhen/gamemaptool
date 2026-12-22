@@ -1,6 +1,6 @@
 # 白模分析 · Map White Model
 
-本模块由 [GameMapTool v0.4.0](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.4.0/packages/map-white-model) 维护。旧独立仓库仅作兼容分发。在 GameMapTool 仓库根目录执行 `npm ci`，使用本仓两包及同一份根依赖。以下版本小节说明功能沿革。
+本模块由 [GameMapTool v0.5.0](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.5.0/packages/map-white-model) 维护。旧独立仓库仅作兼容分发。在 GameMapTool 仓库根目录执行 `npm ci`，使用本仓两包及同一份根依赖。以下版本小节说明功能沿革。
 
 ## 游戏城市地图规划 · 1.4.0-rc.2
 
@@ -14,7 +14,7 @@
 
 ## 城市道路与玩法试排 · 1.3.0
 
-[地图数据导入](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.4.0/packages/map-data-import)负责分级、宽度、校订、道路显示设置、建筑拣选和游戏拓扑。[白模分析](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.4.0/packages/map-white-model)按同一修订直接读取，输出白模、制作单、四图和可试走的审核页。两个完整包各自可独立使用。以下命令适用于 Node.js 22.13+，处理原始 OSM 另需按导入工具说明准备 GIS 环境。每次使用新的输出路径。
+[地图数据导入](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.5.0/packages/map-data-import)负责分级、宽度、校订、道路显示设置、建筑拣选和游戏拓扑。[白模分析](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.5.0/packages/map-white-model)按同一修订直接读取，输出白模、制作单、四图和可试走的审核页。两个完整包各自可独立使用。以下命令适用于 Node.js 22.13+，处理原始 OSM 另需按导入工具说明准备 GIS 环境。每次使用新的输出路径。
 
 ~~~sh
 npm ci
@@ -49,11 +49,11 @@ node packages/map-white-model/bin/map-white-model.js --input source.json --intak
 
 ## Codex 工单接入
 
-推荐使用 [地图白模工作流](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.4.0/packages/map-production-workflow)。将 [单链接说明](https://raw.githubusercontent.com/wanghezhenwanghezhen/gamemaptool/v0.4.0/packages/map-production-workflow/CODEX.md) 附在单次工单里即可查阅，无需全局安装。使用本仓同一版本的工单工具，先复核要求再设计。底模、地形和生产导出仍由宿主管理。
+推荐使用 [地图白模工作流](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.5.0/packages/map-production-workflow)。将 [单链接说明](https://raw.githubusercontent.com/wanghezhenwanghezhen/gamemaptool/v0.5.0/packages/map-production-workflow/CODEX.md) 附在单次工单里即可查阅，无需全局安装。使用本仓同一版本的工单工具，先复核要求再设计。底模、地形和生产导出仍由宿主管理。
 
 把工单快照交付为宿主可读取的建模模块和入口清单。已有 Node.js 22.13+ 时，工单入口可以单文件运行。打开 [Codex 使用说明](CODEX.md) 获取可复制的提示词、离线入口及验证方法。
 
-读取带修订的地图清单，生成平面、可旋转白模 GLB、四类分析图和逐栋制作单。可单独使用随包快照，也可接收[地图数据导入](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.4.0/packages/map-data-import)提供的 OSM 或规划图识别结果。
+读取带修订的地图清单，生成平面、可旋转白模 GLB、四类分析图和逐栋制作单。可单独使用随包快照，也可接收[地图数据导入](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.5.0/packages/map-data-import)提供的 OSM 或规划图识别结果。
 
 ### 从已有地图规划接单
 
@@ -89,7 +89,7 @@ node packages/map-white-model/bin/map-white-model.js --input sample/source.json 
 
 文件名可以自定。跨机器传递时按原字节复制，保留编码和换行。修订或哈希不匹配会停止并提示重新导出。OSM 的水平和垂直单位是米，校准规划图保留游戏单位 `U`。
 
-**导入端**执行下列命令，然后把 `source.json` 和 `intake.json` 交给分析端。也可将 `osm` 换成带校准文件的 `plan-image`。[导入端安装说明](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.4.0/packages/map-data-import#readme)
+**导入端**执行下列命令，然后把 `source.json` 和 `intake.json` 交给分析端。也可将 `osm` 换成带校准文件的 `plan-image`。[导入端安装说明](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.5.0/packages/map-data-import#readme)
 
 ```sh
 node packages/map-data-import/bin/map-data-import.js example --out sample

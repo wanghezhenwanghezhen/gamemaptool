@@ -1,3 +1,4 @@
+import {studioSite} from './studio-site.mjs';
 import {createAnalysis} from './analysis.mjs';
 import {readFile,readdir} from 'node:fs/promises';
 import {join,basename,extname} from 'node:path';
@@ -44,8 +45,10 @@ export async function buildWorkbench({profile=pavilion(),extension='',settings={
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const port=Number(process.env.PORT||15314),host='127.0.0.1',html=await buildWorkbench();
+  const site=await studioSite();
   const analysis=createAnalysis({origin:'http://'+host+':'+port});
   createServer(async(req,res)=>{
+    if(req.headers.host===host+':'+port&&site(req,res))return;
     if(await analysis(req,res))return;
     if(req.headers.host!==host+':'+port||req.method!=='GET'||!['/','/index.html'].includes(req.url.split('?')[0])){
       res.writeHead(404);return res.end();

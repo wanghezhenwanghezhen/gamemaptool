@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>几何、着色、后处理工具</title><link rel="stylesheet" href="map-art.css"><script type="module" src="src/map-art-tool.js"></script></head><body>
+<header><a data-tool="geometry" href="index.html?tool=geometry">几何工具</a><a data-tool="shader" href="index.html?tool=shader">着色工具</a><a data-tool="post" href="index.html?tool=post">后处理工具</a><a href="troubleshooting.html">故障排查</a></header>
+<main><h1>几何、着色、后处理工具</h1><div class="workspace"><aside>
+<fieldset><legend>加工场景</legend><select id="target" aria-label="加工场景"></select><label id="pickFile" hidden>选择 GLB <input id="asset" type="file" accept=".glb,model/gltf-binary"></label></fieldset>
+<a class="walk" href="hub.html">返回工具目录</a>
+<fieldset><legend>执行阶段</legend><label><input type="checkbox" name="stage" value="geometry" checked>几何</label><label><input type="checkbox" name="stage" value="shader" checked>着色</label><label><input type="checkbox" name="stage" value="post" checked>后处理</label></fieldset>
+<fieldset><legend>风格</legend><div id="picks"></div><button id="six">选六种地图风格</button> <button id="all">全选</button></fieldset>
+<button class="run" id="run" disabled>执行所选方案</button><button id="cancel" hidden>停止执行</button><p id="status" role="status"></p>
+<a class="walk" id="walk" target="_blank" rel="noopener">打开所选地图 ↗</a>
+</aside><article>
+<section id="results" hidden><h2>本次实际出图</h2><div id="frames"></div></section>
+<section><h2>风格阐述与对照</h2><div id="profiles"></div></section>
+<section><h2>材质与全屏画风</h2><div id="lookGallery"></div></section>
+<details><summary>框架流程与 skill / agent 分工</summary><ol>
+<li><strong>输入与参考</strong>　visual-style-hub 读取风格 ID、已选版模型、构件色与参数。图一用于校核小场景，图二用于核对大地图或字形屋顶。</li>
+<li><strong>几何</strong>　architectural-massing-style 与各风格 skill 对应楼体高度、模数、商铺面宽与树冠比例。铺地候选独立预览。运行端从选定模型应用支持的形变，已成形的模型沿用原网格。</li>
+<li><strong>着色</strong>　ta-rendering 对应构件色板、材质、物体受光、分色阶和勾边。以世界空间表面到相机的距离计算近、中、远权重，纹样固定在物体表面。</li>
+<li><strong>后处理</strong>　ta-rendering 从场景颜色与深度生成泛光、景深、LUT 调色与 FXAA。游玩镜头控制相机动线、焦段和焦点。距离柔焦采用深度加权高斯核，保护前后遮挡边缘。街景风格台可继续使用原有全屏风格、气候和光照控件。</li>
+<li><strong>执行与核验</strong>　按所选组合逐一真实渲染，保留本轮缩略图。技术美术 agent 可负责渲染链验收，qianyu_blender_style 可负责低多边形源模型改造，web3d-evidence-capture 对应同机位截图和运行回读。网页执行本机 Three.js，无需启动代理。</li></ol>
+<p>街角街区和 GLB 采用三维网格。宿主提供的分层图像沿用交付机位，可单独调整可见物件。大字屋顶的字形需要模型自带对应屋顶几何。</p></details>
+</article></div></main></body></html>

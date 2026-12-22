@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "styles": [
+    {
+      "code": "soft",
+      "name": "柔和低多边形",
+      "prompt": "保留矮胖的楼体与圆润檐口，墙面、屋盖、窗洞和宫墙分别采用 Hello Kitty 岛屿冒险的同物件三阶色。近墙用低对比的苔斑、小幅手绘记号和卷角纸签，中段读出花园与门廊的柔软投影，远处只留暖屋盖、绿植和墙面的大块固有色。",
+      "skills": [
+        "soft-shape-lowpoly-style",
+        "architectural-massing-style",
+        "ta-rendering"
+      ],
+      "source": "b001333f3ab4fab1cd0000a9fc6b1f8f44920b7af2c293f50e680add783550b0",
+      "parameters": {
+        "rise": 1.39,
+        "shoulder": 1,
+        "landmark": 0.03,
+        "detail": 0.17,
+        "roughness": 0.63,
+        "light": 1.02,
+        "lean": 0,
+        "ink": 0.12,
+        "buildingSaturation": 100,
+        "buildingHue": 0,
+        "buildingLightness": 0,
+        "roadSaturation": 100,
+        "roadHue": 0,
+        "roadLightness": 0
+      },
+      "family": "surface",
+      "reference": "可按相同机位运行此方案，比较体量、材质和画面。"
+    },
+    {
+      "code": "reign",
+      "name": "拾荒者统治",
+      "prompt": "用拾荒者统治色板中的营地舱壳、舱内通道与植被采样，为悬挑舱体、折面墙和庭院配色。近处保留竖向渗痕、褪色标记和起翘标签；中段用冷灰舱壳、抑制饱和的植被和轮廓线表现拼装方式；远端合并为岩灰、锈红和灰绿轮廓。",
+      "skills": [
+        "scavengers-reign-style-control",
+        "architectural-massing-style",
+        "ta-rendering"
+      ],
+      "source": "d81f417ed4fd06f01d565f31f023a9f48a116bede94841f3a45146c5b320a890",
+      "parameters": {
+        "rise": 1.45,
+        "shoulder": -1,
+        "landmark": 1,
+        "detail": 0,
+        "roughness": 0.52,
+        "light": 0.92,
+        "lean": 0.07,
+        "ink": 0.8,
+        "buildingSaturation": 100,
+        "buildingHue": 0,
+        "buildingLightness": 0,
+        "roadSaturation": 100,
+        "roadHue": 0,
+        "roadLightness": 0
+      },
+      "family": "surface",
+      "reference": "可按相同机位运行此方案，比较体量、材质和画面。"
+    },
+    {
+      "code": "marvel",
+      "name": "漫威蜘蛛侠",
+      "prompt": "采用蜘蛛侠动画中的暖陶色外墙、青灰釉面、灰紫金属板和浅紫窗牌配色。细长金属竖框抬高天际线，窗灯与屋顶形成高处识别点。近处轻柔化并保留七阶明暗，精细玻璃、立面竖线和金属反光集中在中景，远楼沉入冷蓝灰空气和柔焦。",
+      "skills": [
+        "marvel-spider-man-style",
+        "architectural-massing-style",
+        "ta-rendering"
+      ],
+      "source": "91d98e7b286dc1d4cd14ebac9827f6748b886b74eb8e1770e036e81875ff65e0",
+      "parameters": {
+        "rise": 1.08,
+        "shoulder": -0.14,
+        "landmark": 0.3,
+        "detail": 0.5,
+        "roughness": 0.7,
+        "light": 0.9,
+        "lean": 0,
+        "ink": 0,
+        "buildingSaturation": 100,
+        "buildingHue": 0,
+        "buildingLightness": 0,
+        "roadSaturation": 100,
+        "roadHue": 0,
+        "roadLightness": 0
+      },
+      "family": "focus",
+      "reference": "可按相同机位运行此方案，比较体量、材质和画面。"
+    },
+    {
+      "code": "accent",
+      "name": "重点色城市",
+      "prompt": "以白色结构网格、少量橙色竖向节点和清楚的层台搭建城市。近白墙分为五档明暗，橙色仍可辨认；中景呈现清楚的柱网和阴角，远端在暖灰空气中减弱细部。",
+      "skills": [
+        "accent-color-city-style",
+        "architectural-massing-style",
+        "ta-rendering"
+      ],
+      "source": "2fa28f2ea2a91746d602a02f4ba40f8b066a6708a9bfce7e51e3c11d112522f6",
+      "parameters": {
+        "rise": 1.27,
+        "shoulder": -0.25,
+        "landmark": 0.15,
+        "detail": 0.1,
+        "roughness": 0.88,
+        "light": 1.1,
+        "lean": 0,
+        "ink": 0,
+        "buildingSaturation": 100,
+        "buildingHue": 0,
+        "buildingLightness": 0,
+        "roadSaturation": 100,
+        "roadHue": 0,
+        "roadLightness": 31
+      },
+      "family": "focus",
+      "reference": "可按相同机位运行此方案，比较体量、材质和画面。"
+    },
+    {
+      "code": "pokemon",
+      "name": "宝可梦城市",
+      "prompt": "把沿街住宅和商铺画成圆润、低矮的彩框体块。近处用五阶柔光分清亮墙与檐下，中景清楚读出屋脊、招牌、阳台与展示窗，构件按近似色匹配潮流色色板，远处由云层空隙透入暖光，光量沿视线累积。",
+      "skills": [
+        "pokemon-city-style",
+        "architectural-massing-style",
+        "ta-rendering"
+      ],
+      "source": "eda1352db519c301e16e200999c3b0f507bfb0863cc78cbb94fc2032eda1cada",
+      "parameters": {
+        "rise": 1.37,
+        "shoulder": -1,
+        "landmark": 0.13,
+        "detail": 0.22,
+        "roughness": 0.63,
+        "light": 1.65,
+        "lean": 0.35,
+        "ink": 0,
+        "buildingSaturation": 137,
+        "buildingHue": 0,
+        "buildingLightness": -12,
+        "roadSaturation": 7,
+        "roadHue": 86,
+        "roadLightness": 10
+      },
+      "family": "focus",
+      "reference": "可按相同机位运行此方案，比较体量、材质和画面。"
+    },
+    {
+      "code": "verse",
+      "name": "蜘蛛侠宇宙",
+      "prompt": "采用高层轮廓、青紫印刷色、洋红套色和手绘肌理。近墙加入泼墨污渍、手绘折线和有亮角暗面的贴纸，中景保留现有建筑轮廓和悬浮名称，远处收束为冷暖对置的平涂色面。沉浸街景白天用青蓝天空、暖黄铺地和蓝紫投影，远楼用青绿与浅黄。黄昏转为桃橙与灰紫，夜间收为靛蓝，日月随地图时间移动。高空的透明卷云、中层断开的云带和低空有阴面的积云错开叠放。",
+      "skills": [
+        "spiderverse-city-style",
+        "architectural-massing-style",
+        "ta-rendering"
+      ],
+      "source": "ee702b4ebf99b22efd6383529969eff53a9ae2d60b5a9a4752a895e20cdeed46",
+      "parameters": {
+        "rise": 1.05,
+        "shoulder": -0.42,
+        "landmark": 0.88,
+        "detail": 0.33,
+        "roughness": 0.84,
+        "light": 1,
+        "lean": 0,
+        "ink": 0.35,
+        "buildingSaturation": 155,
+        "buildingHue": 0,
+        "buildingLightness": 9,
+        "roadSaturation": 138,
+        "roadHue": 0,
+        "roadLightness": 14
+      },
+      "family": "surface",
+      "reference": "可按相同机位运行此方案，比较体量、材质和画面。"
+    },
+    {
+      "code": "letter",
+      "name": "大字屋顶",
+      "prompt": "用屋顶的两道纵向阅览翼和中部折笔组成可从上方读出的 M。让街角入口对应字形负空间，朱砂屋面压住奶油色墙体，用街角图检验入口，用俯视图检验笔画。",
+      "skills": [
+        "big-letter-roof-style",
+        "architectural-massing-style",
+        "ta-rendering"
+      ],
+      "source": "9b4c08eeb63bcabf95c433842fb2bf6eaa5a0c6c6b35ab56f99da7acae42b7dd",
+      "parameters": {},
+      "family": "glyph",
+      "reference": "可按相同机位运行此方案，比较体量、材质和画面。"
+    }
+  ],
+  "app": "map-art-optimization"
+}

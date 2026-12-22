@@ -1,0 +1,1 @@
+P03 米制 GLB、嵌入纹理与 UV 来自 [outdoor-material-components contributors](https://github.com/wanghezhenwanghezhen/outdoor-material-components/tree/bd9aad1913b244b9f5d895df3e346f74bc303d55) 的原创资产，按 CC BY 4.0 分发。样件保持原始字节；详情见 providers.json。

@@ -1,7 +1,7 @@
 {
   "schema": "gamemaptool/1",
   "stage": "white",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "provider": "white",
   "entry": "src/pipeline.mjs",
   "input": "相同字节的地图快照和经宿主确认的 intake 摘要",

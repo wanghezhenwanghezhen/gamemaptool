@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="directory/navigation.css"><link rel="icon" href="data:,"><title>室内与物件 · R04 材质库</title><style>
+:root{color-scheme:light;font:16px/1.5 system-ui,"Microsoft Yahei",sans-serif;background:#f6f5ee;color:#243c35}
+*{box-sizing:border-box}main{max-width:1550px;margin:auto;padding:clamp(12px,3vw,45px)}h1{font-size:clamp(36px,4vw,60px);margin:0}header{border-bottom:2px solid #29443d;margin-bottom:18px;padding-bottom:10px}header p{margin:.2em 0}
+button,input,select{font:inherit}button,input{border:1px solid #c0cbc0;background:#fffefa;color:inherit;border-radius:4px;padding:6px 10px}button{cursor:pointer}button[aria-pressed=true]{background:#285246;color:white}nav,#bar,#filters,#variants{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0}#count{margin-left:auto}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,43%),1fr));gap:16px 10px}.card{text-align:left;padding:0;border:0;background:transparent}.card img{width:100%;aspect-ratio:7/4;object-fit:cover;display:block;border-radius:3px}.card small{display:block;color:#526b60;margin-top:4px}.card b{display:block;line-height:1.4}.sw{display:inline-block;width:14px;height:14px;background:var(--c);border:1px solid #0003;vertical-align:middle;margin-right:4px}
+dialog{max-width:min(650px,96vw);width:100%;max-height:92vh;overflow:auto;background:#fffef9;color:inherit;border:1px solid #91a298;border-radius:6px}dialog::backdrop{background:#1a2927aa}dialog h2{margin:5px 0}.close{float:right}canvas,#still{width:100%;height:auto;aspect-ratio:7/4}.params{word-break:break-word;color:#41554c}.foot{border-top:1px solid #c7cfc7;padding-top:6px;color:#566a60}a{color:#285246}:focus-visible{outline:3px solid #b8662c}
+</style></head><body><main>
+<header><h1>室内与物件材质</h1><p>240 组 R04 配方。球体展示基色，右侧方块展示副色。选中配方可查看适用部件、参数和同机位实时试片。</p><a href="directory/index.html">全部 518 项分类目录</a></header>
+<div class="directory-nav"><nav id="tabs" class="tabs" aria-label="材质大类"></nav><nav id="branches" class="tabs" aria-label="分类"></nav><nav id="leaves" class="tabs" aria-label="细分"></nav></div><div id="bar"><input id="q" placeholder="搜索材质、编号或部件" aria-label="搜索材质"><span id="count"></span></div>
+<div id="filters" aria-label="配方配色"></div><section id="list"></section>
+<p class="foot">颜色为候选试配。进入实际场景后按构件分槽，核对单位、UV 和灯光。</p>
+</main><dialog id="detail" aria-labelledby="name"><button class="close" id="close">关闭</button>
+<small id="key"></small><h2 id="name"></h2><p id="mech"></p><img id="still" alt="当前配方试片"><canvas id="canvas" hidden></canvas>
+<div id="variants"></div><div id="options"><button id="live">打开实时试片</button> <button id="unlit" hidden>切换至无光照</button></div>
+<p id="readout" role="status"></p><div id="slots"></div><p class="params" id="params"></p><p class="params" id="uv"></p>
+</dialog><script src="data.js"></script><script src="frames.js"></script><script src="three-r185-offline.js"></script><script src="studio.js"></script><script src="directory/catalog.js"></script><script src="directory/navigation.js"></script><script src="gallery.js"></script></body></html>

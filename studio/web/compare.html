@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>平面图对照 · 色彩与后处理预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#172d43;font:15px/1.5 "Microsoft YaHei UI",sans-serif}header,aside{background:#fff}header{display:flex;gap:1em;align-items:baseline;padding:15px 24px;border-bottom:1px solid #cbd5dd}h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 10px}header span,small{color:#52687a}main{display:grid;grid-template-columns:minmax(0,1fr) 285px;min-height:calc(100vh - 65px)}article{min-width:0;padding:18px}figure{margin:0;display:grid;place-items:center;background:#e6ebef;border:1px solid #cbd5dd;border-radius:6px;overflow:hidden;min-height:220px}canvas{width:100%;max-height:calc(100vh - 176px);object-fit:contain;display:block}figcaption{margin-top:10px;color:#4a6070}aside{padding:18px;border-left:1px solid #cbd5dd}section+section{margin-top:18px;padding-top:16px;border-top:1px solid #dce3e9}label{display:block;margin:9px 0}select,button{font:inherit;padding:6px 9px;border:1px solid #aebfc9;background:white;color:inherit;border-radius:5px}select,input[type=range]{width:100%}input{accent-color:#23639a}output{float:right;font-variant-numeric:tabular-nums}button{cursor:pointer}button[aria-pressed=true]{background:#204e70;color:white}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #319bce}#error{color:#a23237}@media(max-width:800px){main{display:block}header{flex-wrap:wrap;gap:4px 12px;padding:12px}article,aside{padding:12px}aside{border:0}canvas{max-height:60vh}}
+</style><header><h1>平面图对照</h1><span>色彩与后处理预览</span></header>
+<main><article><div class="bar"><button id="full" aria-pressed="true">全图</button><button id="detail" aria-pressed="false">中心近看</button><button id="compare" aria-pressed="false">对照当前材质原图</button></div>
+<figure><canvas id="view" aria-label="图片预览"></canvas></figure><figcaption id="caption" aria-live="polite"></figcaption><p id="error" role="alert"></p></article>
+<aside><section><h2>地图材质</h2><label>画面<select id="mode"><option value="original">几何</option><option value="realistic">着色</option><option value="lowpoly">后期</option></select></label><small>切换画面可分别换图，原图对照保留当前画面。刷新后恢复样张。</small><p><input aria-label="替换当前图" id="photo" type="file" accept="image/png,image/jpeg,image/webp"></p><a href="hub.html">返回工具目录</a></section>
+<section><h2>整图色彩</h2><div id="color"></div></section><section><h2>时间与天气</h2><div id="time"></div><label>天气<select id="weather"><option value="clear">晴天</option><option value="rain">雨</option><option value="fog">雾</option><option value="snow">雪</option></select></label><div id="strength"></div><small>在地图导出图上调色和叠加天气。原机位已烘焙的建筑投影保留。</small></section>
+<section class="bar"><button id="reset">恢复中性参数</button><button id="save">保存当前预览 PNG</button></section></aside></main>
+<script>
+const post = {
+  title:'后处理',
+  controls:[
+    {key:'hour',label:'当地时间',min:0,max:24,step:.25,value:12,format:v=>String(Math.floor(v)%24).padStart(2,'0')+':'+String(Math.round(v%1*60)).padStart(2,'0')},
+    {key:'weather',label:'天气',options:{clear:'晴',rain:'雨',fog:'雾',snow:'雪'},value:'clear'},
+    {key:'intensity',label:'天气强度',min:0,max:1,step:.01,value:0.6},
+    {key:'exposure',label:'曝光（EV）',min:-1.5,max:1.5,step:.05,value:0},
+    {key:'contrast',label:'对比度',min:.6,max:1.5,step:.01,value:1},
+    {key:'dof',label:'景深半径',min:0,max:8,step:.25,value:0,three:true},
+    {key:'focusDistance',label:'焦点距离',min:0,max:1,step:.01,value:.5,three:true}
+  ],
+  lighting(v){
+    const strength=v.intensity;
+    return {hour:v.hour,weather:strength>0?v.weather:'clear',precipitation:strength,wind:strength*.6,
+      fogDensity:v.weather==='fog'?strength*.55:0};
+  },
+  image(canvas, source, v){
+    if(canvas.width!==source.width||canvas.height!==source.height){canvas.width=source.width;canvas.height=source.height;}
+    const ctx=canvas.getContext('2d');
+    const altitude=Math.sin((v.hour-6)*Math.PI/12);
+    const night=Math.max(0,Math.min(1,(.45-altitude)/.95));
+    const dusk=Math.max(0,1-Math.abs(altitude)*3);
+    const w=canvas.width,h=canvas.height;
+    ctx.save();ctx.clearRect(0,0,w,h);
+    ctx.filter='brightness('+((2**v.exposure)*(1-night*.47))+') contrast('+v.contrast+')';
+    ctx.drawImage(source,0,0);ctx.filter='none';
+    const overlay=(color,a)=>{ctx.globalAlpha=a;ctx.fillStyle=color;ctx.fillRect(0,0,w,h);};
+    overlay('#253967',night*.33);overlay('#ffad73',dusk*.23);
+    if(v.weather!=='clear'&&v.intensity>0){
+      overlay(v.weather==='rain'?'#43576d':'#dbe2e7',v.intensity*(v.weather==='fog'?.53:.21));
+      if(v.weather!=='fog'){
+        ctx.globalAlpha=.5*v.intensity;ctx.fillStyle=ctx.strokeStyle='#f3f7ff';
+        let seed=10521;const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+        ctx.beginPath();const size=Math.max(1,w/1100);ctx.lineWidth=size;
+        for(let i=0;i<Math.min(2400,w*h/2500)*v.intensity;i++){
+          const x=w*random(),y=h*random();
+          if(v.weather==='snow'){ctx.moveTo(x+size,y);ctx.arc(x,y,size,0,2*Math.PI);}
+          else {ctx.moveTo(x,y);ctx.lineTo(x-size*2,y+size*5);}
+        }
+        if(v.weather==='snow')ctx.fill();else ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+};
+
+const sources={"original": "previews/geometry.jpg", "realistic": "previews/shader.jpg", "lowpoly": "previews/post.jpg"}, spec={"maps": {"original": {"sha256": "7299663d1cda16d10ea506e48704510dfca1f27c21875e4c92e20f0a5bce4995"}, "realistic": {"sha256": "744b12ddac9193dfebc0bd4ca6518c674147c69651c186013f6adc7ea44c8b5a"}, "lowpoly": {"sha256": "1f804175bf650160294f02e536f45f74a59c6499cf7de7377680f8dd3a1d0003"}}};
+const $=id=>document.getElementById(id);
+const createCanvas=()=>document.createElement('canvas');
+const toned=createCanvas(),result=createCanvas(),view=$('view');
+const loaded=new Map();
+let near=false,compare=false,request=0,frame=0;
+const settings={hour:12,weather:'clear',intensity:.6,exposure:0,contrast:1,saturation:1};
+const neutral={...settings};
+function slider(section,key,title,min,max,step,format){
+ const label=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input');
+ input.type='range';input.id=key;input.min=min;input.max=max;input.step=step;label.htmlFor=key;input.value=settings[key];
+ const update=()=>{out.value=format(settings[key]);input.setAttribute('aria-valuetext',out.value)};
+ label.append(title,out,input);$(section).append(label);update();
+ input.oninput=()=>{settings[key]=Number(input.value);update();compare=false;schedule()};
+}
+const pct=n=>Math.round(n*100)+'%';
+slider('color','saturation','饱和度',0,1.6,.01,pct);
+slider('color','exposure','曝光',-1.5,1.5,.05,n=>n+' EV');
+slider('color','contrast','对比度',.6,1.5,.01,pct);
+slider('time','hour','当地时间',0,24,.25,n=>String(Math.floor(n)%24).padStart(2,'0')+':'+String(Math.round(n%1*60)).padStart(2,'0'));
+slider('strength','intensity','天气强度',0,1,.01,pct);
+function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;render().catch(e=>{$('error').textContent=e.message})})}
+async function render(){
+ const generation=++request,mode=$('mode').value;
+ if(!loaded.has(mode)){const img=new Image();img.src=sources[mode];loaded.set(mode,img.decode().then(()=>img))}
+ const img=await loaded.get(mode);if(generation!==request)return;
+ if(toned.width!==img.width||toned.height!==img.height){toned.width=img.width;toned.height=img.height}
+ const c=toned.getContext('2d');c.filter=settings.saturation===1?'none':'saturate('+settings.saturation+')';c.drawImage(img,0,0);c.filter='none';
+ post.image(result,toned,settings);
+ const [x,y,r,b]=near?[Math.floor(img.width*.3),Math.floor(img.height*.3),Math.ceil(img.width*.7),Math.ceil(img.height*.7)]:[0,0,img.width,img.height];
+ if(view.width!==r-x||view.height!==b-y){view.width=r-x;view.height=b-y}
+ view.getContext('2d').drawImage(compare?img:result,x,y,r-x,b-y,0,0,view.width,view.height);
+ $('caption').textContent=[near?'局部':'全图', $('mode').selectedOptions[0].text,compare?'原图':$('weather').selectedOptions[0].text,view.width+' × '+view.height].join(' · ');
+ for(const [id,on] of [['full',!near],['detail',near],['compare',compare]])$(id).setAttribute('aria-pressed',String(on));
+ view.dataset.source=mode;view.dataset.sourceSha256=spec.maps[mode].sha256;view.dataset.frame=String(generation);
+}
+$('weather').onchange=e=>{settings.weather=e.target.value;compare=false;schedule()};$('full').onclick=()=>{near=false;schedule()};$('detail').onclick=()=>{near=true;schedule()};$('compare').onclick=()=>{compare=!compare;schedule()};$('mode').onchange=schedule;
+$('reset').onclick=()=>{for(const [k,v] of Object.entries(neutral)){if(k==='weather'){$(k).value=v;settings[k]=v}else{$(k).value=v;$(k).oninput()}}compare=false;schedule()};
+$('save').onclick=()=>view.toBlob(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='GameMapTool-'+view.dataset.source+'-'+(near?'局部':'全图')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)});
+schedule();
+let reading=0;
+$('photo').onchange=async e=>{
+ const file=e.target.files[0],id=$('mode').value,n=++reading;
+ if(!file)return;
+ e.target.value='';
+ try{
+  if(file.size>32*1024*1024||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error();
+  const image=new Image(),url=URL.createObjectURL(file);
+  try{image.src=url;await image.decode()}finally{URL.revokeObjectURL(url)}
+  if(image.width*image.height>24000000)throw Error();
+  const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+  if(n!==reading)return;
+  spec.maps[id].sha256=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+  loaded.set(id,Promise.resolve(image));compare=false;schedule();
+ }catch{$('error').textContent='请选择不超过 32 MB 和 2400 万像素的 PNG、JPEG 或 WebP。'}
+};
+</script></html>

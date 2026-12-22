@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>宿主场景接入示例</title><link rel="icon" href="data:,"><style>body{margin:0;background:#edf2f2;color:#203944;font:15px "Microsoft YaHei",sans-serif}main{max-width:720px;margin:20px auto;padding:16px}canvas{display:block;width:100%;aspect-ratio:2;border-radius:7px}button{margin:14px 8px 0 0;padding:8px 12px}pre{white-space:pre-wrap}a{color:#285b65}</style></head><body><main><h1>宿主场景接入示例</h1><p>自建 Three.js 场景，绑定墙材色槽与直射光强。更改曝光会开启线性色彩校正通道。</p><canvas id="view"></canvas><button id="apply">应用试调副本</button><button id="reset">恢复来源基线</button><pre id="out"></pre><a href="./">返回风格台</a></main><script src="assets/three-r160.js"></script><script type="module">
+import {openEnvironment,bindScene} from './src/session.js';
+const T=window.THREE,canvas=document.querySelector('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true});
+renderer.outputColorSpace=T.SRGBColorSpace;
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,2,.1,40),sun=new T.DirectionalLight(0xffffff);
+scene.background=new T.Color('#d5e3e3');scene.add(sun,new T.HemisphereLight(0xffffff,0x879596,1.4));sun.position.set(3,4,2);
+const mat=new T.MeshStandardMaterial({roughness:.85}),obj=new T.Mesh(new T.BoxGeometry(2.8,1.55,2),mat);
+scene.add(obj);camera.position.set(4,2.5,5);camera.lookAt(0,0,0);
+const session=await openEnvironment({profile:{id:'demo',version:1,colors:[{key:'wall.base',hex:'#AD4C3D'}],settings:[{key:'intensity',label:'光强',min:0,max:4,step:.05,default:2}]},renderer,camera,adapter:bindScene({scene,subject:obj,colors:{'wall.base':mat.color},applyEnvironment:v=>{sun.intensity=v.intensity;},readEnvironment:()=>({sun:sun.intensity}),blurRange:[4,10]})});
+function show(doc){session.apply(doc);session.render();const r=session.snapshot();document.querySelector('#out').textContent=JSON.stringify({绑定:r.effective.bound,光强:r.effective.environment.sun,当前材质:'#'+mat.color.getHexString(),改动:r.changes},null,2);}
+const copy=structuredClone(session.base);copy.colors['wall.base']='#477D80';copy.values.intensity=.85;copy.values.exposure=.35;
+document.querySelector('#apply').onclick=()=>show(copy);document.querySelector('#reset').onclick=()=>show(session.base);
+new ResizeObserver(()=>{renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);session.render();}).observe(canvas);show(session.base);
+</script></body></html>

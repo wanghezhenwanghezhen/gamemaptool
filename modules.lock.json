@@ -4,9 +4,9 @@
     "intake": {
       "path": "packages/map-data-import",
       "files": {
-        "CODEX.md": "64c863a316bc26c881ccacf1a745046c6336d4f1510377420af6796b63e8b308",
+        "CODEX.md": "9708296fdb1077ba97af19072df01e8a15d7a60c3c3344a0c079d8642d255e42",
         "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-        "README.md": "0d979f516b34719d7afd50dd6cfe79c47638c8588d299d0b7c44e911d2ac5e84",
+        "README.md": "6d7b36b58bbc39b7fb6a279e331a36d5825fad882f51ef4396ddde030c25df13",
         "THIRD-PARTY-NOTICES.md": "e3f2d0c494c4016faa22c8ee1c7e87ab14ef6233de6e5a84e7b6d928c4778881",
         "bin/map-data-import.js": "8284cbc277d399cf0102ce671e282d0cffe6eea0deff234b87d6ce2527274039",
         "bin/mcp.js": "80ae1e8864cf45a3b240e2a3e284a2116cb214aabc5f96f87703983775a44090",
@@ -14,7 +14,7 @@
         "examples/block.osm": "cc21fc0e32a14241b2bde47302347643f4382be10e430c78d868dc3d91a5fd98",
         "examples/calibration.json": "5f19b8f0113798314d97711f89d5c723f04543c1cd5745b1ee55ff5b5134e096",
         "examples/plan.png": "a652b873dd79757f99f04b6da9d2dfe6ff246760897ba41b0bb2dabe60325d80",
-        "package.json": "277042ade93f52e388b4625b72ac075de5a6dab250e6b5b357a44e4d80045ab1",
+        "package.json": "d8dcd950af2ce5210c1d04c14848a94cf7b2bbcfbd133c5356711f3b30c06387",
         "scripts/city_design.py": "b805399dbcfa7b5a3ab2419f58b125213b1f2bce7cad09b254c63e71da9163ce",
         "scripts/import_shop_catalog.py": "8838fee9bdeb8b4d0cbfcfbb024e1e31e9873ae76c26bfa7d5ba23308aeda05e",
         "scripts/map_data_import.py": "c53208f57f1e7758b06e87ecb6af844d78c0b60aad2c9151d14c26f0ca26641d",
@@ -55,22 +55,32 @@
         "src/selection.js": "28bdafe3222b4620ed423d1a3f0439a268d2d69d2d5171adb0d382e40cc8a5d6",
         "src/source-facts.js": "8887a70b5215a6568a489b6b2e0b6e26713db6c9e67e39fa4c7b762fb653946e",
         "src/source-import.js": "9521d955470956257b06b4f8afe08003e72d2e1a4b020a8a2463e83bf6014985",
-        "src/stage-injections.js": "d0c00630bc3ebadc42d5515e57bdf3a616528361ce5db9a69879e76f2db2d0ec"
+        "src/stage-injections.js": "d0c00630bc3ebadc42d5515e57bdf3a616528361ce5db9a69879e76f2db2d0ec",
+        "test/city-identity.test.js": "90d34486a2dbfa970ec6fb91d64560f516c119963176bcc0b2864e95d70c720b",
+        "test/city.test.js": "072ed44d8e07e217135b4615b91d79d735cf0ed89f08f37045aca359f3c63829",
+        "test/game.test.js": "9960ae8a037ed3a8744c3008d82143640b4224ccdc2fa286c3c3f4b35902661a",
+        "test/infill.py": "af72dde5b348731096b66a7b131adcd2c3f4dc8fd0803f104045ea4761b27117",
+        "test/road_gis.py": "2d8783496066f6e00981b37647ddd3e4a02222f96f69b716b2022c241462420f",
+        "test/roads.test.js": "d67012c84c8ad7094c48e39331ef978285d2b12f837a241d50c6901c6f90378f",
+        "test/roster.test.js": "14e8cc5ca855257652fbbe1d25880912694e9c91e90fee8729c55bcbaba48b53",
+        "test/source-import.py": "0ad731eb68b4b2cb437ebba80e68d9402e8d9bd958bec0057c09f0af62a60b53",
+        "test/standalone.test.js": "49d3835d5aab1af6da27cc919a0a2ddfa9706792a20ef685af6e61f833bc110a",
+        "test/work-order.test.js": "74824baf9c4ad333d5812d62cb56ea340cb2dda3272cb11da68d4613991aa17c"
       }
     },
     "white": {
       "path": "packages/map-white-model",
       "files": {
-        "CODEX.md": "2048e23a5d91448340e9a331c2212cdfc8b4541aa54ef0bf3feb62a4fd200bd0",
+        "CODEX.md": "c817768b65885e567c94fefff36556596dd57d618a826b08856408fd951f2052",
         "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-        "README.md": "fb15a5f7c82f92410a93f3184beada5bfb81947653c63965c38dea645bd1b936",
+        "README.md": "eb61924c64f5d83087786e0b3c52793007781144096f340f237deb1e3628b529",
         "THIRD-PARTY-NOTICES.md": "39ffa89d19acbe572fa441968e454ad19e17c3d197f20b0f26379f5a1de698b9",
         "bin/map-white-model.js": "37f5e9a9d4793028a21af9cd191e86ea8d3f4375fe61f98de2f1e1df2a750303",
         "bin/mcp.js": "b11139dab47706c16a754c39d22c7b9481ce8f0685288318e8ab9a16297f6474",
         "bin/work-order-model.mjs": "d91b415666b353d9a3b1aa0eeed7f82e263190e7898b4aaaf1c4ae5cde46ea13",
         "examples/source.json": "112854820f5b43930405cb098dfe3707276502240903d5bfc85bc45c34d851a2",
         "licenses/resvg-js-LICENSE": "4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1",
-        "package.json": "681e942fba398f5417c2942d373fccec190f6d89ad1ad417df2c2ee29f951c6a",
+        "package.json": "14ee6b6bf1f52c8f1fb4960149ceed7863d4ceba54644f94d1c82b3c307ec709",
         "scripts/geometry-presets.json": "517f8cfe40d5aeb926ec458330bb1a84abb7192a19d4e4a5d15584697f1be6dc",
         "scripts/gray-master.py": "6f5864895a5bf838daeb81e3b82923e6a41b163b4d904e375acc4b5650d740e2",
         "scripts/gray-style.py": "25c5e8167512d00dc35b537c18008dc7687b5841fe1a39360787c3037ae14917",
@@ -111,13 +121,21 @@
         "src/stage-injections.js": "d0c00630bc3ebadc42d5515e57bdf3a616528361ce5db9a69879e76f2db2d0ec",
         "src/stage-results.js": "4879e4d085179f2a7960766d57f77e335687ffbfd8e9560f0f783246ba995b6e",
         "src/ui.js": "c7aaf9e75ceb2e0cacab0f5c88b6af14645648cd13a9cf9400363872ac22c41d",
-        "src/view.html": "f9a9144519a32f28176d5ef3cfdcb4028cf76b4e106be7519f58ad78c0d07af4"
+        "src/view.html": "f9a9144519a32f28176d5ef3cfdcb4028cf76b4e106be7519f58ad78c0d07af4",
+        "test/city-identity.test.js": "4f9505401d5e0cba1f98252cee19d6ccc7ffcb28624d85798c5701977cbb97b9",
+        "test/city.test.js": "c62e314b2fd23fa6865788d8a5edf94512a105360f129697d973b9b97bf47ef8",
+        "test/constraints.test.js": "f32630cab70224adc7bf0487f087cda4cc122354dbf7faa427de6fe022a527db",
+        "test/gray-geometry.test.js": "b5977ba004ab9706c03c3452ddd1b7bec09a439f2646c5642e92c2d901e3fd66",
+        "test/gray_geometry.py": "c0a98c30fccb512fd1f923dd1a9eb3c38219551e7c4027474a66801e35b2fd1d",
+        "test/roads.test.js": "e35be08707886089c367ecbb6fb888e11295ba1123db7f292087105aa02a5e67",
+        "test/standalone.test.js": "d4bafba2c7e5dd78dbaf6a7bd407850a44d25e32958215a0a34651d3fd9544ef",
+        "test/work-order.test.js": "b39000d3ec4af53ef4cf8a62be0c976484e2b1a7dd0a8a198f1a12f5726bfc53"
       }
     },
     "workflow": {
       "path": "packages/map-production-workflow",
       "files": {
-        "CODEX.md": "5da8e54c3f0fb6eea04716c188af27ea32ac87d47149fbdc12a692aa5a404f60",
+        "CODEX.md": "21159a33cbd0c4251598449e1894158f92d50521cd8055a219068766b7db5512",
         "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
         "README.md": "eda65404cb66958df5e198e23334e137969b4b84e436d35b621d4ae112bcbdb0",
         "SKILL.md": "4fb16073c0f19561d5e2789ef34e3c5731c7f161fe2ed3151184d027e6d3eeee",

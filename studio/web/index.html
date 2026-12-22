@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#162823">
+    <title>几何、着色、后处理工具 · 地图</title>
+    <script>if((location.pathname==='/'||location.pathname.endsWith('/index.html')) && !location.search && !location.hash)location.replace('map-art.html');</script>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles-lab.css">
+  <style>
+    #sunControls:not([hidden]){display:grid;gap:8px}
+    #sunControls label{display:flex;align-items:center;gap:7px}
+    #sunControls select{flex:1;min-width:0}
+    #semanticPanel>div{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+    #semanticPanel :is(div,select,label){min-width:0;max-width:100%}
+    #semanticPanel select{text-overflow:ellipsis}
+    #liveStyle[data-solar]{font-size:0}
+    #liveStyle[data-solar]::after{content:attr(data-solar);font-size:12px}
+  </style>
+</head>
+  <body>
+    <header>
+      <div class="brand">
+        <i class="brandmark" aria-hidden="true">◩</i>
+        <div>
+          <h1>几何、着色、后处理工具</h1>
+          <small>Three.js 环境美术</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a id="component-materials" href="component-materials.html#shader">构件与材质</a><button id="component-sample" type="button" hidden>载入 P03 样件</button><script type="module" src="component-material-tools.js"></script>
+        <a id="galleryLink" class="primary" href="map-art.html">加工与风格对照</a><a href="hub.html">工具目录</a>
+        <button class="primary" id="openModel">＋ 导入 GLB</button>
+        <input id="modelFile" type="file" accept=".glb,model/gltf-binary" hidden>
+      </div>
+    </header>
+    <main>
+      <section class="workspace">
+        <div class="viewbar">
+          <div>
+            <span class="field-title">加工场景</span>
+            <select id="sample" aria-label="加工场景"></select>
+          </div>
+          <div class="view-actions">
+            <select id="projection" aria-label="地图视角">
+              <option value="iso">2.5D 等距轴测</option>
+              <option value="plan">俯视平面图</option>
+              <option value="stardew">星露谷 2D</option>
+              <option value="roam">3D 沉浸街景</option>
+            </select>
+            <button type="button" id="anchorView" title="以画面中心为锚点切换视角">中心切入 3D</button>
+            <button type="button" id="demoClock" aria-pressed="false" title="3 分钟一天，6 分钟一年">效果展示</button>
+            <output id="demoTime" aria-live="off" hidden></output>
+            <label id="worldLightLabel" hidden><input type="checkbox" id="worldDaylight" checked>地标日间材质</label>
+            <label id="parkViewLabel" hidden>公园水岸 <select id="parkView" aria-label="公园水岸视点"></select></label>
+            <button type="button" id="financeView" hidden>金融街人视</button>
+            <button type="button" id="worldOverview" hidden>整图机位</button>
+            <a id="shopLink" hidden href="index.html?map=repair-p08-building&amp;tool=shader">打开商店模型</a>
+
+          </div>
+        </div>
+        <div id="viewport">
+          <canvas id="view" tabindex="0" aria-label="街区模型，可点选或移动相机"></canvas>
+          <p id="load" role="status">正在载入场景…</p>
+          <div id="loadIssue" role="alert" hidden>
+            <p id="loadReason"></p>
+            <button type="button" id="retryLoad">重新加载</button>
+            <a id="archiveMap" href="index.html?sample=district&amp;tool=geometry">查看示例街区</a>
+          </div>
+          <div class="camera-actions" aria-label="地图机位">
+            <button id="isoLeft" aria-label="轴测向左旋转 15 度" title="向左旋转 15°">左转</button>
+            <button id="isoRight" aria-label="轴测向右旋转 15 度" title="向右旋转 15°">右转</button>
+            <button id="home" title="恢复初始朝向、中心和缩放">复位机位</button>
+          </div>
+          <div class="framebar">
+            <div class="compare">
+              <button id="original" aria-pressed="false">A 原始</button>
+              <button id="styled" aria-pressed="true">B 风格</button>
+            </div>
+            <span id="liveStyle"></span>
+          </div>
+        </div>
+        <div id="navigation" hidden aria-label="相机移动">
+          <button data-move="left">左移</button>
+          <button data-move="up">前进</button>
+          <button data-move="down">后退</button>
+          <button data-move="right">右移</button>
+        </div>
+        <div class="foot">
+          <div>
+            <b id="modelName">读取地图中</b>
+            <span id="meshCount"></span>
+          </div>
+          <span id="gesture">点选物件 · 拖动平移 · 滚轮缩放</span>
+        </div>
+        <div class="tech">
+          <span id="renderInfo"></span>
+          <label id="nameVisibility" hidden><input type="checkbox" checked id="showNames">浮空建筑名</label>
+          <span id="hit" aria-live="polite"></span>
+        </div>
+      </section>
+      <aside>
+        <div class="ins-head">
+          <div class="ins-title"><h2>场景调节台</h2><a href="troubleshooting.html" target="_blank" rel="noopener" aria-label="故障排查（新标签页）">故障排查</a></div>
+          <nav id="phaseNav" aria-label="调节阶段"><button data-phase="geometry">几何</button><button data-phase="shader">着色</button><button data-phase="post">后处理</button></nav>
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="搜索设置、风格、材质…" aria-label="搜索设置">
+          </label>
+        </div>
+        <div id="sideScroll">
+          <section id="sunControls" hidden style="padding:12px 16px;border-bottom:1px solid #78988a55">
+            <label><input type="checkbox" id="sunOn"> 太阳光与材质细节 · V1.2</label>
+            <label><input type="checkbox" id="sunIntent"> 临时预览灰模的登记材料</label>
+            <label>同机位对照 <select id="sunMode"><option value="editor">沿用编辑器</option><option value="raw">无后期</option><option value="tone">仅影调</option><option value="film">电影化</option></select></label>
+            <small id="sunReport" role="status"></small>
+          </section>
+          <section id="shopControls" hidden>
+            <h2>商店主墙试色</h2><p id="shopText"></p>
+            <label>几何与材质面集<select id="shopPart"></select></label><small id="shopPartInfo"></small>
+            <label>检查视图<select id="shopView"><option value="lit">受光画面</option><option value="parts">材质分区遮罩</option><option value="coverage">主墙可见范围（含透玻璃）</option><option value="selection">高亮选中面集</option><option value="unlit">固有色</option><option value="normals">法线</option><option value="silhouette">剪影</option></select></label>
+            <small>分区颜色 · 粉红主墙，蓝色屋顶，金色门窗实体，青色透明玻璃，绿色铺地，灰色保护构件。</small>
+            <div class="shop-framing"><button id="shopClose">近看选中材质</button><button id="shopOverview">看全景</button><button id="shopPNG">导出原尺寸 PNG</button></div>
+            <small id="shopNative"></small><small id="shopResolution"></small>
+            <div id="shopActions"><label>主墙风格配方<select id="shopStyle"></select></label>
+              <small>配方作用于主墙。试用色卡后，以色卡覆盖配方底色。</small><button id="shopTrial" class="primary">试用 HKIA 130 M · #B793D0</button><button id="shopReset">移除色卡</button></div>
+            <p id="shopTrialStatus" aria-live="polite"></p>
+          </section>
+          <details open data-panel="geometry shader" data-group="对象 范围 单栋 分类 批调 建筑 构筑物">
+            <summary>作用范围</summary>
+            <div class="body">
+              <div class="scope" id="scope">
+                <button data-scope="all">全局</button>
+                <button data-scope="category">按类别</button>
+                <button data-scope="single">单个物件</button>
+              </div>
+              <select id="target" aria-label="目标类别或物件" hidden></select>
+              <small id="scopeSummary"></small>
+            </div>
+          </details>
+          <details open data-panel="geometry shader" data-group="建筑风格 配方 套用 涂鸦 外观">
+            <summary>建筑风格</summary>
+            <div class="body">
+              <div id="profiles" class="profiles"></div>
+              <small id="profileHint"></small>
+              <button type="button" id="restoreMaterials" hidden>返回已保存的着色</button>
+            </div>
+          </details>
+          <details data-panel="geometry" open><summary>建筑形态</summary><div class="body" id="formParams"></div></details>
+          <details open data-panel="shader" data-group="天空 云彩 太阳 月亮 环境光 风格化">
+            <summary>天空与环境光</summary>
+            <div class="body">
+              <label class="selectrow">天空预设<select id="skyPreset"><option value="auto">跟随全局风格</option><option value="none">基础天色</option></select></label>
+              <small id="skyHint"></small>
+            </div>
+          </details>
+          <details open data-panel="shader" data-group="对象 形体 着色 对比 材质 建筑名 涂鸦 四阶 建筑道路">
+            <summary>表面材质与构件色</summary>
+            <div class="body">
+              <div id="archParams"></div>
+              <a href="material-reference-r04.html">查询室内与物件材质</a>
+              <label class="selectrow">
+                查看通道
+                <select id="diagnostic">
+                  <option value="color">受光颜色</option>
+                  <option value="unlit">无光色</option>
+                  <option value="normals">法线</option>
+                  <option value="regions">分区</option>
+                  <option value="silhouette">剪影</option>
+                </select>
+              </label>
+            </div>
+          </details>
+          <details data-panel="shader" data-group="目标受光 局部照明 单栋 色温 阴影 对比度">
+            <summary>选区受光与阴影</summary>
+            <div class="body" id="localParams"></div>
+          </details>
+          <details data-panel="shader" data-group="色板 色号 HKIA 潮流 HEX 配色 角色">
+            <summary>色板与槽位</summary>
+            <div id="palette" class="body"></div>
+            <div class="body"><a href="hub.html#palette" target="_blank" rel="noopener">色板来源与版本</a></div>
+          </details>
+          <details data-panel="post" data-group="模式 条件 天气 时钟 时间 时段">
+            <summary>环境编辑模式</summary>
+            <div class="body">
+              <label class="selectrow">
+                配置范围
+                <select id="mode">
+                  <option value="base">基础环境</option>
+                  <option value="weather">按天气</option>
+                  <option value="time">按时段</option>
+                </select>
+              </label>
+              <label class="selectrow">
+                当前天气
+                <select id="weather">
+                  <option value="clear">晴天</option>
+                  <option value="rain">降雨</option>
+                  <option value="snow">降雪</option>
+                  <option value="fog">有雾</option>
+                </select>
+              </label>
+              <label class="selectrow">
+                当前时段
+                <select id="timeBand">
+                  <option value="dawn">黎明</option>
+                  <option value="day">白天</option>
+                  <option value="dusk">黄昏</option>
+                  <option value="night">夜间</option>
+                </select>
+              </label>
+              <small id="modeHelp"></small>
+              <button id="clearMode" hidden>清除此条件的覆盖</button>
+            </div>
+          </details>
+          <details data-panel="shader" data-group="主光 补光 动态光 色温 点光 面光 线光 贴图 烘焙">
+            <summary>光源与贴图</summary>
+            <div class="body">
+              <label class="selectrow">
+                灯组
+                <select id="illumination">
+                  <option value="source">环境灯组</option>
+                  <option value="studio">材质摄影棚</option>
+                </select>
+              </label>
+              <div class="file-actions">
+                <button id="anchorLights">将局部灯定位到选区</button>
+                <button id="centerLights">回到场景中心</button>
+              </div>
+              <small id="anchorName"></small>
+              <div id="lightParams"></div>
+            </div>
+          </details>
+          <details data-panel="shader" data-group="投影 阴影 温度 强度 羽化 内部对比">
+            <summary>阴影</summary>
+            <div class="body" id="shadowParams"></div>
+          </details>
+          <details data-panel="post" data-group="天气 大气 时间 时钟 云 雾 风 雨 雪 氛围">
+            <summary>天气与大气</summary>
+            <div class="body" id="weatherParams"></div>
+          </details>
+          <details open data-panel="post" data-group="后期 全局 整体 画面 对比度 景深 运动模糊 焦距 曝光">
+            <summary>镜头与后期定调</summary>
+            <div class="body" id="postParams"></div>
+          </details>
+          <details data-panel="post" data-group="全屏 画风 水彩 欧美手绘 赛璐璐 全屏画风">
+            <summary>全屏画风</summary>
+            <div class="body">
+              <select id="collection" aria-label="画风库">
+                <option value="all">全部画风</option>
+                <option value="directions">美术方向</option>
+              </select>
+              <div id="styles"></div>
+              <small id="styleHint"></small>
+              <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/urp/renderer-features/renderer-feature-full-screen-pass.html" target="_blank" rel="noopener">全屏颜色与深度输入参考</a>
+              <div id="parameters"></div>
+            </div>
+          </details>
+          <div id="noMatches" hidden>没有匹配的设置。</div>
+        </div>
+        <details id="parkWaterControls" hidden>
+          <summary>公园水面材质</summary>
+          <div class="body">
+            <label>三处公园液面 <select id="parkWaterMode"><option value="auto">跟随建筑风格</option><option value="original">Original · 原材质</option><option value="lowpoly">Lowpoly · 切面波光</option><option value="realistic">写实 · 连续波纹</option></select></label>
+            <label>检查通道 <select id="parkWaterDiagnostic"><option value="lit">受光画面</option><option value="mask">可见水面范围</option><option value="sourceBed">查看原槽下方池床</option><option value="bedColor">水下底色</option><option value="thickness">水下光程</option><option value="normal">液面法线</option></select></label>
+            <label><input type="checkbox" id="parkWaterPlay">播放水波</label>
+            <small id="parkWaterStatus"></small>
+            <button type="button" id="parkShaderLink" hidden>到着色工具切换水材</button>
+          </div>
+        </details>
+        <details id="realCapture" hidden>
+          <summary>真实渲染 · 同机位采集</summary>
+          <div class="body">
+            <label>场景描述 <input id="capturePrompt" maxlength="2048" placeholder="为离线渲染描述这个镜头"></label>
+            <label>镜头 <select id="captureMove"><option value="still">固定当前机位</option><option value="pan">缓慢向右平移</option></select></label>
+            <button id="captureStart">导出 39 帧 RGB 与结构代理</button>
+            <small>24 fps · RGB 1344 × 768 · 结构代理 448 × 256。ZIP 含镜头矩阵、时间戳和场景描述。</small>
+            <small id="captureStatus" role="status"></small>
+          </div>
+        </details>
+        <div class="savebar">
+          <div id="notice" role="status" aria-live="polite"></div>
+          <button id="saveDefault" class="primary">保存为风格默认中位数</button>
+          <div class="file-actions">
+            <button id="restoreDefault">调用默认值</button>
+            <button id="writePreset">导出 JSON</button>
+            <button id="readPreset">导入 JSON</button>
+            <input type="file" hidden id="presetFile" accept=".json,application/json">
+          </div>
+        </div>
+      </aside>
+    </main>
+    <dialog id="captureDialog"><p id="captureProgress" role="status"></p><button id="captureCancel">取消采集</button></dialog>
+    <script src="assets/three-r160.js"></script>
+    <script type="module">
+      const issue = document.getElementById('loadIssue');
+      const canvas = document.getElementById('view');
+      const stage = new URLSearchParams(location.search).get('tool');
+      if(['geometry','shader','post'].includes(stage))document.getElementById('archiveMap').href='index.html?sample=district&tool='+stage;
+      function showIssue(message) {
+        document.getElementById('load').hidden = true;
+        document.getElementById('loadReason').textContent = message;
+        issue.hidden = false;
+      }
+      document.getElementById('retryLoad').onclick = () => location.reload();
+      canvas.addEventListener('webglcontextlost', event => {
+        event.preventDefault();
+        showIssue('浏览器的 WebGL 绘图连接已中断。可以重新加载，或先打开二维预览。');
+      });
+      canvas.addEventListener('webglcontextrestored', () => {
+        issue.hidden = true;
+      });
+      window.addEventListener('scene-load-failed', e => showIssue(e.detail));
+      window.addEventListener('scene-loading', () => { issue.hidden = true; });
+      if(['new5313','beijing-ring','beijing155','beijing155-layers'].includes(new URLSearchParams(location.search).get('map'))){
+        showIssue('该规划白模已停用。新地图待提供，可单独查看示例街区。');
+        document.getElementById('retryLoad').hidden = true;
+      }else import('./src/style-lab.js').catch(error => {
+        const detail = String(error.message || error);
+        showIssue(/WebGL/i.test(detail) ? '浏览器未能启动 WebGL 渲染器。' + detail : '地图工具启动失败 · ' + detail);
+      });
+    </script>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 {
   "name": "gamemaptool",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Building and map workbench with five reusable production skills",
   "license": "Apache-2.0",
   "type": "module",
@@ -9,14 +9,15 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "sync": "node tools/sync.mjs",
+    "sync": "node tools/sync.mjs && node tools/studio-site.mjs",
     "test": "node --test test/*.test.mjs",
     "start": "node tools/workbench.mjs",
     "lab": "node tools/serve.mjs",
     "demo": "node tools/demo.mjs",
-    "lock": "node tools/modules.mjs --write",
-    "export:packages": "node tools/sync.mjs && node tools/export-packages.mjs",
-    "test:lite": "node packages/prompt-lite/verify.mjs ."
+    "lock": "node tools/modules.mjs --write && node tools/studio-site.mjs --write",
+    "export:packages": "npm run sync && node tools/export-packages.mjs",
+    "test:lite": "node packages/prompt-lite/verify.mjs .",
+    "test:maps": "node tools/test-map-packages.mjs"
   },
   "dependencies": {
     "three": "0.160.1",

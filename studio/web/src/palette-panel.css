@@ -1,0 +1,27 @@
+.palette-editor {
+  --pe-ink: var(--ink, #18342d);
+  --pe-muted: var(--muted, var(--dim, #546a60));
+  --pe-border: var(--border, var(--rule, #d4ded5));
+  --pe-accent: var(--green, var(--accent, #20604d));
+  display: grid; gap: 8px; min-width: 0; color: var(--pe-ink);
+}
+.palette-editor > *, .palette-editor label > * { min-width: 0; }
+.palette-editor .pe-head, .palette-editor .pe-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.palette-editor .pe-head { justify-content: space-between; }
+.palette-editor h3 { margin: 0; font-size: 14px; }
+.palette-editor label { display: grid; gap: 4px; color: var(--pe-muted); font-size: 12px; font-weight: 560; }
+.palette-editor select, .palette-editor input { width: 100%; font-size: 13px; color: var(--pe-ink); }
+.palette-editor input { padding: 7px 8px; border: 1px solid var(--pe-border); border-radius: 5px; }
+.palette-editor button { border: 1px solid var(--pe-border); font-size: 12px; }
+.palette-editor .pe-head button { padding: 4px 8px; }
+.palette-editor .pe-actions button:first-child { background: var(--pe-accent); color: white; }
+.palette-editor .pe-status, .palette-editor .pe-read { color: var(--pe-muted); font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+.palette-editor .pe-read { border-left: 2px solid var(--pe-border); padding-left: 8px; white-space: pre-line; max-height: 9em; overflow-y: auto; }
+.palette-editor .pe-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(60px,1fr)); gap: 6px; }
+.palette-editor .pe-chips button { min-width: 0; display: grid; text-align: left; padding: 4px; gap: 2px; }
+.palette-editor .pe-chips i { display: block; height: 19px; border-radius: 2px; border: 1px solid #172b391a; }
+.palette-editor .pe-chips button[aria-pressed=true] { border-color: var(--pe-accent); box-shadow: inset 0 0 0 1px var(--pe-accent); background: white; color: var(--pe-ink); }
+.palette-editor small { font-size: 10px; }
+.palette-editor details { margin: 0; }
+.palette-editor pre { margin: 4px 0; white-space: pre-wrap; word-break: break-word; }
+.palette-editor [hidden], .palette-editor .pe-status:empty, .palette-editor .pe-chips:empty { display: none; }

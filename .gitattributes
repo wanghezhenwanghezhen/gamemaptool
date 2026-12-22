@@ -4,3 +4,5 @@
 
 packages/map-data-import/** -text
 packages/map-white-model/** -text
+
+studio/web/** -text

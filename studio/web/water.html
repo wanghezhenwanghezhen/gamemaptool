@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>浅池水材 · Three.js 环境美术</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f2e9;color:#203b38;font:16px/1.45 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1050px;margin:22px auto;padding:0 18px}a{color:#356761}h1{margin:12px 0 16px;font-size:clamp(24px,4vw,38px)}
+section{display:flex;align-items:center;gap:9px 18px;flex-wrap:wrap;margin-bottom:12px}fieldset{margin:0;padding:0;border:0;display:flex;gap:12px}label,button{cursor:pointer}
+input{accent-color:#22625c}select,button{font:inherit;background:#fffef7;color:inherit;border:1px solid #a2b4a8;border-radius:4px;padding:5px 8px}
+canvas{display:block;width:100%;height:clamp(270px,60vh,630px);background:#e5e6dc;border-radius:6px}p{margin:.5em 0;color:#365955}
+</style><script src="assets/three-r160.js"></script><script type="module" src="src/water/preview.js"></script></head>
+<body><main><a href="index.html?panel=shader">返回街景着色台</a><h1>浅池水材</h1>
+<section aria-label="水材设置"><fieldset aria-label="材质"><label><input type="radio" name="water" value="original" checked>原材质</label>
+<label><input type="radio" name="water" value="lowpoly">金融街 B 水材</label></fieldset>
+<label>机位 <select id="view"><option value="near">池边</option><option value="top">俯视</option></select></label>
+<button id="play" type="button" aria-pressed="false" disabled>播放水波</button></section>
+<canvas id="pool" aria-label="同机位浅池水面与池底"></canvas><p id="status" role="status">正在载入浅池…</p></main></body></html>

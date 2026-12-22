@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="map-art.css">
+  <title>故障排查 · 地图美术工具</title>
+  <style>
+    main {max-width:64rem}
+    header {flex-wrap:wrap}
+    .topics {display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;margin:0 0 2rem}
+    section {background:white;border:1px solid #d2dbd1;border-radius:9px;padding:1.1rem 1.4rem;margin:1rem 0;scroll-margin-top:1rem}
+    section:target {border-color:#32684e}
+    section p {margin:.4rem 0} section ol {margin:.5rem 0;padding-inline-start:1.6rem}
+    code {overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <header><a href="map-art.html">加工与风格对照</a></header>
+  <main>
+    <h1>故障排查</h1>
+    <nav class="topics" aria-label="按现象查找">
+      <a href="#catalog">构件缺失</a><a href="#palette">色板 503 / 409</a>
+      <a href="#face">主墙误染</a><a href="#preview">指纹与近看</a>
+      <a href="#world">整图仍旧</a><a href="#water">水草横纹与遮挡</a>
+      <a href="#edge">步道与草缘</a>
+    </nav>
+    <section id="catalog">
+      <h2>构件已入库，工具里却找不到</h2>
+      <ol>
+        <li>在「构件与材质」核对构件 ID、目录版本、目录摘要与可打开的 GLB。接点和配方也可能占一条目录记录。</li>
+        <li>用同一件样品走完三个阶段。几何核对网格，着色核对槽和作用面，后处理核对继承。同目录内另选一件尚未绑定的物件，确认页面如实显示绑定状态。</li>
+        <li>发布双库时，从干净检出打开样品，比较公开版本的 Git tree 与私库工具子目录的 tree。另记两个提交号，供消费者追溯。</li>
+      </ol>
+    </section>
+    <section id="palette">
+      <h2>色板请求返回 503 或 409</h2>
+      <p>从浏览器网络面板打开对应的 <code>/api/palettes/</code> 请求，同时看状态码和响应正文。</p>
+      <ol>
+        <li><strong>503</strong>　正文为 <code>offline</code> 时检查上游是否监听，以及本机发布目录是否可读；为 <code>invalid-manifest</code> 时检查清单格式与来源条目。</li>
+        <li><strong>409</strong>　服务已取得数据，实际字节的 SHA-256 与登记版本冲突。与发布方核对版本和摘要，载入对应版本后再试。</li>
+        <li>分别在上游在线、仅本地后备源可用时读同一张色卡，核对返回版本、条数与代表色值。未知名称应返回 404。最后在着色入口应用一次，重新打开配方看是否还原。</li>
+      </ol>
+    </section>
+    <section id="face">
+      <h2>只改主墙，屋顶或门窗也变了色</h2>
+      <ol>
+        <li>在几何入口检查输入类型。整张地图图片只能按图层调色；需要单独改墙时，打开实体 GLB，点选墙面，记录网格、原语及材质槽。</li>
+        <li>保存原槽读数；只对选中的墙试色。用同机位输出分区遮罩和前后帧，逐项核对屋顶、门窗、铺地的材质值与遮罩外像素。</li>
+        <li>透明窗格单独检查玻璃材质和透过玻璃看到的墙色。随后切到后处理核对继承，恢复原槽再拍一帧。</li>
+      </ol>
+    </section>
+    <section id="preview">
+      <h2>文件指纹报错、风格不可选，或材质近看模糊</h2>
+      <ol>
+        <li>对收到的原始字节求 SHA-256。固定一次旧清单与一次正文单字节变更作对照；重读最新清单应能恢复过期版本，正文仍不匹配时应阻止应用。</li>
+        <li>打开实际着色阶段，分别检查「保留原材质」、已有风格和显式色卡，核对作用槽与可撤销结果。已有彩色绑定优先；开放的无彩槽在同类候选色卡中比较。</li>
+        <li>把相机移近材质后重新渲染，记录画布实际像素、取景范围及源贴图分辨率。比较相同机位的材质通道，保留原始帧供放大查看。</li>
+      </ol>
+    </section>
+    <section id="world">
+      <h2>单件模型是新版，整图仍显示旧铺地</h2>
+      <ol>
+        <li>从用户原来的地图地址进入，在网络面板核对实际载入的整图清单与 GLB 摘要。切入街景，核对米制位置、朝向、道路和目标地块。</li>
+        <li>沿新旧铺装交界检查顶面、裁砖和填缝。用截面或平面投影求交，检查旧砂浆残留、同高重叠面以及新缝侵入石材的位置。</li>
+        <li>固定时间、机位和地图版本，依次打开几何、着色、后处理。在中性设置下比较交接帧，再改一个光照或曝光参数确认所属阶段确实生效。</li>
+      </ol>
+    </section>
+    <section id="water">
+      <h2>水像平贴图，或草地、硬面都出现横纹</h2>
+      <ol>
+        <li>在同一机位分别拾取液面、池底、草面、步道和底板。检查水面与池床高差，沿岸多点确认实际可见池底；检查旧底板、旧围合、等高草皮共边是否残留。</li>
+        <li>锁定同一模型、镜头、光照和水波相位。先只开关主光投影，再只切原水材与风格水材。若横纹随投影消失，比较接收面阴影采样；若斜线仍在，逐项隔离根毡侧壁、草叶和底板。</li>
+        <li>用原槽与风格液面的可见范围并集检查干地像素，回切后检查全帧差异。保留树和建筑的正常投影，再到贴近地面的视角复查接缝。</li>
+      </ol>
+    </section>
+    <section id="edge">
+      <h2>暗步道被认作草地，或新围砖堵住了入口</h2>
+      <p><a href="shoreline-review.html">水岸、围砖与草缘复测</a>：检查石板侧面与垫层、逐株草岛连通，以及砖顶与草叶的投影交叠。</p>
+      <ol>
+        <li>沿截图里的草面、暗色步道和岸缘各点一次，在实体图上记下网格、角色、坐标与材质槽。固定光照开关阴影，区分材料本色和树影。</li>
+        <li>生成围砖前记录可通行的边、路口和接入点；生成后叠回实体平面图，逐段核对内外侧、转角、砖缝与开口净宽。从步道两端实际走过，复查旧围合有没有封回开口。</li>
+        <li>按模型米制量取草缘宽度、草皮厚度及草叶到铺面和水岸的距离，和该场地设计值比较。分别保存俯视和人视的同机位对照。</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

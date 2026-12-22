@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,"><title>水岸、围砖与草缘复测 · 地图美术工具</title>
+  <style>
+    :root {color-scheme:light}
+    body {max-width:52rem;margin:2rem auto;padding:0 1.2rem;background:#faf9f4;color:#25382e;font:1rem/1.65 system-ui,sans-serif}
+    a {color:#18534c} a:focus-visible {outline:3px solid #ad632b;outline-offset:3px}
+    nav {display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+    h1,h2 {line-height:1.35} h1 {font-size:clamp(1.5rem,4vw,2.2rem)} h2 {font-size:1.25rem}
+    section {border-top:1px solid #ccd3c8;margin-top:1.25rem;scroll-margin-top:1rem}
+    li {margin:.4rem 0} ol {padding-left:1.6rem}
+  </style>
+</head>
+<body>
+  <a href="component-materials.html">返回构件与材质</a>
+  <main>
+    <h1>水岸、围砖与草缘复测</h1>
+    <p>先记录整图模型的 SHA-256、地块、相机位置与朝向、光照和水波相位。三阶段共用这组条件，才能把画面变化追到具体的模型或渲染设置。</p>
+    <nav aria-label="按现象定位"><a href="#pick">暗步道与湿草</a><a href="#paving">斜看石缝漏底</a><a href="#grass">围砖、草岛与通行</a><a href="#handoff">三阶段复验</a></nav>
+    <section id="pick">
+      <h2>暗步道与湿草如何区分？</h2>
+      <ol>
+        <li>在原机位分别点选暗步道、临水湿草、干草和岸缘。记录屏幕像素、射线命中的实体、材质槽及世界坐标。在有树影的地方，另取一处相同材质的受光面作对照。</li>
+        <li>锁定模型、时间和水材，单独关掉主光投影，采样后恢复。两种地面同时出现的细横纹若随投影消失，就检查阴影图采样和接收面深度；关阴影后依旧存在的斜向点线，可逐项隔离共边根毡侧壁、草叶和底板。</li>
+        <li>恢复投影，单独切原水材与风格水材。用两种液面的可见范围并集检查岸上像素，回切后比较原帧，并从岸边确认能看到池床。</li>
+      </ol>
+    </section>
+    <section id="paving">
+      <h2>俯视完整，为什么斜看石板却漏底？</h2>
+      <ol>
+        <li>在导出的整图里检查每块石板的顶面、侧面和朝向，沿整段石缝检查下方垫层是否连续。顶面有厚度、石板下面有垫层，两项分别核对。</li>
+        <li>从路面两侧、沿路和贴地的低角度向接缝投射采样射线。缝内命中侧面或垫层均有实物承接；记录漏空坐标。另在检查副本中隔离侧面和垫层，验证同一组采样能暴露原缺口。</li>
+        <li>沿铺地边界检查裁砖、接缝和旧填料；在水岸截面确认垫层收口于设计边界，保留真实池深。</li>
+      </ol>
+    </section>
+    <section id="grass">
+      <h2>围砖收口后，树池、草缘和入口是否仍然成立？</h2>
+      <p>换草面时，锁定相机与光照，按<a href="https://github.com/wanghezhenwanghezhen/lowpoly-material-library/tree/4e6247129f1f5f3bcdd912a04a90d7801657eb1b/assets/grass-appearance">五款草地与三套配色</a>保留各地块原有色差。池边低模以浅绿 #A3C89D 为中间色。动态绒草另测风摆、滚球留痕和收球后的复原。用静风复拍检查复原前后，再核对下列边界。</p>
+      <ol>
+        <li>沿步道、入口及临水边分别标出可通行边，叠回围砖的实际占地。逐段量取开口净宽、草缘宽度和转角，按米记录；从路的两端各走过一次。</li>
+        <li>逐株核对树根保护范围。将最终草皮的水平投影分成连通区域，从每株根部的小绿岛检查到主体草坪的连续通路。记录最窄处宽度，按场地设计值验收。</li>
+        <li>从导出的网格提取实际砖顶、草皮和草叶三角形的水平投影。逐区求草皮与砖顶、草叶与砖顶的交叠面积，单位为平方米。对设计要求露出砖顶的区域，逐区核对交叠为零；相邻共边按面积判定。</li>
+      </ol>
+    </section>
+    <section id="handoff">
+      <h2>三阶段交接时留下哪些证据？</h2>
+      <p><strong>几何</strong>保存原整图指纹、分区拾取、草岛连通、砖顶交叠及斜射漏空记录。<strong>着色</strong>复用同机位，保留阴影开关、水材回切和干地对照。<strong>后处理</strong>先用中性参数复核继承，再单独改变曝光，比较同一块步道、湿草及岸缘。</p>
+    </section>
+  </main>
+</body>
+</html>

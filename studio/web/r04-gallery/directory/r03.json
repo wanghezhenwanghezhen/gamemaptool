@@ -1,0 +1,5251 @@
+{
+  "revision": "R03",
+  "status": "design_candidate",
+  "color_space": "sRGB",
+  "palette_rank": "suggested_trial_order",
+  "source_archive_sha256": "779c6289b205d27680be1234b4adbd53eb5cc39a477664a37f89d1c4aba64933",
+  "materials": [
+    {
+      "id": "M-001",
+      "name": "半圆搭接陶瓦",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.58,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.45,
+        0.72
+      ],
+      "mechanism": "瓦筒及搭接沿几何成形；面内给淡灰度扰动",
+      "palettes": [
+        {
+          "id": "M-001-P1",
+          "rank": 1,
+          "name": "赤陶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AC6B50"
+          }
+        },
+        {
+          "id": "M-001-P2",
+          "rank": 2,
+          "name": "炭灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#515663"
+          }
+        },
+        {
+          "id": "M-001-P3",
+          "rank": 3,
+          "name": "暖砂",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B38C68"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-002",
+      "name": "鱼鳞搭瓦",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.62,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.47,
+        0.8
+      ],
+      "mechanism": "二维交错叠片与片缘遮罩，按坡面UV布",
+      "palettes": [
+        {
+          "id": "M-002-P1",
+          "rank": 1,
+          "name": "石板蓝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#55777A"
+          }
+        },
+        {
+          "id": "M-002-P2",
+          "rank": 2,
+          "name": "橙陶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B96F4B"
+          }
+        },
+        {
+          "id": "M-002-P3",
+          "rank": 3,
+          "name": "苔绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#6A7852"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-003",
+      "name": "釉面圆脊瓦",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.52,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.37,
+        0.68
+      ],
+      "mechanism": "长向连续法线与较集中的掠射高光",
+      "palettes": [
+        {
+          "id": "M-003-P1",
+          "rank": 1,
+          "name": "墨青",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#455158"
+          }
+        },
+        {
+          "id": "M-003-P2",
+          "rank": 2,
+          "name": "深蓝釉",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#435A72"
+          }
+        },
+        {
+          "id": "M-003-P3",
+          "rank": 3,
+          "name": "蜜黄釉",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BD8950"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-004",
+      "name": "错缝外墙砌砖",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.78,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.64,
+        0.9
+      ],
+      "mechanism": "灰度砖芯/灰缝双遮罩，奇偶行半砖偏移",
+      "palettes": [
+        {
+          "id": "M-004-P1",
+          "rank": 1,
+          "name": "砖红",
+          "application": "baseColor",
+          "semantic_slots": {
+            "jointAccent": "#A99486",
+            "baseColor": "#A65F50"
+          }
+        },
+        {
+          "id": "M-004-P2",
+          "rank": 2,
+          "name": "烧土灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "jointAccent": "#B7AA9D",
+            "baseColor": "#8D786D"
+          }
+        },
+        {
+          "id": "M-004-P3",
+          "rank": 3,
+          "name": "浅赭",
+          "application": "baseColor",
+          "semantic_slots": {
+            "jointAccent": "#C7B3A3",
+            "baseColor": "#BA8767"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-005",
+      "name": "灰缝不规则嵌石",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.83,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.68,
+        0.92
+      ],
+      "mechanism": "手绘独立石块遮罩/区域ID；不规则石缝与木边区分",
+      "palettes": [
+        {
+          "id": "M-005-P1",
+          "rank": 1,
+          "name": "暖黄石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B3A384"
+          }
+        },
+        {
+          "id": "M-005-P2",
+          "rank": 2,
+          "name": "冷灰石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#8B9598"
+          }
+        },
+        {
+          "id": "M-005-P3",
+          "rank": 3,
+          "name": "偏粉砂岩",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B39A91"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-006",
+      "name": "细纹磨砂外墙",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.87,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.72,
+        0.95
+      ],
+      "mechanism": "单介质细小非方向扰动，与幕墙及灯体分开",
+      "palettes": [
+        {
+          "id": "M-006-P1",
+          "rank": 1,
+          "name": "暖白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#DDD7C9"
+          }
+        },
+        {
+          "id": "M-006-P2",
+          "rank": 2,
+          "name": "冷米灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BBBFC1"
+          }
+        },
+        {
+          "id": "M-006-P3",
+          "rank": 3,
+          "name": "浅砂",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C5B7A2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-007",
+      "name": "砖墙墙脚短条",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.72,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.57,
+        0.88
+      ],
+      "mechanism": "竖缝层单独用同一铺贴模数，不与整墙相混",
+      "palettes": [
+        {
+          "id": "M-007-P1",
+          "rank": 1,
+          "name": "浅陶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BEA188"
+          }
+        },
+        {
+          "id": "M-007-P2",
+          "rank": 2,
+          "name": "米釉",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D4C7AE"
+          }
+        },
+        {
+          "id": "M-007-P3",
+          "rank": 3,
+          "name": "水泥灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#ADA9A2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-008",
+      "name": "石阶分块",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.8,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.64,
+        0.94
+      ],
+      "mechanism": "实际立面/踏面真实折线，缝深在粗糙度与高度图区分",
+      "palettes": [
+        {
+          "id": "M-008-P1",
+          "rank": 1,
+          "name": "浅灰石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B8B9B5"
+          }
+        },
+        {
+          "id": "M-008-P2",
+          "rank": 2,
+          "name": "暖白石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D0C7B6"
+          }
+        },
+        {
+          "id": "M-008-P3",
+          "rank": 3,
+          "name": "深浅相间基灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#969A99"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-009",
+      "name": "跑缝低反差铺砖",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.76,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.6,
+        0.9
+      ],
+      "mechanism": "地面世界尺度矩形灰度点缝，砖边压低",
+      "palettes": [
+        {
+          "id": "M-009-P1",
+          "rank": 1,
+          "name": "橙赤砖",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BA6D55"
+          }
+        },
+        {
+          "id": "M-009-P2",
+          "rank": 2,
+          "name": "旧玫瑰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B68182"
+          }
+        },
+        {
+          "id": "M-009-P3",
+          "rank": 3,
+          "name": "土褐",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AB8266"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-010",
+      "name": "四叶插接铺砖",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.52,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.37,
+        0.72
+      ],
+      "mechanism": "平面四叶掩码、缝与砖光泽分区，固定UV",
+      "palettes": [
+        {
+          "id": "M-010-P1",
+          "rank": 1,
+          "name": "灰绿釉",
+          "application": "baseColor",
+          "semantic_slots": {
+            "jointAccent": "#A7A9A3",
+            "baseColor": "#79ABAD"
+          }
+        },
+        {
+          "id": "M-010-P2",
+          "rank": 2,
+          "name": "冷蓝灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "jointAccent": "#A69A8A",
+            "baseColor": "#7898AD"
+          }
+        },
+        {
+          "id": "M-010-P3",
+          "rank": 3,
+          "name": "暖白陶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "jointAccent": "#AC9A93",
+            "baseColor": "#D4CBB9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-011",
+      "name": "凸条盲道铺板",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.85,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.72,
+        0.94
+      ],
+      "mechanism": "长向凸肋与片边分离，按世界坐标锁长轴",
+      "palettes": [
+        {
+          "id": "M-011-P1",
+          "rank": 1,
+          "name": "暖黄",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D8BA71"
+          }
+        },
+        {
+          "id": "M-011-P2",
+          "rank": 2,
+          "name": "砖橙",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C58D63"
+          }
+        },
+        {
+          "id": "M-011-P3",
+          "rank": 3,
+          "name": "白灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C3C2BA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-012",
+      "name": "木长面顺纹",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.76,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.55,
+        0.9
+      ],
+      "mechanism": "低频分条+定向纤维，轴与几何一致",
+      "palettes": [
+        {
+          "id": "M-012-P1",
+          "rank": 1,
+          "name": "自然松木",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AA8059"
+          }
+        },
+        {
+          "id": "M-012-P2",
+          "rank": 2,
+          "name": "深棕",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#765344"
+          }
+        },
+        {
+          "id": "M-012-P3",
+          "rank": 3,
+          "name": "漂白橡木",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B9A084"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-013",
+      "name": "木端面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.83,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.69,
+        0.93
+      ],
+      "mechanism": "独立UV切片、低频不规则同心纹对照",
+      "palettes": [
+        {
+          "id": "M-013-P1",
+          "rank": 1,
+          "name": "浅新木",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D1B588"
+          }
+        },
+        {
+          "id": "M-013-P2",
+          "rank": 2,
+          "name": "蜂蜜木",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B38A59"
+          }
+        },
+        {
+          "id": "M-013-P3",
+          "rank": 3,
+          "name": "深棕端面",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#8D6D53"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-014",
+      "name": "竖板涂饰门",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.64,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.49,
+        0.85
+      ],
+      "mechanism": "涂饰面为介质区，槽方向沿门扇竖向",
+      "palettes": [
+        {
+          "id": "M-014-P1",
+          "rank": 1,
+          "name": "橄榄漆",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#887D46"
+          }
+        },
+        {
+          "id": "M-014-P2",
+          "rank": 2,
+          "name": "胡桃棕",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#7C5740"
+          }
+        },
+        {
+          "id": "M-014-P3",
+          "rank": 3,
+          "name": "灰绿漆",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#727C66"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-015",
+      "name": "外用甲板",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.61,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.48,
+        0.78
+      ],
+      "mechanism": "露天拼板，间距、厚端、UV连续和柔和高光",
+      "palettes": [
+        {
+          "id": "M-015-P1",
+          "rank": 1,
+          "name": "浅赤木",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B88165"
+          }
+        },
+        {
+          "id": "M-015-P2",
+          "rank": 2,
+          "name": "日晒木",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AE997E"
+          }
+        },
+        {
+          "id": "M-015-P3",
+          "rank": 3,
+          "name": "深木",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#7D6254"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-016",
+      "name": "涂装介质表面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.42,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.3,
+        0.8
+      ],
+      "mechanism": "候选涂漆层金属度0；按用途改粗糙、保持边光",
+      "palettes": [
+        {
+          "id": "M-016-P1",
+          "rank": 1,
+          "name": "石墨涂层",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#3E464B"
+          }
+        },
+        {
+          "id": "M-016-P2",
+          "rank": 2,
+          "name": "乳白涂层",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#CDD0CC"
+          }
+        },
+        {
+          "id": "M-016-P3",
+          "rank": 3,
+          "name": "低彩蓝绿涂层",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#627B79"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-017",
+      "name": "细竖金属梃",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.42,
+        "metalness": 0.65
+      },
+      "roughness_sweep": [
+        0.32,
+        0.58
+      ],
+      "mechanism": "细长截面规律高光，粗糙度和金属度另做对照",
+      "palettes": [
+        {
+          "id": "M-017-P1",
+          "rank": 1,
+          "name": "拉丝银",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B8BFC2"
+          }
+        },
+        {
+          "id": "M-017-P2",
+          "rank": 2,
+          "name": "暖钛灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#958D85"
+          }
+        },
+        {
+          "id": "M-017-P3",
+          "rank": 3,
+          "name": "暗金属",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#555B60"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-018",
+      "name": "透射候选门板",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.19,
+        "transmission": 0.84,
+        "ior": 1.5,
+        "opacity": 1.0
+      },
+      "roughness_sweep": [
+        0.15,
+        0.42
+      ],
+      "mechanism": "真实可见背衬时改用Physical，高透射与透明混合分开",
+      "palettes": [
+        {
+          "id": "M-018-P1",
+          "rank": 1,
+          "name": "浅蓝灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C1DADF"
+          }
+        },
+        {
+          "id": "M-018-P2",
+          "rank": 2,
+          "name": "清灰白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#DBE3E1"
+          }
+        },
+        {
+          "id": "M-018-P3",
+          "rank": 3,
+          "name": "淡青玻璃",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#ABCCC3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-019",
+      "name": "细石柱槽",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.84,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.68,
+        0.94
+      ],
+      "mechanism": "大形/凹槽由几何或粗法线对照，保持缩尺可读",
+      "palettes": [
+        {
+          "id": "M-019-P1",
+          "rank": 1,
+          "name": "暖石白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D6D0BE"
+          }
+        },
+        {
+          "id": "M-019-P2",
+          "rank": 2,
+          "name": "石英灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B3B7B5"
+          }
+        },
+        {
+          "id": "M-019-P3",
+          "rank": 3,
+          "name": "浅粉灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C7B8AE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-020",
+      "name": "织布伞面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.88,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.73,
+        0.96
+      ],
+      "mechanism": "软瓣、遮罩拼片与不透明布的漫反射组织",
+      "palettes": [
+        {
+          "id": "M-020-P1",
+          "rank": 1,
+          "name": "日晒橙",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D08A52"
+          }
+        },
+        {
+          "id": "M-020-P2",
+          "rank": 2,
+          "name": "帆布白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#DDD1B6"
+          }
+        },
+        {
+          "id": "M-020-P3",
+          "rank": 3,
+          "name": "灰蓝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#728DA7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-021",
+      "name": "螺旋麻绳",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.88,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.74,
+        0.96
+      ],
+      "mechanism": "绳股曲面、转向与法线轴同向",
+      "palettes": [
+        {
+          "id": "M-021-P1",
+          "rank": 1,
+          "name": "麻米",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A39868"
+          }
+        },
+        {
+          "id": "M-021-P2",
+          "rank": 2,
+          "name": "疏草绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#7D7955"
+          }
+        },
+        {
+          "id": "M-021-P3",
+          "rank": 3,
+          "name": "粗纤棕",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#8D7253"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-022",
+      "name": "棕榈裂片",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.81,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.62,
+        0.94
+      ],
+      "mechanism": "较平叶片可裁剪；需对照轮廓或真实几何",
+      "palettes": [
+        {
+          "id": "M-022-P1",
+          "rank": 1,
+          "name": "叶绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#76933F"
+          }
+        },
+        {
+          "id": "M-022-P2",
+          "rank": 2,
+          "name": "阴面绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#507D51"
+          }
+        },
+        {
+          "id": "M-022-P3",
+          "rank": 3,
+          "name": "金暖绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#9B9D54"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-023",
+      "name": "浅水程序候选",
+      "material_class": "ShaderMaterial",
+      "parameters": {
+        "roughness_proxy": 0.2
+      },
+      "roughness_sweep": [
+        0.12,
+        0.4
+      ],
+      "mechanism": "Fresnel、底材深度、细波法线和焦散分支",
+      "palettes": [
+        {
+          "id": "M-023-P1",
+          "rank": 1,
+          "name": "沙滩浅青",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#50ADAF"
+          }
+        },
+        {
+          "id": "M-023-P2",
+          "rank": 2,
+          "name": "湖水青绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#4C8994"
+          }
+        },
+        {
+          "id": "M-023-P3",
+          "rank": 3,
+          "name": "深浅对照蓝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#407D9C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-024",
+      "name": "沙面细波纹",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.94,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.78,
+        0.99
+      ],
+      "mechanism": "低幅高度或法线，沿主风/水平面避免重复接缝",
+      "palettes": [
+        {
+          "id": "M-024-P1",
+          "rank": 1,
+          "name": "象牙沙",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D7C5A1"
+          }
+        },
+        {
+          "id": "M-024-P2",
+          "rank": 2,
+          "name": "玫瑰沙",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C4A48E"
+          }
+        },
+        {
+          "id": "M-024-P3",
+          "rank": 3,
+          "name": "浅灰湿沙",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AA9F86"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-025",
+      "name": "细直屋面瓦肋",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.66,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.49,
+        0.8
+      ],
+      "mechanism": "沿坡度窄频条向扰动，在檐角变向",
+      "palettes": [
+        {
+          "id": "M-025-P1",
+          "rank": 1,
+          "name": "青绿瓦",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#5B8270"
+          }
+        },
+        {
+          "id": "M-025-P2",
+          "rank": 2,
+          "name": "深灰瓦",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#50565C"
+          }
+        },
+        {
+          "id": "M-025-P3",
+          "rank": 3,
+          "name": "棕砖瓦",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#9D6E57"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-026",
+      "name": "粗分面的石面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.83,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.7,
+        0.97
+      ],
+      "mechanism": "固定平面角和法线突变，次级噪声弱",
+      "palettes": [
+        {
+          "id": "M-026-P1",
+          "rank": 1,
+          "name": "冷灰岩",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#828C94"
+          }
+        },
+        {
+          "id": "M-026-P2",
+          "rank": 2,
+          "name": "暖土岩",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A09283"
+          }
+        },
+        {
+          "id": "M-026-P3",
+          "rank": 3,
+          "name": "浅云石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BDC0B3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-027",
+      "name": "规整石台边",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.81,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.65,
+        0.95
+      ],
+      "mechanism": "厚带、硬边和分层平台缝，独立斜面反光",
+      "palettes": [
+        {
+          "id": "M-027-P1",
+          "rank": 1,
+          "name": "蓝灰石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#8F9CA4"
+          }
+        },
+        {
+          "id": "M-027-P2",
+          "rank": 2,
+          "name": "浅暖石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C2BAAB"
+          }
+        },
+        {
+          "id": "M-027-P3",
+          "rank": 3,
+          "name": "深灰石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#737778"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-028",
+      "name": "节段竹茎",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.66,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.48,
+        0.83
+      ],
+      "mechanism": "轴向较平整茎皮+轴向间距变化环节",
+      "palettes": [
+        {
+          "id": "M-028-P1",
+          "rank": 1,
+          "name": "青竹",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#64885B"
+          }
+        },
+        {
+          "id": "M-028-P2",
+          "rank": 2,
+          "name": "干竹",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AE9064"
+          }
+        },
+        {
+          "id": "M-028-P3",
+          "rank": 3,
+          "name": "冷竹",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#577766"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-029",
+      "name": "远景拟玻璃不透明面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.35,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.23,
+        0.67
+      ],
+      "mechanism": "大色块+低频环境响应，不走透明排序",
+      "palettes": [
+        {
+          "id": "M-029-P1",
+          "rank": 1,
+          "name": "灰蓝窗片",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#83A4BA"
+          }
+        },
+        {
+          "id": "M-029-P2",
+          "rank": 2,
+          "name": "低彩烟灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#85989B"
+          }
+        },
+        {
+          "id": "M-029-P3",
+          "rank": 3,
+          "name": "淡青窗片",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#88ACAE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-030",
+      "name": "无瓦肋屋面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.71,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.54,
+        0.85
+      ],
+      "mechanism": "清晰坡切与平坦底面，低频可控",
+      "palettes": [
+        {
+          "id": "M-030-P1",
+          "rank": 1,
+          "name": "灰绿屋盖",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#719079"
+          }
+        },
+        {
+          "id": "M-030-P2",
+          "rank": 2,
+          "name": "低彩青蓝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#738C9C"
+          }
+        },
+        {
+          "id": "M-030-P3",
+          "rank": 3,
+          "name": "暗褐屋盖",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#795E56"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-031",
+      "name": "微缩道路哑光面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.9,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.74,
+        0.99
+      ],
+      "mechanism": "路面世界UV均匀并把标线分槽",
+      "palettes": [
+        {
+          "id": "M-031-P1",
+          "rank": 1,
+          "name": "冷灰路面",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#5E656D"
+          }
+        },
+        {
+          "id": "M-031-P2",
+          "rank": 2,
+          "name": "暖灰路面",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#726C65"
+          }
+        },
+        {
+          "id": "M-031-P3",
+          "rank": 3,
+          "name": "深灰路面",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#555A60"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-032",
+      "name": "高反差交通标线",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.9,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.76,
+        0.98
+      ],
+      "mechanism": "有边界的平面遮罩、高度基本不变",
+      "palettes": [
+        {
+          "id": "M-032-P1",
+          "rank": 1,
+          "name": "灰白标线",
+          "application": "baseColor",
+          "semantic_slots": {
+            "markingAccent": "#EEE9DC",
+            "baseColor": "#DADBD6"
+          }
+        },
+        {
+          "id": "M-032-P2",
+          "rank": 2,
+          "name": "暖白标线",
+          "application": "baseColor",
+          "semantic_slots": {
+            "markingAccent": "#E2BA49",
+            "baseColor": "#DCCDB0"
+          }
+        },
+        {
+          "id": "M-032-P3",
+          "rank": 3,
+          "name": "琥珀标线",
+          "application": "baseColor",
+          "semantic_slots": {
+            "markingAccent": "#D6DADE",
+            "baseColor": "#CBA760"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-033",
+      "name": "层状针叶/团簇叶簇",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.81,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.65,
+        0.93
+      ],
+      "mechanism": "用团状大轮廓与受控细粒分布代替全表面细叶",
+      "palettes": [
+        {
+          "id": "M-033-P1",
+          "rank": 1,
+          "name": "嫩绿叶簇",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#85A75C"
+          }
+        },
+        {
+          "id": "M-033-P2",
+          "rank": 2,
+          "name": "深青叶簇",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#537E63"
+          }
+        },
+        {
+          "id": "M-033-P3",
+          "rank": 3,
+          "name": "秋黄叶簇",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AB9B58"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-034",
+      "name": "饱和覆土与侧崖分界",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.87,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.68,
+        0.95
+      ],
+      "mechanism": "表层覆材与侧壁不同空间域，留边缘几何",
+      "palettes": [
+        {
+          "id": "M-034-P1",
+          "rank": 1,
+          "name": "苔藓绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#789B65"
+          }
+        },
+        {
+          "id": "M-034-P2",
+          "rank": 2,
+          "name": "草黄绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#9CA663"
+          }
+        },
+        {
+          "id": "M-034-P3",
+          "rank": 3,
+          "name": "冷青绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#6F9B88"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-035",
+      "name": "馆棚有色薄层透射候选",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.32,
+        "transmission": 0.58,
+        "opacity": 1.0,
+        "ior": 1.48
+      },
+      "roughness_sweep": [
+        0.18,
+        0.5
+      ],
+      "mechanism": "试透射与薄片层替代，框架单独",
+      "palettes": [
+        {
+          "id": "M-035-P1",
+          "rank": 1,
+          "name": "雾紫棚片",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BAC3D8"
+          }
+        },
+        {
+          "id": "M-035-P2",
+          "rank": 2,
+          "name": "淡青灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B0CFCA"
+          }
+        },
+        {
+          "id": "M-035-P3",
+          "rank": 3,
+          "name": "透明暖灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#CED1CD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-036",
+      "name": "看台低频重复排布",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.71,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.56,
+        0.88
+      ],
+      "mechanism": "近景保留有效深度，远处频率受像素预算限制",
+      "palettes": [
+        {
+          "id": "M-036-P1",
+          "rank": 1,
+          "name": "烧陶座",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B68969"
+          }
+        },
+        {
+          "id": "M-036-P2",
+          "rank": 2,
+          "name": "冷灰座",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#81909A"
+          }
+        },
+        {
+          "id": "M-036-P3",
+          "rank": 3,
+          "name": "深红座",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A36C68"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-037",
+      "name": "吸音式吊顶分格",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.79,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.67,
+        0.93
+      ],
+      "mechanism": "板面窄缝和凹接灰度分开，顶面淡粒噪",
+      "palettes": [
+        {
+          "id": "M-037-P1",
+          "rank": 1,
+          "name": "奶灰吊顶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D0CBBC"
+          }
+        },
+        {
+          "id": "M-037-P2",
+          "rank": 2,
+          "name": "冷白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D6D8D6"
+          }
+        },
+        {
+          "id": "M-037-P3",
+          "rank": 3,
+          "name": "淡沙",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C4B59E"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-038",
+      "name": "设备铆接磨花面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.66,
+        "metalness": 0.18
+      },
+      "roughness_sweep": [
+        0.5,
+        0.83
+      ],
+      "mechanism": "暗粗糙斑基本不改介质分类，铆点位置单独",
+      "palettes": [
+        {
+          "id": "M-038-P1",
+          "rank": 1,
+          "name": "工业灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#97938C"
+          }
+        },
+        {
+          "id": "M-038-P2",
+          "rank": 2,
+          "name": "暗锡",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#7D8283"
+          }
+        },
+        {
+          "id": "M-038-P3",
+          "rank": 3,
+          "name": "暖金属灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#9F8D7C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-039",
+      "name": "斜网格压纹",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.72,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.58,
+        0.87
+      ],
+      "mechanism": "两组对角带交错，不透版与实际开孔对照",
+      "palettes": [
+        {
+          "id": "M-039-P1",
+          "rank": 1,
+          "name": "黄铜灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AE9677"
+          }
+        },
+        {
+          "id": "M-039-P2",
+          "rank": 2,
+          "name": "岩暖灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#918678"
+          }
+        },
+        {
+          "id": "M-039-P3",
+          "rank": 3,
+          "name": "石墨",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#5D6164"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-040",
+      "name": "贯通方孔门栅",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.59,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.47,
+        0.7
+      ],
+      "mechanism": "法线亮边与小栅杆实际透明间隙，固定方向与跨格",
+      "palettes": [
+        {
+          "id": "M-040-P1",
+          "rank": 1,
+          "name": "漆深灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#454B4B"
+          }
+        },
+        {
+          "id": "M-040-P2",
+          "rank": 2,
+          "name": "靛灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#46565C"
+          }
+        },
+        {
+          "id": "M-040-P3",
+          "rank": 3,
+          "name": "泥绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#626E60"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-041",
+      "name": "浅石铺块与轻微磨痕",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.85,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.69,
+        0.95
+      ],
+      "mechanism": "较低饱和大斑和流畅错位，分缝无色掩码",
+      "palettes": [
+        {
+          "id": "M-041-P1",
+          "rank": 1,
+          "name": "灰白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C9C6BA"
+          }
+        },
+        {
+          "id": "M-041-P2",
+          "rank": 2,
+          "name": "暖灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BCB2A3"
+          }
+        },
+        {
+          "id": "M-041-P3",
+          "rank": 3,
+          "name": "浅蓝灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A9B4B7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-042",
+      "name": "暗漆罩光金属外壳",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.56,
+        "metalness": 0.0,
+        "clearcoat": 0.22,
+        "clearcoatRoughness": 0.48
+      },
+      "roughness_sweep": [
+        0.43,
+        0.72
+      ],
+      "mechanism": "罩光介电层与底层金属可比，不把黑当金属率",
+      "palettes": [
+        {
+          "id": "M-042-P1",
+          "rank": 1,
+          "name": "暖炭",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#464541"
+          }
+        },
+        {
+          "id": "M-042-P2",
+          "rank": 2,
+          "name": "冷石墨",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#444F52"
+          }
+        },
+        {
+          "id": "M-042-P3",
+          "rank": 3,
+          "name": "深釉绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#3B5854"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-043",
+      "name": "向下斜百叶",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.75,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.59,
+        0.87
+      ],
+      "mechanism": "带有前沿倒角和部分遮盖的片层，不同于通孔平格",
+      "palettes": [
+        {
+          "id": "M-043-P1",
+          "rank": 1,
+          "name": "米灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B8B4A8"
+          }
+        },
+        {
+          "id": "M-043-P2",
+          "rank": 2,
+          "name": "岩灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#949893"
+          }
+        },
+        {
+          "id": "M-043-P3",
+          "rank": 3,
+          "name": "暖白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D2CABB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-044",
+      "name": "烤漆设备面板",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.63,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.47,
+        0.79
+      ],
+      "mechanism": "低幅平面粗糙度+可读大折边，不含孔洞/标签",
+      "palettes": [
+        {
+          "id": "M-044-P1",
+          "rank": 1,
+          "name": "淡牙白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D3CFC2"
+          }
+        },
+        {
+          "id": "M-044-P2",
+          "rank": 2,
+          "name": "蓝灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A8B4BB"
+          }
+        },
+        {
+          "id": "M-044-P3",
+          "rank": 3,
+          "name": "浅岩色",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B0AA9E"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-045",
+      "name": "稀穿缝站立板屋面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.62,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.47,
+        0.76
+      ],
+      "mechanism": "长板间距与接缝遮罩单独参数，近纯面低幅",
+      "palettes": [
+        {
+          "id": "M-045-P1",
+          "rank": 1,
+          "name": "青色板",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#6D9A9A"
+          }
+        },
+        {
+          "id": "M-045-P2",
+          "rank": 2,
+          "name": "暖橙板",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BF8A71"
+          }
+        },
+        {
+          "id": "M-045-P3",
+          "rank": 3,
+          "name": "浅灰绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#82958A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-046",
+      "name": "弧瓣遮阳棚",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.82,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.68,
+        0.94
+      ],
+      "mechanism": "受力下垂与边缘厚度，漆色或布条独立遮罩",
+      "palettes": [
+        {
+          "id": "M-046-P1",
+          "rank": 1,
+          "name": "奶白布",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#F0E7D1",
+            "baseColor": "#E1D4B9"
+          }
+        },
+        {
+          "id": "M-046-P2",
+          "rank": 2,
+          "name": "赤橙布",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#E0AF82",
+            "baseColor": "#C3856A"
+          }
+        },
+        {
+          "id": "M-046-P3",
+          "rank": 3,
+          "name": "海蓝布",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#D6D2CA",
+            "baseColor": "#7496A6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-047",
+      "name": "独立亮窗近似",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.55,
+        "metalness": 0.0,
+        "emissiveIntensity": 0.7
+      },
+      "roughness_sweep": [
+        0.38,
+        0.73
+      ],
+      "mechanism": "发光强度、色板和周边实灯相互独立",
+      "palettes": [
+        {
+          "id": "M-047-P1",
+          "rank": 1,
+          "name": "暖白发光测试",
+          "application": "emissiveColor",
+          "semantic_slots": {
+            "emissiveColor": "#F4D8A8"
+          }
+        },
+        {
+          "id": "M-047-P2",
+          "rank": 2,
+          "name": "柔冷白发光测试",
+          "application": "emissiveColor",
+          "semantic_slots": {
+            "emissiveColor": "#D3E4EE"
+          }
+        },
+        {
+          "id": "M-047-P3",
+          "rank": 3,
+          "name": "夜金发光测试",
+          "application": "emissiveColor",
+          "semantic_slots": {
+            "emissiveColor": "#E9B977"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-048",
+      "name": "有色清漆罩面",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.44,
+        "metalness": 0.0,
+        "clearcoat": 0.38,
+        "clearcoatRoughness": 0.29
+      },
+      "roughness_sweep": [
+        0.32,
+        0.61
+      ],
+      "mechanism": "基底反射、罩光、曲面形状冻结分开验",
+      "palettes": [
+        {
+          "id": "M-048-P1",
+          "rank": 1,
+          "name": "灰蓝罩漆",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#527993"
+          }
+        },
+        {
+          "id": "M-048-P2",
+          "rank": 2,
+          "name": "红棕罩漆",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A75F55"
+          }
+        },
+        {
+          "id": "M-048-P3",
+          "rank": 3,
+          "name": "灰金罩漆",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#9D8D71"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-049",
+      "name": "张紧布篷",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.91,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.78,
+        0.97
+      ],
+      "mechanism": "面折片连贯，高粗糙级别取候选，布背透光未知",
+      "palettes": [
+        {
+          "id": "M-049-P1",
+          "rank": 1,
+          "name": "朱布",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A65850"
+          }
+        },
+        {
+          "id": "M-049-P2",
+          "rank": 2,
+          "name": "赭黄",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B99156"
+          }
+        },
+        {
+          "id": "M-049-P3",
+          "rank": 3,
+          "name": "浅绿帆布",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#7C8A6D"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-050",
+      "name": "压实细粒地表",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.93,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.78,
+        0.98
+      ],
+      "mechanism": "低幅随机各向非方向纹，与风纹砂面机制不同",
+      "palettes": [
+        {
+          "id": "M-050-P1",
+          "rank": 1,
+          "name": "浅麦土",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BEA074"
+          }
+        },
+        {
+          "id": "M-050-P2",
+          "rank": 2,
+          "name": "暖赭土",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A47F59"
+          }
+        },
+        {
+          "id": "M-050-P3",
+          "rank": 3,
+          "name": "灰砂土",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A39A84"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-051",
+      "name": "成型弧顶外壳",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.44,
+        "metalness": 0.0,
+        "clearcoat": 0.24
+      },
+      "roughness_sweep": [
+        0.29,
+        0.61
+      ],
+      "mechanism": "宽曲面罩光沿弧连续，圆壳不同于同漆平板和车身薄层",
+      "palettes": [
+        {
+          "id": "M-051-P1",
+          "rank": 1,
+          "name": "胭脂哑漆",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B65352"
+          }
+        },
+        {
+          "id": "M-051-P2",
+          "rank": 2,
+          "name": "深海釉",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#557D83"
+          }
+        },
+        {
+          "id": "M-051-P3",
+          "rank": 3,
+          "name": "薄杏漆",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C68A6C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-052",
+      "name": "外置厚压带",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.64,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.49,
+        0.9
+      ],
+      "mechanism": "厚浅压条和弯曲边通过端面相接；较粗漫射主面",
+      "palettes": [
+        {
+          "id": "M-052-P1",
+          "rank": 1,
+          "name": "米白压带",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D5C7AC"
+          }
+        },
+        {
+          "id": "M-052-P2",
+          "rank": 2,
+          "name": "冷灰带",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BBC1C0"
+          }
+        },
+        {
+          "id": "M-052-P3",
+          "rank": 3,
+          "name": "暖杏灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C7B2A2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-053",
+      "name": "扇弧地砖",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.82,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.69,
+        0.93
+      ],
+      "mechanism": "变径分段弧形错缝，非直线行错贴图",
+      "palettes": [
+        {
+          "id": "M-053-P1",
+          "rank": 1,
+          "name": "暖桃铺地",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BF8C80"
+          }
+        },
+        {
+          "id": "M-053-P2",
+          "rank": 2,
+          "name": "陶砖红",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AE7263"
+          }
+        },
+        {
+          "id": "M-053-P3",
+          "rank": 3,
+          "name": "浅砂环线",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B6A287"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-054",
+      "name": "天窗背衬玻璃",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.25,
+        "ior": 1.49,
+        "transmission": 0.65,
+        "opacity": 1.0
+      },
+      "roughness_sweep": [
+        0.14,
+        0.42
+      ],
+      "mechanism": "低反射半透明顶面与浅骨架不同槽，按倾角与天色验证",
+      "palettes": [
+        {
+          "id": "M-054-P1",
+          "rank": 1,
+          "name": "薄青灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#9EBBBE"
+          }
+        },
+        {
+          "id": "M-054-P2",
+          "rank": 2,
+          "name": "柔灰玻璃",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B0BEC4"
+          }
+        },
+        {
+          "id": "M-054-P3",
+          "rank": 3,
+          "name": "暖烟棕",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AF9D90"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-055",
+      "name": "斜顶几何厚板瓦",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.71,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.46,
+        0.88
+      ],
+      "mechanism": "独立厚边及搭面遮罩，不是鱼鳞搭瓦也不是沿坡小肋",
+      "palettes": [
+        {
+          "id": "M-055-P1",
+          "rank": 1,
+          "name": "苔瓦绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#657F5F"
+          }
+        },
+        {
+          "id": "M-055-P2",
+          "rank": 2,
+          "name": "板岩",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#515D65"
+          }
+        },
+        {
+          "id": "M-055-P3",
+          "rank": 3,
+          "name": "暖陶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AA7962"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-056",
+      "name": "带色暗部叶团",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.85,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.7,
+        0.97
+      ],
+      "mechanism": "冠层上/中过渡不压灰黑，有彩暗部依照明分桶",
+      "palettes": [
+        {
+          "id": "M-056-P1",
+          "rank": 1,
+          "name": "雾青枝叶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#6F9571"
+          }
+        },
+        {
+          "id": "M-056-P2",
+          "rank": 2,
+          "name": "春绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#7A9E54"
+          }
+        },
+        {
+          "id": "M-056-P3",
+          "rank": 3,
+          "name": "深绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#4D7958"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-057",
+      "name": "圆肩草皮覆层",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.91,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.68,
+        0.97
+      ],
+      "mechanism": "逐层接触处薄凸压边，强边界有几何原因",
+      "palettes": [
+        {
+          "id": "M-057-P1",
+          "rank": 1,
+          "name": "低彩青绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#7FA573"
+          }
+        },
+        {
+          "id": "M-057-P2",
+          "rank": 2,
+          "name": "丘陵黄绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A2A762"
+          }
+        },
+        {
+          "id": "M-057-P3",
+          "rank": 3,
+          "name": "暖枯草",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B29B5B"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-058",
+      "name": "有层理软崖",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.92,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.74,
+        0.99
+      ],
+      "mechanism": "沿世界高度低频色阻/颗粒，真实侧转角单独",
+      "palettes": [
+        {
+          "id": "M-058-P1",
+          "rank": 1,
+          "name": "浅沙崖",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C7B698"
+          }
+        },
+        {
+          "id": "M-058-P2",
+          "rank": 2,
+          "name": "灰土崖",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A4A199"
+          }
+        },
+        {
+          "id": "M-058-P3",
+          "rank": 3,
+          "name": "粉棕崖",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B99C91"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-059",
+      "name": "干崖粗碎点底",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.93,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.79,
+        0.99
+      ],
+      "mechanism": "PBR灰阶低频底加稀颗粒与短粒尺度，区别细砂条波",
+      "palettes": [
+        {
+          "id": "M-059-P1",
+          "rank": 1,
+          "name": "暖锈黄",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BC9658"
+          }
+        },
+        {
+          "id": "M-059-P2",
+          "rank": 2,
+          "name": "浅麦",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C8B27F"
+          }
+        },
+        {
+          "id": "M-059-P3",
+          "rank": 3,
+          "name": "微粉地",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B99A8A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-060",
+      "name": "拼花木地板",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.62,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.48,
+        0.81
+      ],
+      "mechanism": "每方块内细纹按方向轮换，规则拼接缝",
+      "palettes": [
+        {
+          "id": "M-060-P1",
+          "rank": 1,
+          "name": "暖柚木",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#9B6E4E"
+          }
+        },
+        {
+          "id": "M-060-P2",
+          "rank": 2,
+          "name": "晒浅棕",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BA9C76"
+          }
+        },
+        {
+          "id": "M-060-P3",
+          "rank": 3,
+          "name": "深胡桃",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#725346"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-061",
+      "name": "编绳厚毯面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.94,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.81,
+        0.99
+      ],
+      "mechanism": "近景砖形/波形绳股压出低软高差，边缘沿垫体",
+      "palettes": [
+        {
+          "id": "M-061-P1",
+          "rank": 1,
+          "name": "精织红",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A66A70"
+          }
+        },
+        {
+          "id": "M-061-P2",
+          "rank": 2,
+          "name": "纸米灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B6A68D"
+          }
+        },
+        {
+          "id": "M-061-P3",
+          "rank": 3,
+          "name": "海草蓝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#6F8C92"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-062",
+      "name": "非金属深橡胶",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.92,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.76,
+        0.99
+      ],
+      "mechanism": "低反射、深本色、块纹法线分区；独立轮圈槽",
+      "palettes": [
+        {
+          "id": "M-062-P1",
+          "rank": 1,
+          "name": "石墨橡胶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#4C5051"
+          }
+        },
+        {
+          "id": "M-062-P2",
+          "rank": 2,
+          "name": "灰棕橡胶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#5B554E"
+          }
+        },
+        {
+          "id": "M-062-P3",
+          "rank": 3,
+          "name": "灰蓝橡胶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#47555C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-063",
+      "name": "线性发光拼缝",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.7,
+        "metalness": 0.0,
+        "emissiveIntensity": 0.65
+      },
+      "roughness_sweep": [
+        0.47,
+        0.88
+      ],
+      "mechanism": "浅色/霓虹线阵采用发光遮罩，地板实体另槽",
+      "palettes": [
+        {
+          "id": "M-063-P1",
+          "rank": 1,
+          "name": "青管灯测试",
+          "application": "emissiveColor",
+          "semantic_slots": {
+            "housingAccent": "#605C53",
+            "emissiveColor": "#70F0EA"
+          }
+        },
+        {
+          "id": "M-063-P2",
+          "rank": 2,
+          "name": "粉管灯测试",
+          "application": "emissiveColor",
+          "semantic_slots": {
+            "housingAccent": "#53606B",
+            "emissiveColor": "#F381D2"
+          }
+        },
+        {
+          "id": "M-063-P3",
+          "rank": 3,
+          "name": "柔白管灯测试",
+          "application": "emissiveColor",
+          "semantic_slots": {
+            "housingAccent": "#5D5361",
+            "emissiveColor": "#E8F0FF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-064",
+      "name": "种植地块状态材质",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.91,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.77,
+        0.98
+      ],
+      "mechanism": "耕作/空垄是独立状态遮罩；湿色与粗糙变化分别可控",
+      "palettes": [
+        {
+          "id": "M-064-P1",
+          "rank": 1,
+          "name": "深棕耕土",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#76563D"
+          }
+        },
+        {
+          "id": "M-064-P2",
+          "rank": 2,
+          "name": "灰棕基土",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#8F7156"
+          }
+        },
+        {
+          "id": "M-064-P3",
+          "rank": 3,
+          "name": "湿土候选",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#634F45"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-065",
+      "name": "圆鼓彩画分区",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.72,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.61,
+        0.86
+      ],
+      "mechanism": "环带按弧长切扇区，灰阶保留漆饰边框与基底",
+      "palettes": [
+        {
+          "id": "M-065-P1",
+          "rank": 1,
+          "name": "青蓝描金",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#C2A677",
+            "baseColor": "#557584"
+          }
+        },
+        {
+          "id": "M-065-P2",
+          "rank": 2,
+          "name": "墨绿绘框",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#DBBA87",
+            "baseColor": "#465F51"
+          }
+        },
+        {
+          "id": "M-065-P3",
+          "rank": 3,
+          "name": "暗青朱框",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#A56B64",
+            "baseColor": "#6A777E"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-066",
+      "name": "屋面停机标记",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.78,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.66,
+        0.92
+      ],
+      "mechanism": "独立平面语义遮罩，符号由独立通道表达",
+      "palettes": [
+        {
+          "id": "M-066-P1",
+          "rank": 1,
+          "name": "高反差灰白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#DDE1DF"
+          }
+        },
+        {
+          "id": "M-066-P2",
+          "rank": 2,
+          "name": "暖白标记",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#E6DFCC"
+          }
+        },
+        {
+          "id": "M-066-P3",
+          "rank": 3,
+          "name": "编组浅黄",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#E0C981"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-067",
+      "name": "非金属厚晶面",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.23,
+        "metalness": 0.0,
+        "transmission": 0.0
+      },
+      "roughness_sweep": [
+        0.17,
+        0.37
+      ],
+      "mechanism": "镶件大块折光外观由多面高光响应形成",
+      "palettes": [
+        {
+          "id": "M-067-P1",
+          "rank": 1,
+          "name": "粉晶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C269B7"
+          }
+        },
+        {
+          "id": "M-067-P2",
+          "rank": 2,
+          "name": "青晶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#64ADC3"
+          }
+        },
+        {
+          "id": "M-067-P3",
+          "rank": 3,
+          "name": "紫晶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#8771B5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-068",
+      "name": "手压黏土低频团块",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.9,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.77,
+        0.99
+      ],
+      "mechanism": "非规则缓变隆起和稀疏按压印；非砂粒/粗石",
+      "palettes": [
+        {
+          "id": "M-068-P1",
+          "rank": 1,
+          "name": "陶土",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B18165"
+          }
+        },
+        {
+          "id": "M-068-P2",
+          "rank": 2,
+          "name": "暖灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A4988D"
+          }
+        },
+        {
+          "id": "M-068-P3",
+          "rank": 3,
+          "name": "黄赭",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BC9D73"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-069",
+      "name": "仿刻线石片",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.83,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.72,
+        0.96
+      ],
+      "mechanism": "细疏曲线数据遮罩叠在较平坦底层；区别连续石缝",
+      "palettes": [
+        {
+          "id": "M-069-P1",
+          "rank": 1,
+          "name": "暖砂岩",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B2A17E"
+          }
+        },
+        {
+          "id": "M-069-P2",
+          "rank": 2,
+          "name": "冷青石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#829194"
+          }
+        },
+        {
+          "id": "M-069-P3",
+          "rank": 3,
+          "name": "灰绿石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#929D85"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-070",
+      "name": "点簇插画地被",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.93,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.78,
+        0.99
+      ],
+      "mechanism": "稀疏组织化点簇与低频底分通道；不改变地板几何",
+      "palettes": [
+        {
+          "id": "M-070-P1",
+          "rank": 1,
+          "name": "冷浅青",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#9B7EAB",
+            "baseColor": "#73928D"
+          }
+        },
+        {
+          "id": "M-070-P2",
+          "rank": 2,
+          "name": "泥砂",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#9F8665",
+            "baseColor": "#B6A082"
+          }
+        },
+        {
+          "id": "M-070-P3",
+          "rank": 3,
+          "name": "苔绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#72764D",
+            "baseColor": "#82946F"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-071",
+      "name": "压实耕地低垄",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.88,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.76,
+        0.99
+      ],
+      "mechanism": "规则凸垄截面可用简模，真实土沟方向按地块角点",
+      "palettes": [
+        {
+          "id": "M-071-P1",
+          "rank": 1,
+          "name": "沃土棕",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#82684D"
+          }
+        },
+        {
+          "id": "M-071-P2",
+          "rank": 2,
+          "name": "浅干土",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BA9772"
+          }
+        },
+        {
+          "id": "M-071-P3",
+          "rank": 3,
+          "name": "深湿土",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#6C5545"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-072",
+      "name": "粗粒假山卵石块",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.83,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.68,
+        0.96
+      ],
+      "mechanism": "低频封闭块状凸斑，主形二维闭环；区别不规则开放灰缝",
+      "palettes": [
+        {
+          "id": "M-072-P1",
+          "rank": 1,
+          "name": "山赭",
+          "application": "baseColor",
+          "semantic_slots": {
+            "jointAccent": "#958174",
+            "baseColor": "#AF865F"
+          }
+        },
+        {
+          "id": "M-072-P2",
+          "rank": 2,
+          "name": "灰砾",
+          "application": "baseColor",
+          "semantic_slots": {
+            "jointAccent": "#797A76",
+            "baseColor": "#9D9790"
+          }
+        },
+        {
+          "id": "M-072-P3",
+          "rank": 3,
+          "name": "淡赤砂",
+          "application": "baseColor",
+          "semantic_slots": {
+            "jointAccent": "#9C7664",
+            "baseColor": "#B78B75"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-073",
+      "name": "滚边桌面贴层",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.46,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.32,
+        0.65
+      ],
+      "mechanism": "同色面层包覆一段圆角边，边截面归网格与贴层UV",
+      "palettes": [
+        {
+          "id": "M-073-P1",
+          "rank": 1,
+          "name": "浅黄",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#DCBF63"
+          }
+        },
+        {
+          "id": "M-073-P2",
+          "rank": 2,
+          "name": "暖白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#DBD5C2"
+          }
+        },
+        {
+          "id": "M-073-P3",
+          "rank": 3,
+          "name": "雾青",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#89ACAB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-074",
+      "name": "开阔水面短波",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.35,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.23,
+        0.6
+      ],
+      "mechanism": "多方向短频谱波纹灰阶或法线，岸线及深度另控",
+      "palettes": [
+        {
+          "id": "M-074-P1",
+          "rank": 1,
+          "name": "海松青",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#488F98"
+          }
+        },
+        {
+          "id": "M-074-P2",
+          "rank": 2,
+          "name": "冷湖蓝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#5786A5"
+          }
+        },
+        {
+          "id": "M-074-P3",
+          "rank": 3,
+          "name": "浅湾绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#62A69D"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-075",
+      "name": "静园水片",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.29,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.17,
+        0.46
+      ],
+      "mechanism": "近镜光滑面反射拟合，水底深度层保留，基本方案无浪",
+      "palettes": [
+        {
+          "id": "M-075-P1",
+          "rank": 1,
+          "name": "蓝灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#617E95"
+          }
+        },
+        {
+          "id": "M-075-P2",
+          "rank": 2,
+          "name": "茶绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#7B8F73"
+          }
+        },
+        {
+          "id": "M-075-P3",
+          "rank": 3,
+          "name": "浅鸭青",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#75A6A8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-076",
+      "name": "多边孔内衬材质",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.66,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.54,
+        0.83
+      ],
+      "mechanism": "孔缘内侧面单槽处理；深度表面为材质外观的适用条件",
+      "palettes": [
+        {
+          "id": "M-076-P1",
+          "rank": 1,
+          "name": "陶红",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AB756B"
+          }
+        },
+        {
+          "id": "M-076-P2",
+          "rank": 2,
+          "name": "浅石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AAA499"
+          }
+        },
+        {
+          "id": "M-076-P3",
+          "rank": 3,
+          "name": "深木",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#746356"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-077",
+      "name": "雪积覆盖层",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.91,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.79,
+        0.99
+      ],
+      "mechanism": "朝上积雪遮罩加边缘轮廓加厚，与底层独立开关",
+      "palettes": [
+        {
+          "id": "M-077-P1",
+          "rank": 1,
+          "name": "粉霜白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#E3DCDD"
+          }
+        },
+        {
+          "id": "M-077-P2",
+          "rank": 2,
+          "name": "暖雪白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#EAE7DE"
+          }
+        },
+        {
+          "id": "M-077-P3",
+          "rank": 3,
+          "name": "冷霜白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#DFE7EB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-078",
+      "name": "花盆竖筋",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.62,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.47,
+        0.77
+      ],
+      "mechanism": "锥台沿圆周跑短筋，顶部无重复；区别直线木列",
+      "palettes": [
+        {
+          "id": "M-078-P1",
+          "rank": 1,
+          "name": "陶橘",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C58B5C"
+          }
+        },
+        {
+          "id": "M-078-P2",
+          "rank": 2,
+          "name": "鼠尾草",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#89A281"
+          }
+        },
+        {
+          "id": "M-078-P3",
+          "rank": 3,
+          "name": "淡紫塑",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AA93B0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-079",
+      "name": "电池片覆膜",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.28,
+        "metalness": 0.0,
+        "clearcoat": 0.35
+      },
+      "roughness_sweep": [
+        0.18,
+        0.42
+      ],
+      "mechanism": "独立导电网与薄保护层镜面；规则电池片不等于普通着色玻璃",
+      "palettes": [
+        {
+          "id": "M-079-P1",
+          "rank": 1,
+          "name": "电池蓝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "frameAccent": "#A6AAA9",
+            "baseColor": "#4E7499"
+          }
+        },
+        {
+          "id": "M-079-P2",
+          "rank": 2,
+          "name": "蓝灰黑",
+          "application": "baseColor",
+          "semantic_slots": {
+            "frameAccent": "#C2C8CC",
+            "baseColor": "#414F63"
+          }
+        },
+        {
+          "id": "M-079-P3",
+          "rank": 3,
+          "name": "灰蓝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "frameAccent": "#ACB6BA",
+            "baseColor": "#59798B"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-080",
+      "name": "方格外墙釉砖",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.62,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.45,
+        0.82
+      ],
+      "mechanism": "横竖对缝带轻釉而非半砖交错，灰缝纹理通道独立",
+      "palettes": [
+        {
+          "id": "M-080-P1",
+          "rank": 1,
+          "name": "暖瓷白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "jointAccent": "#B8B5B0",
+            "baseColor": "#DCD8D0"
+          }
+        },
+        {
+          "id": "M-080-P2",
+          "rank": 2,
+          "name": "冷瓷白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "jointAccent": "#AEB6BF",
+            "baseColor": "#D4D9DC"
+          }
+        },
+        {
+          "id": "M-080-P3",
+          "rank": 3,
+          "name": "浅青灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "jointAccent": "#97A7A6",
+            "baseColor": "#B8C3C2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-081",
+      "name": "磨雾玻璃门",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.42,
+        "metalness": 0.0,
+        "transmission": 0.48,
+        "opacity": 1.0,
+        "ior": 1.45
+      },
+      "roughness_sweep": [
+        0.31,
+        0.56
+      ],
+      "mechanism": "内部可见低频粗影、未达透明门；先模拟透射模糊，再比背板",
+      "palettes": [
+        {
+          "id": "M-081-P1",
+          "rank": 1,
+          "name": "暖灰雾",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B8ADA5"
+          }
+        },
+        {
+          "id": "M-081-P2",
+          "rank": 2,
+          "name": "冷灰雾",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A5B5BD"
+          }
+        },
+        {
+          "id": "M-081-P3",
+          "rank": 3,
+          "name": "浅蓝雾",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A2B8C2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-082",
+      "name": "沟盖窄口节拍",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.86,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.69,
+        0.96
+      ],
+      "mechanism": "狭长纵脊之间跨沟周期细槽，非盲道景观肌理",
+      "palettes": [
+        {
+          "id": "M-082-P1",
+          "rank": 1,
+          "name": "砂泥盖",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AF9A7F"
+          }
+        },
+        {
+          "id": "M-082-P2",
+          "rank": 2,
+          "name": "深水泥盖",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#92938D"
+          }
+        },
+        {
+          "id": "M-082-P3",
+          "rank": 3,
+          "name": "中灰盖",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A4A5A2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-083",
+      "name": "侧向薄波板",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.55,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.41,
+        0.72
+      ],
+      "mechanism": "板底周期性弯折而非瓦筒搭接，边界连续",
+      "palettes": [
+        {
+          "id": "M-083-P1",
+          "rank": 1,
+          "name": "涂青",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#8FAD8C"
+          }
+        },
+        {
+          "id": "M-083-P2",
+          "rank": 2,
+          "name": "暖金属灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A6AAA3"
+          }
+        },
+        {
+          "id": "M-083-P3",
+          "rank": 3,
+          "name": "灰赤",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AA8277"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-084",
+      "name": "弧顶纵纤覆盖",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.74,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.63,
+        0.92
+      ],
+      "mechanism": "纤维沿圆卷单向延续，表层独立于半圆基网格",
+      "palettes": [
+        {
+          "id": "M-084-P1",
+          "rank": 1,
+          "name": "淡草麦",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BAA171"
+          }
+        },
+        {
+          "id": "M-084-P2",
+          "rank": 2,
+          "name": "深麻黄",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A58D62"
+          }
+        },
+        {
+          "id": "M-084-P3",
+          "rank": 3,
+          "name": "冷干草",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A7A18A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-085",
+      "name": "疏铺踏卵石",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.83,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.71,
+        0.96
+      ],
+      "mechanism": "不同密度平圆填料嵌在可见土基上",
+      "palettes": [
+        {
+          "id": "M-085-P1",
+          "rank": 1,
+          "name": "米砂",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B6AB96"
+          }
+        },
+        {
+          "id": "M-085-P2",
+          "rank": 2,
+          "name": "粉灰岩",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AC9C97"
+          }
+        },
+        {
+          "id": "M-085-P3",
+          "rank": 3,
+          "name": "冷灰卵",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#9DA6A5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-086",
+      "name": "落瓣临时覆盖",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.89,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.73,
+        0.99
+      ],
+      "mechanism": "路侧低密度实例和累积遮罩，与道路自身材质断开",
+      "palettes": [
+        {
+          "id": "M-086-P1",
+          "rank": 1,
+          "name": "浅樱粉",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#E2B5BE"
+          }
+        },
+        {
+          "id": "M-086-P2",
+          "rank": 2,
+          "name": "米花瓣",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#E4D6B7"
+          }
+        },
+        {
+          "id": "M-086-P3",
+          "rank": 3,
+          "name": "淡珊瑚",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#CC9C93"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-087",
+      "name": "窄格外机穿孔",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.66,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.54,
+        0.81
+      ],
+      "mechanism": "孔面和背衬低频分区，孔阵不替代可打开百叶",
+      "palettes": [
+        {
+          "id": "M-087-P1",
+          "rank": 1,
+          "name": "机壳灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B5B1A7"
+          }
+        },
+        {
+          "id": "M-087-P2",
+          "rank": 2,
+          "name": "蓝灰白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BFCCD3"
+          }
+        },
+        {
+          "id": "M-087-P3",
+          "rank": 3,
+          "name": "炭灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#626669"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-088",
+      "name": "软滴落台地覆层",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.8,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.68,
+        0.94
+      ],
+      "mechanism": "沿侧壁团状下垂，区别薄扇边草皮",
+      "palettes": [
+        {
+          "id": "M-088-P1",
+          "rank": 1,
+          "name": "黄嫩绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A3AB49"
+          }
+        },
+        {
+          "id": "M-088-P2",
+          "rank": 2,
+          "name": "草绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#7D9C51"
+          }
+        },
+        {
+          "id": "M-088-P3",
+          "rank": 3,
+          "name": "深橄榄",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#697D46"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-089",
+      "name": "容器切视水层",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.3,
+        "metalness": 0.0,
+        "transmission": 0.58,
+        "opacity": 1.0,
+        "ior": 1.33
+      },
+      "roughness_sweep": [
+        0.2,
+        0.44
+      ],
+      "mechanism": "容器玻璃与水体分别受光与切换",
+      "palettes": [
+        {
+          "id": "M-089-P1",
+          "rank": 1,
+          "name": "暖水青",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#87ACA5"
+          }
+        },
+        {
+          "id": "M-089-P2",
+          "rank": 2,
+          "name": "冷水蓝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#74A7BA"
+          }
+        },
+        {
+          "id": "M-089-P3",
+          "rank": 3,
+          "name": "净浅灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B8C5C2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-090",
+      "name": "低频风化抹灰",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.83,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.72,
+        0.97
+      ],
+      "mechanism": "宽片模糊起伏作为灰阶遮罩，非均匀砂粒",
+      "palettes": [
+        {
+          "id": "M-090-P1",
+          "rank": 1,
+          "name": "砂米",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C9BA9F"
+          }
+        },
+        {
+          "id": "M-090-P2",
+          "rank": 2,
+          "name": "灰白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C6C3B9"
+          }
+        },
+        {
+          "id": "M-090-P3",
+          "rank": 3,
+          "name": "浅土",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B6A58F"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-091",
+      "name": "碎草垫地表",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.92,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.81,
+        0.99
+      ],
+      "mechanism": "干草纤维贡献和硬泥粗糙度分图",
+      "palettes": [
+        {
+          "id": "M-091-P1",
+          "rank": 1,
+          "name": "金麦",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BCA672"
+          }
+        },
+        {
+          "id": "M-091-P2",
+          "rank": 2,
+          "name": "米麦",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C5B68D"
+          }
+        },
+        {
+          "id": "M-091-P3",
+          "rank": 3,
+          "name": "陈草",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A79570"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-092",
+      "name": "布面宽条纹",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.76,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.63,
+        0.92
+      ],
+      "mechanism": "弯布与逐段条纹独立，织纹只作近景备选",
+      "palettes": [
+        {
+          "id": "M-092-P1",
+          "rank": 1,
+          "name": "暖砖红",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#E6CBAB",
+            "baseColor": "#B16F61"
+          }
+        },
+        {
+          "id": "M-092-P2",
+          "rank": 2,
+          "name": "雾蓝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#E0DDD3",
+            "baseColor": "#7296AD"
+          }
+        },
+        {
+          "id": "M-092-P3",
+          "rank": 3,
+          "name": "茶褐",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#DBB982",
+            "baseColor": "#987562"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-093",
+      "name": "格面彩砖",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.67,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.46,
+        0.81
+      ],
+      "mechanism": "独立两态交错灰阶遮罩，彩色组合只外置，细缝不作为交错的第三色",
+      "palettes": [
+        {
+          "id": "M-093-P1",
+          "rank": 1,
+          "name": "暖米深绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#556C58",
+            "baseColor": "#BDAD86"
+          }
+        },
+        {
+          "id": "M-093-P2",
+          "rank": 2,
+          "name": "青瓷奶白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#E4DDCA",
+            "baseColor": "#A4BEC0"
+          }
+        },
+        {
+          "id": "M-093-P3",
+          "rank": 3,
+          "name": "蓝灰暖白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#E3D5BC",
+            "baseColor": "#8EA8B5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-094",
+      "name": "磨损热印路标",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.87,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.74,
+        0.98
+      ],
+      "mechanism": "印层接管覆盖色和局部漫反射，稀疏磨耗暴露沥青，不中断线段轮廓",
+      "palettes": [
+        {
+          "id": "M-094-P1",
+          "rank": 1,
+          "name": "旧白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C9C5B8"
+          }
+        },
+        {
+          "id": "M-094-P2",
+          "rank": 2,
+          "name": "亮米白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#DFD9C6"
+          }
+        },
+        {
+          "id": "M-094-P3",
+          "rank": 3,
+          "name": "中性白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#D0D2CB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-095",
+      "name": "成簇攀缘叶片",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.89,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.72,
+        0.98
+      ],
+      "mechanism": "按攀附路线使用可剪切叶片和密度遮罩，别以离地树冠几何替代墙缘",
+      "palettes": [
+        {
+          "id": "M-095-P1",
+          "rank": 1,
+          "name": "冷藤绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#63844B"
+          }
+        },
+        {
+          "id": "M-095-P2",
+          "rank": 2,
+          "name": "淡藤绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#82995A"
+          }
+        },
+        {
+          "id": "M-095-P3",
+          "rank": 3,
+          "name": "深藤青",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#547555"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-096",
+      "name": "细粒修剪绿篱",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.89,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.76,
+        0.99
+      ],
+      "mechanism": "低模裁剪外形；内部多颗粒半连续而非单独大叶片",
+      "palettes": [
+        {
+          "id": "M-096-P1",
+          "rank": 1,
+          "name": "箱木绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#648452"
+          }
+        },
+        {
+          "id": "M-096-P2",
+          "rank": 2,
+          "name": "浅新枝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#87A65A"
+          }
+        },
+        {
+          "id": "M-096-P3",
+          "rank": 3,
+          "name": "暗绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#55774C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-097",
+      "name": "多彩凳条独立槽",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.62,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.49,
+        0.78
+      ],
+      "mechanism": "离散条板编号与负空间、槽色分离；不同于方向连续的拼花地板",
+      "palettes": [
+        {
+          "id": "M-097-P1",
+          "rank": 1,
+          "name": "浅蓝条",
+          "application": "baseColor",
+          "semantic_slots": {
+            "slatAccentA": "#DFCC7D",
+            "slatAccentB": "#F0D6BC",
+            "baseColor": "#79ACBE"
+          }
+        },
+        {
+          "id": "M-097-P2",
+          "rank": 2,
+          "name": "暖米条",
+          "application": "baseColor",
+          "semantic_slots": {
+            "slatAccentA": "#A88482",
+            "slatAccentB": "#9EAD94",
+            "baseColor": "#CCBA86"
+          }
+        },
+        {
+          "id": "M-097-P3",
+          "rank": 3,
+          "name": "奶白条",
+          "application": "baseColor",
+          "semantic_slots": {
+            "slatAccentA": "#93B3BC",
+            "slatAccentB": "#CCAA8D",
+            "baseColor": "#D8D2C3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-098",
+      "name": "路盖凹槽弱光面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.65,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.48,
+        0.82
+      ],
+      "mechanism": "带真实凹边圆环和短浅折凹，表面由灰度磨耗控制",
+      "palettes": [
+        {
+          "id": "M-098-P1",
+          "rank": 1,
+          "name": "钢铅灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#8A9193"
+          }
+        },
+        {
+          "id": "M-098-P2",
+          "rank": 2,
+          "name": "石墨灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#656B73"
+          }
+        },
+        {
+          "id": "M-098-P3",
+          "rank": 3,
+          "name": "暖铁灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#9D958A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-099",
+      "name": "檐下独立填壁",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.8,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.67,
+        0.95
+      ],
+      "mechanism": "填充跨间面使用低反差介质，边缘主要由梁围合，预留与梁的接触阴影",
+      "palettes": [
+        {
+          "id": "M-099-P1",
+          "rank": 1,
+          "name": "灰乳白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#CECAC0"
+          }
+        },
+        {
+          "id": "M-099-P2",
+          "rank": 2,
+          "name": "温砂灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B8B1A0"
+          }
+        },
+        {
+          "id": "M-099-P3",
+          "rank": 3,
+          "name": "青灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A7B1AB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-100",
+      "name": "插画式暗窗图形候选",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.44,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.31,
+        0.62
+      ],
+      "mechanism": "用不透分区模拟两斑反光，窗口存在但不证明任何物理偏振",
+      "palettes": [
+        {
+          "id": "M-100-P1",
+          "rank": 1,
+          "name": "蓝灰窗",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#687D93"
+          }
+        },
+        {
+          "id": "M-100-P2",
+          "rank": 2,
+          "name": "中灰窗",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#75767B"
+          }
+        },
+        {
+          "id": "M-100-P3",
+          "rank": 3,
+          "name": "冷海窗",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#57808A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-101",
+      "name": "板式大型幕面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.54,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.37,
+        0.76
+      ],
+      "mechanism": "整面大单元纹与边带独立，紧密平接，非砌砖灰缝",
+      "palettes": [
+        {
+          "id": "M-101-P1",
+          "rank": 1,
+          "name": "柿红",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B76359"
+          }
+        },
+        {
+          "id": "M-101-P2",
+          "rank": 2,
+          "name": "中灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A5A7A4"
+          }
+        },
+        {
+          "id": "M-101-P3",
+          "rank": 3,
+          "name": "蓝灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#7B8B9A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-102",
+      "name": "凸体字牌",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.62,
+        "metalness": 0.0,
+        "emissiveIntensity": 0.0
+      },
+      "roughness_sweep": [
+        0.49,
+        0.81
+      ],
+      "mechanism": "切实立体截面，正面有光、侧衬暗度来自厚度而非图案",
+      "palettes": [
+        {
+          "id": "M-102-P1",
+          "rank": 1,
+          "name": "奶白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#E2DBCC"
+          }
+        },
+        {
+          "id": "M-102-P2",
+          "rank": 2,
+          "name": "粉砂",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#CB9C97"
+          }
+        },
+        {
+          "id": "M-102-P3",
+          "rank": 3,
+          "name": "青瓷",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#83A4A8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-103",
+      "name": "折管包皮",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.47,
+        "metalness": 0.51
+      },
+      "roughness_sweep": [
+        0.35,
+        0.66
+      ],
+      "mechanism": "薄壳直管与过渡折段的方向反射绕轴，配浅褶连接",
+      "palettes": [
+        {
+          "id": "M-103-P1",
+          "rank": 1,
+          "name": "镀锌灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A5ACAE"
+          }
+        },
+        {
+          "id": "M-103-P2",
+          "rank": 2,
+          "name": "风化铅",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#868E99"
+          }
+        },
+        {
+          "id": "M-103-P3",
+          "rank": 3,
+          "name": "暖铁",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A09789"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-104",
+      "name": "钝角浅缝小砖",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.78,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.68,
+        0.93
+      ],
+      "mechanism": "规则砖芯边圆的浅纹理，不同于锐缝错砖",
+      "palettes": [
+        {
+          "id": "M-104-P1",
+          "rank": 1,
+          "name": "灰米石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BAB2A2"
+          }
+        },
+        {
+          "id": "M-104-P2",
+          "rank": 2,
+          "name": "茶灰石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A69A8D"
+          }
+        },
+        {
+          "id": "M-104-P3",
+          "rank": 3,
+          "name": "偏冷米",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A9B2B1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-105",
+      "name": "扇区布篷色块",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.71,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.58,
+        0.92
+      ],
+      "mechanism": "放射分区由极坐标遮罩，中心参数和褶皱方向解耦",
+      "palettes": [
+        {
+          "id": "M-105-P1",
+          "rank": 1,
+          "name": "紫蓝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#DBD2CE",
+            "baseColor": "#8C7CA5"
+          }
+        },
+        {
+          "id": "M-105-P2",
+          "rank": 2,
+          "name": "砖褐",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#E2C29C",
+            "baseColor": "#B57760"
+          }
+        },
+        {
+          "id": "M-105-P3",
+          "rank": 3,
+          "name": "苔绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#E4D4AF",
+            "baseColor": "#7F9870"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-106",
+      "name": "点珠发光装饰",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.55,
+        "metalness": 0.0,
+        "emissiveIntensity": 0.75
+      },
+      "roughness_sweep": [
+        0.35,
+        0.74
+      ],
+      "mechanism": "周期小发光点固定于路径，独立控制散射与真实照度",
+      "palettes": [
+        {
+          "id": "M-106-P1",
+          "rank": 1,
+          "name": "琥珀",
+          "application": "emissiveColor",
+          "semantic_slots": {
+            "emissiveColor": "#DDA858"
+          }
+        },
+        {
+          "id": "M-106-P2",
+          "rank": 2,
+          "name": "暖白",
+          "application": "emissiveColor",
+          "semantic_slots": {
+            "emissiveColor": "#E6CF9D"
+          }
+        },
+        {
+          "id": "M-106-P3",
+          "rank": 3,
+          "name": "冷白",
+          "application": "emissiveColor",
+          "semantic_slots": {
+            "emissiveColor": "#B6D6E0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-107",
+      "name": "背照漫透纸",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.86,
+        "metalness": 0.0,
+        "transmission": 0.0
+      },
+      "roughness_sweep": [
+        0.71,
+        0.97
+      ],
+      "mechanism": "不需要清晰视透，靠灰度柔化底层近似受背光散射",
+      "palettes": [
+        {
+          "id": "M-107-P1",
+          "rank": 1,
+          "name": "暖和纸",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#DFD1AF"
+          }
+        },
+        {
+          "id": "M-107-P2",
+          "rank": 2,
+          "name": "自然白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#DAD5C6"
+          }
+        },
+        {
+          "id": "M-107-P3",
+          "rank": 3,
+          "name": "冷米白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#CCD2CF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-108",
+      "name": "岸线泡沫覆盖",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.82,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.68,
+        0.96
+      ],
+      "mechanism": "狭窄泡沫按岸线距离及浅水断裂控制，与海水法线分开",
+      "palettes": [
+        {
+          "id": "M-108-P1",
+          "rank": 1,
+          "name": "冷白沫",
+          "application": "baseColor",
+          "semantic_slots": {
+            "foamColor": "#EEF2EF",
+            "baseColor": "#D7E4E5"
+          }
+        },
+        {
+          "id": "M-108-P2",
+          "rank": 2,
+          "name": "暖水沫",
+          "application": "baseColor",
+          "semantic_slots": {
+            "foamColor": "#F0EAD7",
+            "baseColor": "#E6E3CC"
+          }
+        },
+        {
+          "id": "M-108-P3",
+          "rank": 3,
+          "name": "青水沫",
+          "application": "baseColor",
+          "semantic_slots": {
+            "foamColor": "#D9EDE6",
+            "baseColor": "#C3DEDA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-109",
+      "name": "落水流片",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.36,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.25,
+        0.58
+      ],
+      "mechanism": "沿落差连续UV移动，表层曲率与白水遮罩分开",
+      "palettes": [
+        {
+          "id": "M-109-P1",
+          "rank": 1,
+          "name": "浅青流",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A8D5D8"
+          }
+        },
+        {
+          "id": "M-109-P2",
+          "rank": 2,
+          "name": "蓝白流",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BDDBE4"
+          }
+        },
+        {
+          "id": "M-109-P3",
+          "rank": 3,
+          "name": "雾冷白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#DFE6E3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-110",
+      "name": "分瓣浅凹反射面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.31,
+        "metalness": 0.78
+      },
+      "roughness_sweep": [
+        0.23,
+        0.54
+      ],
+      "mechanism": "分瓣几何为高光主导；模型粗糙与反光遮罩不刻反射主体",
+      "palettes": [
+        {
+          "id": "M-110-P1",
+          "rank": 1,
+          "name": "银",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A9B2B9"
+          }
+        },
+        {
+          "id": "M-110-P2",
+          "rank": 2,
+          "name": "淡铝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B7B8B2"
+          }
+        },
+        {
+          "id": "M-110-P3",
+          "rank": 3,
+          "name": "青银",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#98A9B6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-111",
+      "name": "弧壳透明罩",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.24,
+        "metalness": 0.0,
+        "transmission": 0.74,
+        "opacity": 1.0,
+        "ior": 1.48
+      },
+      "roughness_sweep": [
+        0.14,
+        0.39
+      ],
+      "mechanism": "有边缘厚度的弧形罩围独立空间，分前后层；不同于平展窗",
+      "palettes": [
+        {
+          "id": "M-111-P1",
+          "rank": 1,
+          "name": "净透白",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#E0E2DE"
+          }
+        },
+        {
+          "id": "M-111-P2",
+          "rank": 2,
+          "name": "淡蓝清透",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B9D2E4"
+          }
+        },
+        {
+          "id": "M-111-P3",
+          "rank": 3,
+          "name": "轻烟茶",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C4B6A9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-112",
+      "name": "釉口软陶器皿",
+      "material_class": "MeshPhysicalMaterial",
+      "parameters": {
+        "roughness": 0.33,
+        "metalness": 0.0,
+        "clearcoat": 0.29
+      },
+      "roughness_sweep": [
+        0.24,
+        0.57
+      ],
+      "mechanism": "近圆截面连续，烧釉亮边和胎体分段",
+      "palettes": [
+        {
+          "id": "M-112-P1",
+          "rank": 1,
+          "name": "奶白釉",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#DDD3BF"
+          }
+        },
+        {
+          "id": "M-112-P2",
+          "rank": 2,
+          "name": "青瓷浅绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#92AB9D"
+          }
+        },
+        {
+          "id": "M-112-P3",
+          "rank": 3,
+          "name": "豆沙粉釉",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#BA9998"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-113",
+      "name": "椅面大块软包",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.89,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.74,
+        0.98
+      ],
+      "mechanism": "主体软包面配边缘楔度，近景纤维低幅，远景保留宽色域",
+      "palettes": [
+        {
+          "id": "M-113-P1",
+          "rank": 1,
+          "name": "米亚麻",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#C2B293"
+          }
+        },
+        {
+          "id": "M-113-P2",
+          "rank": 2,
+          "name": "苔绿布",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#858F72"
+          }
+        },
+        {
+          "id": "M-113-P3",
+          "rank": 3,
+          "name": "暖灰布",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A79F94"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-114",
+      "name": "折阶像素铺面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.88,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.74,
+        0.98
+      ],
+      "mechanism": "离散方片采样和灰度区群，表面图案不改变大轮廓",
+      "palettes": [
+        {
+          "id": "M-114-P1",
+          "rank": 1,
+          "name": "灰水泥",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#ABAFA6"
+          }
+        },
+        {
+          "id": "M-114-P2",
+          "rank": 2,
+          "name": "盐绿石",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A5B3A4"
+          }
+        },
+        {
+          "id": "M-114-P3",
+          "rank": 3,
+          "name": "暖方砖",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B8AA95"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-115",
+      "name": "像素块假玻璃",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.49,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.38,
+        0.66
+      ],
+      "mechanism": "允许大方块离散显示室内几何的遮罩，无真实透射依赖",
+      "palettes": [
+        {
+          "id": "M-115-P1",
+          "rank": 1,
+          "name": "玻璃蓝",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#A2C9E3",
+            "baseColor": "#6186B8"
+          }
+        },
+        {
+          "id": "M-115-P2",
+          "rank": 2,
+          "name": "海绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#A6CCB9",
+            "baseColor": "#63958F"
+          }
+        },
+        {
+          "id": "M-115-P3",
+          "rank": 3,
+          "name": "青灰",
+          "application": "baseColor",
+          "semantic_slots": {
+            "patternAccent": "#C3CAD6",
+            "baseColor": "#8599B1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-116",
+      "name": "桁木斜撑节点",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.74,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.6,
+        0.88
+      ],
+      "mechanism": "斜撑与竖梁端接，沿斜轴纤维，不覆盖填缝",
+      "palettes": [
+        {
+          "id": "M-116-P1",
+          "rank": 1,
+          "name": "深杉",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#786454"
+          }
+        },
+        {
+          "id": "M-116-P2",
+          "rank": 2,
+          "name": "黄木",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#AE8E6F"
+          }
+        },
+        {
+          "id": "M-116-P3",
+          "rank": 3,
+          "name": "灰木",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#989186"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-117",
+      "name": "叠锥针叶树面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.88,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.75,
+        0.98
+      ],
+      "mechanism": "离散锥段连续环线，高频细点不替代上下分层",
+      "palettes": [
+        {
+          "id": "M-117-P1",
+          "rank": 1,
+          "name": "深松",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#557451"
+          }
+        },
+        {
+          "id": "M-117-P2",
+          "rank": 2,
+          "name": "雪杉",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#6A8568"
+          }
+        },
+        {
+          "id": "M-117-P3",
+          "rank": 3,
+          "name": "暖复绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#7F9162"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-118",
+      "name": "湿地斑点泥过渡",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.85,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.68,
+        0.96
+      ],
+      "mechanism": "与湿地路径高程相关的颗粒消隐及干湿粗糙度遮罩",
+      "palettes": [
+        {
+          "id": "M-118-P1",
+          "rank": 1,
+          "name": "泥棕",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#9B836B"
+          }
+        },
+        {
+          "id": "M-118-P2",
+          "rank": 2,
+          "name": "灰岸泥",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#898B78"
+          }
+        },
+        {
+          "id": "M-118-P3",
+          "rank": 3,
+          "name": "黏土粉",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#B59983"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-119",
+      "name": "带状长叶哑面",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.87,
+        "metalness": 0.0
+      },
+      "roughness_sweep": [
+        0.74,
+        0.98
+      ],
+      "mechanism": "带形叶片沿叶轴渐变，粗糙方向与茎干花序分开",
+      "palettes": [
+        {
+          "id": "M-119-P1",
+          "rank": 1,
+          "name": "秋草",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#A69261"
+          }
+        },
+        {
+          "id": "M-119-P2",
+          "rank": 2,
+          "name": "蒲绿",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#7C8C60"
+          }
+        },
+        {
+          "id": "M-119-P3",
+          "rank": 3,
+          "name": "灰苇",
+          "application": "baseColor",
+          "semantic_slots": {
+            "baseColor": "#969478"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-120",
+      "name": "漫射球罩",
+      "material_class": "MeshStandardMaterial",
+      "parameters": {
+        "roughness": 0.57,
+        "metalness": 0.0,
+        "emissiveIntensity": 0.65
+      },
+      "roughness_sweep": [
+        0.43,
+        0.85
+      ],
+      "mechanism": "封闭球壳发光响应近似均匀，受可见灯芯与高光分区限制",
+      "palettes": [
+        {
+          "id": "M-120-P1",
+          "rank": 1,
+          "name": "乳白",
+          "application": "emissiveColor",
+          "semantic_slots": {
+            "frameAccent": "#AB9D85",
+            "emissiveColor": "#E7DBBD"
+          }
+        },
+        {
+          "id": "M-120-P2",
+          "rank": 2,
+          "name": "淡琥珀",
+          "application": "emissiveColor",
+          "semantic_slots": {
+            "frameAccent": "#997960",
+            "emissiveColor": "#E6BC83"
+          }
+        },
+        {
+          "id": "M-120-P3",
+          "rank": 3,
+          "name": "冷白",
+          "application": "emissiveColor",
+          "semantic_slots": {
+            "frameAccent": "#7D929C",
+            "emissiveColor": "#D5E4E8"
+          }
+        }
+      ]
+    }
+  ]
+}
