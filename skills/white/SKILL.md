@@ -23,7 +23,7 @@ description: 白模分析。为已确认名单构造白模，计算屋顶高程�
 
 ## 资料
 
-- [references/classification.md](https://github.com/wanghezhenwanghezhen/map-production-workflow/blob/8db8010711805d90f320b6a25339461c65aae0eb/references/classification.md)
-- [references/massing.md](https://github.com/wanghezhenwanghezhen/map-production-workflow/blob/8db8010711805d90f320b6a25339461c65aae0eb/references/massing.md)
+- [references/classification.md](../../packages/map-production-workflow/references/classification.md)
+- [references/massing.md](../../packages/map-production-workflow/references/massing.md)
 - [调用及版本说明](../../README.md)
 - [工序清单](manifest.json)

@@ -33,8 +33,8 @@ export async function buildWorkbench({profile=pavilion(),extension='',settings={
   }
   for(const stage of ['geometry','shading','post','intake','white'])
     for(const f of ['SKILL.md','manifest.json','prompt.md','example.json'])docs['hub/skills/'+stage+'/'+f]=await text(join(root,'skills',stage,f));
-  for(const f of await readdir(join(runtime,'workflow/references')))
-    if(f.endsWith('.md'))docs['workflow/references/'+f]=await text(join(runtime,'workflow/references',f));
+  for(const f of await readdir(join(runtime,'map-production-workflow/references')))
+    if(f.endsWith('.md'))docs['workflow/references/'+f]=await text(join(runtime,'map-production-workflow/references',f));
   const app=(await Promise.all(['app.js','actions.js','support.js','white.js','analysis.js'].map(source))).join('\n');
   const meta={retired:[],...settings,book,docs,bookHash:sha(json(book)),postHash:sha(studio.get('/studio/post.js')),
     sha:sha(json([revision,app,modules,docs,extension])),revision};

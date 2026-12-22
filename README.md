@@ -1,26 +1,24 @@
 # GameMapTool
 
-建筑与地图制作系统 · 0.3.0
+建筑与地图制作系统 · 0.4.0
 
 - `npm start` 打开 [四区工作台](http://127.0.0.1:15314/)。前期分析、建筑制作、地图编辑、效果优化共享同一项目。可任意切换，单个工序也可由宿主独立调用。
-- `src/`、`studio/` 与 `skills/` 提供五个工序、语义身份、版本锁和候选回执。`npm run lab` 仅供开发回归，工作台不需要启动该服务。两者校验同一 `studio/lock.json`。旧上游锁仍供固定流程取数，不用于浏览器后期。
+- `src/`、`studio/` 与 `skills/` 提供五个工序、语义身份、版本锁和候选回执。`npm run lab` 仅供开发回归，工作台不需要启动该服务。两者校验同一 `studio/lock.json`。所有项目模块都随本仓提供。
 - `src/dispatch.mjs` 提供 Prompt Lite 适配接口。独立版只包含调用模板和核验工具，不部署第二套引擎。
 
 公开工作台默认使用随源码生成的阅览室，支持局部 OSM XML / GeoJSON 线面预检、放置、受限构件缩放、主墙材质导出、八种画风和浏览器版本恢复。几何调整仅写入参数回执，导出的试色 GLB 保留源几何。使用 `tools/workbench.mjs` 的 `buildWorkbench({profile})` 可为自己的模型构建同一个工作台。可用 `nativeProfile(model,{name,assetId,target,kind,span})` 读入已登记的内嵌静态 GLB。`target` 为 `partAddress` 生成的唯一立面地址。见 `tools/profile.mjs` 和 `src/native-identity.mjs`。建模、地图生产、调度与人工审核服务由宿主独立接入。不要将项目模型、客户数据、账户或生成页面上传公共仓库。
 
-前期分析可选择内置示例、2 MiB 内的候选 source.json 或 OSM XML，限 1 至 64 个地块。OSM 导入需按上游准备 GIS 依赖并将 MAP_IMPORT_PYTHON 指向该 Python 解释器。无实测高度时层高暂按 3 米估算。核对名单后 15 分钟内确认生成白模，可下载 GLB 和 JSON 或载入地图。白模副本留在当前浏览器，初始单体放在边界外。更换地图会清除当前试放位置。清除网站数据前请先导出。
+前期分析可选择内置示例、2 MiB 内的候选 source.json 或 OSM XML，限 1 至 64 个地块。OSM 导入需按[依赖表](packages/map-data-import/scripts/requirements.txt)准备 GIS 环境并将 MAP_IMPORT_PYTHON 指向该 Python 解释器。无实测高度时层高暂按 3 米估算。核对名单后 15 分钟内确认生成白模，可下载 GLB 和 JSON 或载入地图。白模副本留在当前浏览器，初始单体放在边界外。更换地图会清除当前试放位置。清除网站数据前请先导出。
 
 一般地图用 `openMap`，城市使用 `openCity` 和经验证的成对交接文件。导入轮廓不会批准名单。技能链接只定位本机已安装的操作，旧标签仍按原版本保留。请核验回执后再继续生产。
 
 地标项目可接入[分件灰模、材质与装配复核流程](landmarks.md)。示例服务提供所需的浏览器模块，项目宿主负责提供语义灰模、编辑权限和配方。
 
-地图规划和建筑美术的五个可调用工序。平台按钮和对话中的技能链接使用同一个解析器、同一个宿主任务和同一种回执。可以直接合入源码。0.2.0 支持独立的城市配对入口，内含门廊样件和两栋建筑的公开白模示例。
-
-0.1.1 修正铺地裁切。按选定起点排整砖，末端允许单块裁砖。尾块过短时由最后两块分摊，校验整段长度和砖缝。以前的试验版本请使用原标签复现。
+旧版浏览器候选保留原键。新版本按模型、登记表和工作台版本分开保存。同源同模型时可在「依赖版本」中导出 0.3 候选 JSON，请在对应旧版本查看。旧审批不自动沿用。
 
 ## 快速开始
 
-需要 Node.js 22.13+、npm、支持 WebGL 2 的浏览器。首次安装访问 npm 和 GitHub。请在本目录执行。
+需要 Node.js 22.13+、npm、支持 WebGL 2 的浏览器。首次安装需要 npm 依赖或本机缓存。无需克隆或下载任何分仓，sync 只校验本地文件。请在本目录执行。
 
 ~~~sh
 npm ci --ignore-scripts
@@ -36,21 +34,21 @@ npm start
 
 | 工序 | 可复制到对话框的技能地址 | 宿主动作 |
 |---|---|---|
-| 地图数据导入 | [intake](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.3.0/skills/intake/SKILL.md) | sourceFromMap、openMap、名单 |
-| 白模分析 | [white](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.3.0/skills/white/SKILL.md) | 确认名单后生成 GLB、平面图和四份分析 |
-| 几何编辑 | [geometry](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.3.0/skills/geometry/SKILL.md) | 部件三轴缩放、五类独立候选形体 |
-| 着色 | [shading](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.3.0/skills/shading/SKILL.md) | 固有色、粗糙度、金属度和恢复 |
-| 后处理 | [post](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.3.0/skills/post/SKILL.md) | 九种画风含原始、曝光、色调与景深 |
+| 地图数据导入 | [intake](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.4.0/skills/intake/SKILL.md) | sourceFromMap、openMap、名单 |
+| 白模分析 | [white](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.4.0/skills/white/SKILL.md) | 确认名单后生成 GLB、平面图和四份分析 |
+| 几何编辑 | [geometry](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.4.0/skills/geometry/SKILL.md) | 部件三轴缩放、五类独立候选形体 |
+| 着色 | [shading](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.4.0/skills/shading/SKILL.md) | 固有色、粗糙度、金属度和恢复 |
+| 后处理 | [post](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.4.0/skills/post/SKILL.md) | 九种画风含原始、曝光、色调与景深 |
 
 示例提示词
 
-> https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.3.0/skills/shading/SKILL.md 只把选中主墙改为 #B793D0，保留门窗、屋面和地面。返回变动部件与恢复方式。
+> https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.4.0/skills/shading/SKILL.md 只把选中主墙改为 #B793D0，保留门窗、屋面和地面。返回变动部件与恢复方式。
 
 试验台能从链接选中工序和识别一个明确的十六进制颜色，其余参数由控件给出。完整语义理解由接入平台调用自己的模型。普通聊天只能阅读其可访问的内容。复制链接不会安装软件、注册授权或自动获取用户文件。
 
 ## 接到已有平台
 
-1. 部署时固定本库版本，安装上游并运行测试。四个源的提交、树和逐文件摘要见 [upstreams.lock.json](upstreams.lock.json)。保留已验证版本，按任务冻结。升级前对比版本、回放示例并人工评审。旧任务须在旧版本复跑。
+1. 部署时固定本库版本，安装依赖并运行测试。各模块逐文件摘要见 [modules.lock.json](modules.lock.json)。保留已验证版本，按任务冻结。升级前对比版本、回放示例并人工评审。旧任务须在旧版本复跑。
 2. 在服务层按用户当前选择绑定文件、输入摘要、允许编辑的部件和保护列表。只向模型提供需要的工序上下文。不要将任意 URL 作为可执行的远程脚本。管理员变更注册表后重新校验。
 3. 按钮给 stage，对话给 prompt。使用 [src/context.mjs](src/context.mjs) 读取技能、示例和上游资料。readText(scope, path) 仅从已部署且校验过的本库 hub 或 workflow 读取。可传入 propose，返回只含 target、params 的候选。读取和规划不执行修改。
 4. [src/router.mjs](src/router.mjs) 校验链接、输入摘要、可写范围、参数类型和上下限。链接格式限表内地址，main 是本机已安装版的别名。宿主可以另行提供一个已批准的提交。路由不会执行用户提供的脚本。
@@ -67,7 +65,7 @@ const result = await map.dispatch({prompt:skillURL('white'), inputId:map.inputId
 console.log(result.result.reports, map.folder)
 ~~~
 
-地图输入支持已校准的 map-edit-assist.source/1 快照。原始 OSM 或带标定的底图另需 Python 及上游 [GIS 依赖](https://github.com/wanghezhenwanghezhen/map-data-import/blob/fb327b991275d11bc8848cf3f0dce706f43deef2/scripts/requirements.txt)，建议放入独立虚拟环境，用 MAP_IMPORT_PYTHON 指定解释器。可运行 node tools/osm.mjs 复验公开样例。参见 [src/pipeline.mjs](src/pipeline.mjs)。常规 openMap 拒绝城市专项和预制配对。已有配对的城市走下文 openCity，缺少配对时返回产生工单的同版本工具补齐。
+地图输入支持已校准的 map-edit-assist.source/1 快照。原始 OSM 或带标定的底图另需 Python 及上游 [GIS 依赖](packages/map-data-import/scripts/requirements.txt)，建议放入独立虚拟环境，用 MAP_IMPORT_PYTHON 指定解释器。可运行 node tools/osm.mjs 复验公开样例。参见 [src/pipeline.mjs](src/pipeline.mjs)。常规 openMap 拒绝城市专项和预制配对。已有配对的城市走下文 openCity，缺少配对时返回产生工单的同版本工具补齐。
 
 ## Three.js 适配与限制
 
@@ -79,13 +77,15 @@ console.log(result.result.reports, map.folder)
 
 ## 来源与复现
 
-总流程采用 [map-production-workflow](https://github.com/wanghezhenwanghezhen/map-production-workflow) 的工序说明。导入和白模用 [map-data-import](https://github.com/wanghezhenwanghezhen/map-data-import) 和 [map-white-model](https://github.com/wanghezhenwanghezhen/map-white-model) 的公开 1.3.0 源码。总流程库自己的 1.2.0 工单脚本保留原版，本项目不混跑两套脚本。画风来自 [three-env-art-studio](https://github.com/wanghezhenwanghezhen/three-env-art-studio) 的指定提交。sync 对原始字节计算 SHA-256，不接受经过换行转换的副本。离线准备可用 node tools/sync.mjs /path/to/verified-files，目录结构应与锁中的四个键及其路径一致。
+以 GameMapTool 为唯一维护仓。地图数据导入、白模、工单流程和 Prompt Lite 分别位于 [packages](packages)。[七个后期模块](studio)与按钮和提示词共用。旧版来源记录 [v0.3](docs/upstreams-v0.3.json) 仅供追溯。修改后审阅变更和许可，核实工单脚本及后期版本，运行 `npm run lock` 更新摘要，再执行 `npm run sync`、`npm test`、`npm run test:lite`。`npm run export:packages` 可生成[分发目录](docs/export-packages.md)与文件摘要，不会推送、覆盖或删除任何其他仓库。
+
+[Prompt Lite](packages/prompt-lite) 与工作台使用同一套源代码。普通示例可在依赖齐全后断网使用。原始地图需要 Python GIS 依赖。导入包中可选的联网调研接口会向外部服务发送请求，只在另获授权且已核对资料范围和凭据后使用。示例、测试和默认工作台均不需要调研服务。
 
 本仓原创代码采用 [Apache-2.0](LICENSE)。上游内容、依赖包与外部数据遵循各自的许可和使用条件。本仓不重新许可外部作品。仅供本机开发验证的静态服务不能直接作为多用户生产服务。
 
 ## 城市规划的配对入口
 
-openMap 继续使用锁定的常规工具。已有规划请走 [openCity](src/city.mjs)，由可信宿主提供本地配对程序。此仓库不含待审规划引擎或城市资产，常规示例无需它。安装包及其依赖要由部署方独立核对。锁文件中的公开白模版本无法替代配对程序。
+常规地图走 openMap。城市规划可直接调用本仓 [城市工具](docs/city-tools.md)，从道路分析、调查、规划和名单生成同版交接包，再由 openLocalCity 使用包内白模程序。已有平台可使用下列 openCity 接口注入经核验的 whiteRunner。
 
 ~~~js
 import {openCity} from './src/pipeline.mjs';

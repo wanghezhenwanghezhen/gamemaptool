@@ -23,7 +23,7 @@ description: 着色。在允许的表面上修改固有色、粗糙度或金属�
 
 ## 资料
 
-- [references/sheets.md](https://github.com/wanghezhenwanghezhen/map-production-workflow/blob/8db8010711805d90f320b6a25339461c65aae0eb/references/sheets.md)
-- [references/review.md](https://github.com/wanghezhenwanghezhen/map-production-workflow/blob/8db8010711805d90f320b6a25339461c65aae0eb/references/review.md)
+- [references/sheets.md](../../packages/map-production-workflow/references/sheets.md)
+- [references/review.md](../../packages/map-production-workflow/references/review.md)
 - [调用及版本说明](../../README.md)
 - [工序清单](manifest.json)

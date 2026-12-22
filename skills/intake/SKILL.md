@@ -23,7 +23,7 @@ description: 地图数据导入。从 OSM、已校准底图或已有的 source/1
 
 ## 资料
 
-- [references/order.md](https://github.com/wanghezhenwanghezhen/map-production-workflow/blob/8db8010711805d90f320b6a25339461c65aae0eb/references/order.md)
-- [references/research.md](https://github.com/wanghezhenwanghezhen/map-production-workflow/blob/8db8010711805d90f320b6a25339461c65aae0eb/references/research.md)
+- [references/order.md](../../packages/map-production-workflow/references/order.md)
+- [references/research.md](../../packages/map-production-workflow/references/research.md)
 - [调用及版本说明](../../README.md)
 - [工序清单](manifest.json)

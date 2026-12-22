@@ -2,7 +2,10 @@ GameMapTool
 Copyright 2026 wanghezhenwanghezhen
 
 This distribution contains original integration code and documentation.
-The upstream projects and their pinned locations are listed in upstreams.lock.json.
+The former upstream pins in docs/upstreams-v0.3.json are historical only.
+This version incorporates and modifies the author’s map-data-import, map-white-model,
+map-production-workflow and GameMapTool Prompt Lite. See modules.lock.json and
+packages/*/THIRD-PARTY-NOTICES.md for packaged modules and third-party terms.
 Three.js (MIT) and @resvg/resvg-js are installed separately via npm.
 Upstream assets and runtime code are not relicensed by this distribution.
 

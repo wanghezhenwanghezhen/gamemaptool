@@ -14,7 +14,7 @@ test('host verifies one facade and refuses a different source or grant',async()=
  assert.ok(html.includes('GameMapTool')&&html.includes('attachAnalysis')&&html.includes('restoreWhite'));
  assert.doesNotMatch(html,/__META__|__MODEL__|__MODULES__|http:\/\/127\.0\.0\.1:18986/);
  await assert.rejects(buildWorkbench({profile:{model:model.subarray(4),book}}),/different model/);
- assert.equal(release,'v0.3.0');
+ assert.equal(release,'v0.4.0');
  assert.equal(resolveSkill({prompt:skillURL('post','v0.2.0')}),'post');
 });
 test('a geometry lock overrides the host allow-list even for a paintable wall',async()=>{

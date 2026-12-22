@@ -59,7 +59,7 @@ test('analysis accepts only local snapshots, then rechecks the exact roster befo
   assert.notEqual(sample.ticket,source.ticket);
   await approve(source);
   if(process.env.MAP_IMPORT_PYTHON){
-    const osm=await readFile(join(runtime,'intake/examples/block.osm'),'utf8');
+    const osm=await readFile(join(runtime,'map-data-import/examples/block.osm'),'utf8');
     const r=await post('intake',packet(osm,'osm'));
     assert.equal(r.fileHash,sha(osm));
     assert.equal(r.importer.floorHeight,3);

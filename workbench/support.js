@@ -74,7 +74,13 @@ $('prompt').onclick=()=>{
  }catch(e){rep.textContent='未执行 · '+e.message}
  }
 };
-$('issues').onclick=()=>modal('运行依赖',row('工具版本',router.release)+row('工作台指纹',M.sha.slice(0,16))+row('依赖清单',M.revision.slice(0,16))+row('后期模块',M.postHash.slice(0,16))+row('面集登记',M.bookHash.slice(0,16)));
+$('issues').onclick=()=>{
+ let old=null;
+ try{old=localStorage.getItem(LEGACY_KEY)}catch{}
+ const extra=old?'<p>检测到旧版候选。请在原版本中查看，旧审批不会自动沿用。</p><button id="legacyDownload">导出 0.3 候选 JSON</button>':'';
+ modal('运行依赖',row('工具版本',router.release)+row('工作台指纹',M.sha.slice(0,16))+row('依赖清单',M.revision.slice(0,16))+row('后期模块',M.postHash.slice(0,16))+row('面集登记',M.bookHash.slice(0,16))+extra);
+ if(old)$('legacyDownload').onclick=()=>download('GameMapTool-0.3-candidate.json',new Blob([old],{type:'application/json'}));
+};
 $('about').onclick=()=>modal('GameMapTool','<h3>建筑与地图制作系统</h3><p>前期分析、建筑制作、地图编辑和效果优化共用项目。工序由工作台或已登记的链接调用。</p><a target="_blank" rel="noreferrer" href="https://github.com/wanghezhenwanghezhen/gamemaptool">查看源码</a>');
 $('progress').onclick=()=>modal('项目详情',row('项目',book.name)+row('资产',book.assetId)+row('地图',metaMap?.name||'未绑定')+row('面集',book.slots.length)+row('状态',dirty()?'有未保存的修改':'已同步')+hint('通过左下方版本与回执导出当前候选。'));
 window.addEventListener('storage',e=>{if(e.key===KEY)notify('另一窗口更新了候选，请刷新核对。当前草稿未被替换。',true)});

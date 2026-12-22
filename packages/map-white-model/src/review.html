@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏地图 · 方案试走</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Microsoft YaHei",sans-serif;background:#edf2ed;color:#193d37}header,nav,footer,.line,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,nav{background:white;border-bottom:1px solid #d7e2da;padding:11px 2.2vw}header b{font-size:20px}header .brand{height:28px;width:28px;background:repeating-linear-gradient(90deg,#227954 0 8px,#def0de 8px 10px);clip-path:polygon(0 12%,32% 0,67% 13%,100% 0,100% 88%,67% 100%,32% 87%,0 100%)}.space{flex:1}small,footer{color:#526e61;font-size:13px}a{color:#0b6857;text-underline-offset:3px}button,select,textarea{font:inherit;border:1px solid #bdd2ca;border-radius:6px;background:white;color:#17483c;padding:6px 11px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#e0efe9;color:#05624d;border-color:#729e91}button.primary,nav button[aria-pressed=true]{background:#086f5c;color:white;border-color:#086f5c}button:disabled{opacity:.5;cursor:default}main{display:grid;grid-template-columns:minmax(235px,22%) minmax(0,1fr) minmax(285px,24%);gap:1px;background:#d7e2da}aside,section{background:white;padding:18px}aside>div,aside>p{margin-bottom:12px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:24px}h2{font-size:18px}h3{font-size:15px}hr{border:none;border-top:1px solid #d9e3dd;margin:17px 0}#map{width:100%;height:clamp(430px,67vh,890px);display:block;touch-action:manipulation}#canvas{background:#e5eee6;padding:12px;min-width:0}#canvas .line{justify-content:center}#image{width:100%;height:clamp(430px,67vh,890px);object-fit:contain}[hidden]{display:none!important}.metric{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-bottom:1px solid #eef2ef}.metric b{font-variant-numeric:tabular-nums}#info{padding:10px;background:#f0f5f0;font-size:14px;overflow-wrap:anywhere}#status{color:#086653;font-weight:bold}#ledger{font-size:14px;color:#475f58}textarea{width:100%;cursor:text;resize:vertical;font-size:14px}.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px;font-size:13px}.legend i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:2px}.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:710px}th,td{text-align:left;border-bottom:1px solid #dde8df;padding:9px 12px}th{background:#f2f6f2}tr.active{background:#e0f1ea}section{margin-top:12px}footer{padding:11px 2vw}#map [data-stop]{cursor:pointer}.links a{display:block;margin:7px 0}#log{font-size:13px;color:#526e61;min-height:42px}#branches{display:flex;gap:5px;flex-wrap:wrap}#answers{font-size:13px;padding:5px 0}#choice{max-width:100%}summary{cursor:pointer;font-weight:bold}li{padding:5px 0}
+@media(max-width:1060px){main{grid-template-columns:minmax(0,1fr) minmax(250px,31%)}#intro{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}#intro hr{display:none}#intro .links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}}
+@media(max-width:720px){main,#intro{display:flex;flex-direction:column}#canvas{order:-1}#controls{order:0}#intro{order:1}#map,#image{height:108vw}nav{flex-wrap:nowrap;overflow:auto}nav button{flex-shrink:0}header b{font-size:17px}header small{display:none}.legend{gap:7px}section{padding:12px}}
+</style>
+<header><span class="brand"></span><b id="city"></b><small>游戏地图试排　/　候选审阅</small><div class="space"></div><button id="export">导出审阅意见</button></header>
+<nav id="plans"></nav>
+<main>
+<aside id="intro"><div><h1 id="title"></h1><p id="goal"></p><p id="rule"></p><small id="risk"></small></div><hr>
+<div><h2>建筑与路网</h2><div id="metrics"></div></div><hr>
+<div class="links"><a id="white" target="_blank">打开可旋转白模与四图 ↗</a><a id="cards" target="_blank">查看逐栋制作单 ↗</a><a id="roster" target="_blank">拣选及淘汰清单 JSON ↗</a></div></aside>
+<div id="canvas">
+<div class="line"><button id="flat" aria-pressed="true">试走平面</button><button id="mass">白模</button><button id="reach">经过率</button><button id="traffic">道路等级</button></div>
+<svg id="map" viewBox="-4 -4 278 298" aria-label="可点选建筑与站点的游戏路网"></svg>
+<img id="image" hidden alt="白模分析输出">
+<div class="legend" id="legend"></div><div class="line"><small>270 × 290 格　·　3 米/格　·　每步 5 × 5 格</small></div></div>
+<aside id="controls">
+<h2>落点试走</h2><div class="line"><button id="roll" class="primary">掷骰前进</button><button id="step">走一步</button><button id="reset">重开</button></div>
+<div id="status" aria-live="polite"></div><div id="branches"></div><div id="ledger"></div><div id="log"></div>
+<details><summary>试走规则</summary><small>每步走一个路块，遇岔路选方向。经过名片点盖章，落在店铺花 3 币开店，再访收 4 币。补货得到 2 件货，住宅有货可交付，已有店铺时收益更高。寻宝奖 2 币。每套独立试走，可随时重开。</small></details>
+<hr><h3>点建筑查拣选依据</h3><select id="choice" aria-label="查找建筑"></select><div id="info"></div>
+<hr><h3>方案意见</h3><div class="line"><select id="vote" aria-label="方案决策"><option>待审</option><option>优先深化</option><option>保留局部</option><option>退回</option></select></div>
+<textarea id="note" rows="2" placeholder="保留什么，调整什么"></textarea><small>离开页面前请导出意见。游戏币和奖励仅供调试。</small></aside>
+</main>
+<section><h2>同一地图预算下的取舍</h2><div class="wrap"><table><thead><tr><th>方案</th><th>建筑</th><th>主路块</th><th>独立环</th><th>岔路口</th><th>触发点</th><th>住处到店均步</th><th>商店经过率</th></tr></thead><tbody id="table"></tbody></table></div><small>住处到店按最短路统计，未计掷骰溢出。商店经过率为站点最短路径中介中心性的平均值，各图以本图峰值归一。它是路网结构指标，不能当作真实客流。独立环用边数减节点数加一。</small></section>
+<section><h2>规则依据与设计取舍</h2>
+<ol>
+<li><a href="https://www.spacesyntax.online/term/angular-choice/">空间句法的路径选择度</a> 与 <a href="https://gdcvault.com/play/1025886/Level-Design-Workshop-Building-New">纽约开放城市关卡分享</a>。把十字换向点当作店铺选址机会。试排按等步数路径分摊经过量，暂未计入转角阻抗。</li>
+<li><a href="https://unhabitat.org/sites/default/files/2019/10/64._5_principles_of_neighbourhood_design.pdf">联合国人居署的街区原则</a>与<a href="https://www.paradoxinteractive.com/games/cities-skylines-ii/features/zones-signature-buildings">城市模拟游戏的商业区开发日志</a>。用跨区连线和混合配置减少日常折返，保留跨区目标。</li>
+<li><a href="https://www.paradoxinteractive.com/games/cities-skylines-ii/features/economy-production">经济与生产开发日志</a>。把功能关系改为可操作的补货、开店和交付。经营数值是本项目试验参数。</li>
+<li><a href="https://mitpress.mit.edu/9780262620017/the-image-of-the-city/">城市意象</a>与<a href="https://news.ubisoft.com/en-us/article/4PbRZavhgVEyaFpA4W4TBQ/discover-assassins-creed-unitys-fullscale-paris-map-with-ubisoft">巴黎场景制作回顾</a>。用路、节点与地标帮助辨向，先确定识别次序，再压缩街区。</li>
+<li><a href="https://www.4gamer.net/games/341/G034168/20170901120/">CEDEC 旷野关卡分享</a>与<a href="https://play.nintendo.com/news-tips/tips-tricks/mario-party-superstars-tips-5-boards/">棋盘路线设计案例</a>。让玩家在奖励绕行与快速返回之间选路，见到目标后仍能主动改变路线。</li>
+</ol><small>真实原型用 OSM ID 回查。站点、角色、建筑体量和街道走向属于试排。入口与捷径均为玩法假设。所有阈值、预算与奖励均由本项目提出，等待设计审核。</small></section>
+<footer id="credit"></footer>
+<script type="application/json" id="data">REVIEW_DATA</script><script>/*CLIENT*/</script></html>

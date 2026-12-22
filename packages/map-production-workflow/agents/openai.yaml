@@ -1,0 +1,4 @@
+interface:
+  display_name: "地图白模制作工作流"
+  short_description: "从平台现有地块工单组织建筑资料、设计白模并按原约束验收交付"
+  default_prompt: "请使用 $map-production-workflow 读取当前地块的规划和工单，完成逐栋白模与验收。"

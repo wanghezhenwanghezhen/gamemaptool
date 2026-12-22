@@ -23,7 +23,7 @@ description: 后处理。对 Three.js 已装配场景做一次全屏画风与光
 
 ## 资料
 
-- [references/review.md](https://github.com/wanghezhenwanghezhen/map-production-workflow/blob/8db8010711805d90f320b6a25339461c65aae0eb/references/review.md)
-- [references/order.md](https://github.com/wanghezhenwanghezhen/map-production-workflow/blob/8db8010711805d90f320b6a25339461c65aae0eb/references/order.md)
+- [references/review.md](../../packages/map-production-workflow/references/review.md)
+- [references/order.md](../../packages/map-production-workflow/references/order.md)
 - [调用及版本说明](../../README.md)
 - [工序清单](manifest.json)

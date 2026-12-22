@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏城市规划 · 空间复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173c37;background:#f0f3ee;font:14px/1.55 system-ui,"Microsoft Yahei",sans-serif}main{max-width:1550px;margin:auto;padding:0 3vw 32px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:.02em}h2{font-size:18px}h3{font-size:15px}small,.soft{color:#526b64;font-size:13px}header,nav,.legend,article>div,.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:18px 0 13px}header span{color:#08705b;font-weight:650;font-size:12px;letter-spacing:.16em}nav{padding:8px 0 14px}button,select,a{font:inherit;border-radius:5px;padding:6px 10px;color:#145446;background:white;border:1px solid #bfd2ca;cursor:pointer;text-decoration:none}button:hover,a:hover{background:#e5f3ec}button[aria-pressed=true]{color:white;background:#086754;border-color:#086754}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e69731;outline-offset:2px}nav>div{display:flex;flex-wrap:wrap;gap:4px}select{max-width:250px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article,section{background:#fff;border:1px solid #cbdad1;border-radius:9px;overflow:hidden}article>div{padding:10px 16px}article>div span:first-child{font-size:12px;color:#8f562c;letter-spacing:.04em;font-weight:bold}article+article>div span:first-child{color:#007561}.paper{position:relative;display:block;text-align:center;background:#e5eee6;padding:4px;overflow:auto;max-height:72vh;border-block:1px solid #d0ddd3}svg{height:clamp(390px,56vh,780px);max-width:100%;display:block;margin:auto;touch-action:pan-x pan-y}svg text{pointer-events:none;font-family:system-ui;paint-order:stroke;stroke:#fffdfa;stroke-width:3px;stroke-linejoin:round;font-size:10.5px;font-weight:650;fill:#173d37}svg [data-id]{cursor:pointer}svg [data-id]:hover{stroke:#102c26;stroke-width:1.6px}.info{min-height:70px;display:block;font-size:13px}.info strong{font-size:15px}.legend{justify-content:center;margin:10px 0 15px;gap:15px}.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}section{margin:14px 0;padding:18px 20px}table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;text-align:right}td,th{padding:9px 12px;white-space:nowrap;border-bottom:1px solid #e2ebe4}th{font-size:13px;color:#48665b}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:0}td:nth-child(3){font-weight:700;color:#006450}.scroll{overflow:auto}summary{font-weight:650;cursor:pointer;margin-bottom:6px}.note{padding:12px;background:#f6f5ed;border-left:3px solid #c69244;margin:10px 0 0}details{margin:10px 0}footer{font-size:12px;color:#587267;overflow-wrap:anywhere}footer a{border:none;background:none;padding:0;text-decoration:underline}#zoom{width:100px;accent-color:#086754}#tip{margin-bottom:8px}
+@media(max-width:820px){.pair{grid-template-columns:1fr}h1{font-size:20px}button,select{min-height:40px}.paper{max-height:74vh}article>div{padding:9px 10px}section{padding:14px}.legend{gap:7px}main{padding:0 10px 20px}svg{height:auto;width:100%}}
+</style>
+<main>
+<header><div><span>城市规划　/　同源对照</span><h1 id="title"></h1></div><div id="scale" class="soft"></div></header>
+<nav><div id="layers"></div><div><select id="focus" aria-label="按建筑对照"></select><button id="clear">全图</button></div></nav>
+<div class="head" id="tip"><span id="hint"></span><label>同步缩放 <input id="zoom" type="range" min="1" max="3" value="1" step=".25"></label></div>
+<div class="pair" id="maps"></div><div class="legend" id="legend"></div>
+<section><h2>同一尺度下的变化</h2><p class="soft" id="shared"></p><div class="scroll"><table id="metrics"></table></div></section>
+<section><h2>设计依据与待复核项</h2><div id="decisions"></div></section>
+<footer>数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap 贡献者</a> · ODbL　游戏道路示意，地块和入口不代表现实通行条件。<br><span id="hash"></span></footer>
+</main>
+<script>
+const data=/*PAYLOAD*/;
+const $=id=>document.getElementById(id),[a,b]=data.maps,panels=[],colors={名片:'#b4492b',商店:'#08745f',居住:'#8c9d79',服务:'#497698'};
+const palette={轴:'#ae482c',市:'#08715f',干:'#7f9e95',横:'#c3893a',环:'#3d5858',桥:'#8868a0',巷:'#b4c3b9',步:'#97ad7d'};
+const land={水面:'#83b8c9',园林:'#bad3a8',街坊:'#f6f4e9',商街:'#f3e5c7',广场:'#f4ead9',宫苑:'#eadbc4'};
+const labels=['总平面','道路层级','剧情路线','关卡落点','到店距离','拣选差异'];
+const hint=['点选任一色块，对照建筑、入口与入选理由。','点选路块，查看原道路参照及来源宽度。','数字为共同剧情次序，线段按路网最短步数计算。','点选标记，查看关联的建筑与沿路距离。','颜色表示沿路到最近商店的步数。','按 OSM ID 区分共同保留、仅原案与仅新案。'];
+const sets=data.maps.map(m=>new Set(m.plots.map(p=>p.id)));
+let mode=0,pick='',detail=null;
+function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+$('title').textContent=b.title+'　·　规划复核';
+$('scale').textContent=b.grid.join(' × ')+' 格　/　'+b.meters+' 米每格　/　'+b.step+' × '+b.step+' 格每步';
+$('hash').textContent='原始 OSM SHA-256　'+data.source;
+const pool=new Map([...b.plots,...a.plots].map(p=>[p.id,p]));
+$('shared').textContent='共有 '+(a.plots.length+b.plots.length-pool.size)+' 处相同 OSM 对象。'+(data.sameStory?'剧情顺序相同。':'两案剧情不同，里程不可直接比较。')+' 距离从建筑入口沿路计算，1 步为 '+b.step*b.meters+' 米游戏距离。';
+for(const [id,title] of [['','选择建筑查看两案'],...[...pool].map(([id,p])=>[id,p.kind+' · '+p.name])])add($('focus'),'option',title).value=id;
+function choose(id){pick=id;detail=null;$('focus').value=id;draw()}
+$('focus').onchange=e=>choose(e.target.value);
+function zoom(){for(const {svg} of panels){let z=+$('zoom').value;svg.style.height=z===1?'':(z*58)+'vh';svg.style.maxWidth=z===1?'':'none';svg.style.width=z===1?'':(z*100)+'%'}}
+$('zoom').oninput=zoom;$('clear').onclick=()=>{$('zoom').value=1;zoom();choose('')};
+labels.forEach((t,i)=>add($('layers'),'button',t).onclick=()=>{mode=i;choose('')});
+const xy=k=>k.split(',').map(v=>+v*10+5);
+const hue=d=>d===null?'#b3beb8':d<4?'#27836b':d<7?'#dbb654':d<10?'#d3884a':'#a64932';
+data.maps.forEach((m,i)=>{
+ const ar=add($('maps'),'article',''),head=add(ar,'div',''),name=add(head,'div','');
+ add(name,'span',i?'B　城市设计单生成':'A　原规划基线');
+ add(name,'h2',m.stats.pins+' 处指定 · '+(m.stats.objects-m.stats.pins)+' 处补位');
+ if(m.view){const link=add(head,'a','旋转白模与四图 ↗');link.href=m.view;link.target='_blank';link.rel='noopener'}
+ const paper=add(ar,'div','');paper.className='paper';
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');paper.append(svg);
+ svg.setAttribute('viewBox','0 0 '+m.grid.map(v=>v*2).join(' '));
+ const box=add(ar,'div','');box.className='info';
+ panels.push({m,svg,box,paper});
+ svg.onclick=e=>{let t=e.target.dataset;if(t.id)choose(t.id);else if(t.road){detail=t.road;pick='';$('focus').value='';draw()}};
+});
+function render({m,svg,box},i){
+ svg.replaceChildren();box.replaceChildren();
+ function obj(tag,attrs,content){const node=document.createElementNS(svg.namespaceURI,tag);for(let k in attrs)node.setAttribute(k,attrs[k]);if(content)node.textContent=content;svg.append(node);return node}
+ function rect(r,fill,attrs={}){let [x,y,w,h]=r.map(v=>2*v);obj('rect',{x,y,width:w,height:h,fill,...attrs})}
+ const text=(x,y,label)=>obj('text',{x,y,'text-anchor':'middle'},label);
+ const sel=m.plots.find(p=>p.id===pick);
+ for(let [r,k] of m.ground)rect(r,land[k]||land.街坊);
+ for(let r of m.nodes){
+   const [x,y]=xy(r.id);
+   obj('rect',{x:x-4.95,y:y-4.95,width:9.9,height:9.9,fill:mode===4?hue(r.shop):mode===1?palette[r.kind]||'#647e77':mode===0?({轴:'#d49775',横:'#d9b77c',市:'#7bb1a2',环:'#6d837e'}[r.kind]||'#b7c5bd'):'#aabbb4','data-road':r.id,stroke:detail===r.id?'#221c12':'none'});
+ }
+ for(const p of m.plots){
+   let [x,y,w,h]=p.rect.map(v=>v*2);
+   let c=mode===5?(sets[1-i].has(p.id)?'#8daca2':i?'#00695c':'#bb623d'):colors[p.kind];
+   obj('rect',{x:x+1,y:y+1,width:w-2,height:h-2,fill:c,opacity:p===sel?1:(mode===1||mode===4) ? .23 : mode===2 ? .35 : .96,stroke:p===sel?'#142a28':'#fff','stroke-width':p===sel?2.5:.8,rx:1.4,'data-id':p.id});
+   const [u,v]=xy(p.gate);
+   if(!mode||p===sel)obj('circle',{cx:u,cy:v,r:p===sel?4:1.6,fill:p===sel?'#ffcd49':c,'data-id':p.id});
+ }
+ if(mode===2){
+  for(const leg of m.legs)obj('polyline',{points:leg.map(xy).join(' '),stroke:'#903f21','stroke-width':3,fill:'none'});
+  m.story.forEach((p,n)=>{const [x,y]=xy(p.node);obj('circle',{cx:x,cy:y,r:8,fill:'#a34426',stroke:'#fff','data-id':p.id});text(x,y+3.5,''+(n+1))})
+ }
+ if(mode===3)for(const e of m.events){
+  const [x,y]=xy(e.station),[u,v]=xy(e.gate);
+  obj('line',{x1:x,y1:y,x2:u,y2:v,stroke:'#476353','stroke-dasharray':'2 1'});
+  obj('circle',{cx:x,cy:y,r:5.5,fill:colors[e.role],stroke:'#fff','stroke-width':1.3,'data-id':e.target})
+ }
+ const placed=[];
+ for(const p of [sel,...m.plots].filter(Boolean)){
+  if(p!==sel&&(![0,2].includes(mode)||(!m.story.some(s=>s.id===p.id)&&!(mode===0&&p.priority==='商圈锚点'))))continue;
+  const [x,y,w,h]=p.rect.map(v=>v*2),u=Math.min(m.grid[0]*2-30,Math.max(32,x+w/2)),v=y+h/2+3;
+  if(!placed.some(([a,b])=>Math.abs(a-u)<55&&Math.abs(b-v)<13)){text(u,v,p.name.slice(0,13));placed.push([u,v])}
+ }
+ const road=m.nodes.find(n=>n.id===detail),ev=m.events.find(e=>e.target===pick);
+ add(box,'strong',pick?(sel?sel.name+' · '+sel.kind:'该案未选入 '+pool.get(pick).name):detail?(road?road.name:'此格无道路'):m.stats.steps+' 步剧情路线　·　'+m.stats.roads+' 路块　·　'+m.stats.loops+' 独立环');
+ add(box,'div',sel?sel.priority+' / '+sel.model+' / 入口 '+sel.gate+' / '+sel.id+'　'+(mode===3&&ev?ev.kind+'距入口 '+ev.distance+' 步':sel.why):road?road.ref+' · 原宽 '+road.width+' 米 · '+(road.sampled==='design-link'?'设计连接':'道路参照')+' · 距店 '+(road.shop??'未知')+' 步':pick||detail?'可在另一侧核对位置。':mode===2?'分段步数　'+m.legs.map(p=>p.length-1).join(' → '):['地标','商店','居住','服务'].map((k,i)=>k+' '+m.counts[i]).join('　'));
+}
+function draw(){
+ [...$('layers').children].forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
+ $('hint').textContent=hint[mode];$('legend').replaceChildren();
+ const keys=mode===1?palette:mode===4?{'0–3 步':hue(1),'4–6 步':hue(4),'7–9 步':hue(8),'10 步以上':hue(10)}:mode===5?{'共同保留':'#8daca2','仅原案':'#bb623d','仅新案':'#00695c'}:{...colors,水面:land.水面,园林:land.园林};
+ for(const k in keys){let e=add($('legend'),'span','');add(e,'i','').style.background=keys[k];e.append(k)}
+ panels.forEach(render)
+}
+function row(t,values,h=false){let r=add(t,'tr','');for(let v of values)add(r,h?'th':'td',v??'—')}
+row($('metrics'),['比较项','A 原案','B 新案','变化'],true);
+for(const [k,v] of Object.entries({objects:'建筑与场所',pins:'指定对象',roads:'路块',loops:'独立环',junctions:'岔路口',cuts:'单点断开风险',steps:'剧情总步数',homeShop:'住宅到店均值',landmarkShop:'地标到店均值',maxGap:'距入口最远步数',events:'两类关卡合计'})){
+ const x=a.stats[k],y=b.stats[k],d=+(y-x).toFixed(2);row($('metrics'),[v,x,y,x===null||y===null||!data.sameStory&&k==='steps'?'—':d>0?'+'+d:d])
+}
+for(const m of data.maps)if(m.decision){
+ const info=m.decision;
+ add($('decisions'),'p',info.brief.reason+'　'+info.brief.author);
+ add($('decisions'),'p','已筛选 '+info.landscapeCount+' 个地面参照。水面按路块中心采样，设计路段按原道路邻近位置匹配，需复核岸线和过街关系。').className='soft';
+ const t=add($('decisions'),'details','');add(t,'summary','查看路网密度试算与入口补位');
+ for(const e of info.trials)add(t,'div',e.skip||('间距 '+e.spacing+'　'+e.tiles+' 路块　覆盖 '+Math.round(e.coverage*100)+'%　综合分 '+e.score+(e.selected?'　✓ 已采用':'')));
+ if(info.repairs.length)add(t,'p','补位 '+info.repairs.length+' 处，最远入口距离从 '+info.repairs[0].before+' 步变为 '+info.repairs.at(-1).after+' 步。');
+ add($('decisions'),'p',info.warnings.join('　')||'未触发预算和入口距离警告。').className='note';
+}
+draw();
+</script></html>

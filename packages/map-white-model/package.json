@@ -1,0 +1,41 @@
+{
+  "name": "map-white-model",
+  "version": "1.4.0-rc.2",
+  "description": "White-model generation, four spatial analyses and versioned building sheets",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "map-white-model": "bin/map-white-model.js",
+    "map-white-model-mcp": "bin/mcp.js",
+    "map-white-order": "bin/work-order-model.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wanghezhenwanghezhen/gamemaptool.git",
+    "directory": "packages/map-white-model"
+  },
+  "license": "Apache-2.0",
+  "files": [
+    "bin",
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
+    "licenses",
+    "CODEX.md",
+    "scripts/gray-master.py",
+    "scripts/geometry-presets.json",
+    "scripts/gray-style.py"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "prepack": "node src/check-package.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  },
+  "homepage": "https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.4.0/packages/map-white-model"
+}

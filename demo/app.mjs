@@ -3,7 +3,7 @@ import {OrbitControls} from '/three/examples/jsm/controls/OrbitControls.js';
 import {GLTFLoader} from '/three/examples/jsm/loaders/GLTFLoader.js';
 import {createPost} from '/studio/post.js';
 import {skillURL,resolveSkill,styles,parameters,stages,address} from '/src/router.mjs';
-import {openScene,indexParts} from '/src/scene.mjs';
+import {openScene,indexParts,partAddress} from '/src/scene.mjs';
 const el=id=>document.getElementById(id);
 const meta=await (await fetch('/meta')).json();
 const host=el('viewport'), scene=new T.Scene();
@@ -95,16 +95,37 @@ function fixture(){
   for(const z of [-1.2,0,1.2])box('side'+z,[.1,1.55,.88],[3.05,1.85,z],'#55766c');
   mount(group,parts,'sample-shop-v1','门廊样件');
 }
-async function load(bytes,label,previewMass=false){
+// The bundled sample is reviewed as one exact source, roster and model.
+// Uploads never receive this grant, even if their file is byte-identical.
+const samplePins=Object.freeze({
+  input:'112854820f5b43930405cb098dfe3707276502240903d5bfc85bc45c34d851a2',
+  roster:'6c86251bb82b5fe3961fa5123c4b7bebb38a8997710bbed42039f8e164d7a1e8',
+  model:'3f1b0b10abe58be24de3208908adbcaf9b858557f15576d8de7dcca1076e966c'
+});
+function sampleMassKeys(receipt,hash){
+  if(!receipt)return new Set();
+  const evidence=receipt.result?.evidence;
+  if(!el('yes').checked||approval!==samplePins.roster||meta.inputId!==samplePins.input||
+     receipt.job?.stage!=='white'||receipt.job.inputId!==meta.inputId||
+     evidence?.inputId!==meta.inputId||evidence.revision!==meta.revision||
+     evidence.intake!==approval||evidence.model!==hash||hash!==samplePins.model)
+    throw Error('样例版本或名单确认不匹配，已保留原场景');
+  return new Set(['way/101','way/102'].map(id=>partAddress({
+    parcelId:id,instanceId:['demo',id,id].map(encodeURIComponent).join('/'),
+    assetId:id,partId:id+'/m1',surfaceId:'shell'
+  })));
+}
+async function load(bytes,label,receipt=null){
   const view=new DataView(bytes);
   if(bytes.byteLength>48*1024*1024||view.getUint32(0,true)!==0x46546c67)throw Error('限 48 MB 内嵌式 GLB');
   const json=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,view.getUint32(12,true))));
   if([...(json.buffers??[]),...(json.images??[])].some(x=>x.uri))throw Error('请打包外部资源');
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+  const massKeys=sampleMassKeys(receipt,hash);
   const manager=new T.LoadingManager();
   manager.setURLModifier(url=>{if(!url.startsWith('blob:'))throw Error('外部资源未授权');return url;});
   const gltf=await new GLTFLoader(manager).parseAsync(bytes,'');
-  try{mount(gltf.scene,indexParts(gltf,{previewMass}).parts,hash,label);}catch(e){release(gltf.scene);throw e;}
+  try{mount(gltf.scene,indexParts(gltf,{massKeys}).parts,hash,label);}catch(e){release(gltf.scene);throw e;}
 }
 const labels=['地图导入','白模分析','几何编辑','着色','后处理'];
 const names={width:'宽度倍率',height:'高度倍率',depth:'进深倍率',roughness:'粗糙度',metalness:'金属度',exposure:'曝光 EV',contrast:'对比度',saturation:'饱和度',styleMix:'画风强度',dof:'景深',focusDistance:'焦点',scattering:'散射'};
@@ -158,7 +179,11 @@ async function run(link){
       result=await response.json();if(!response.ok)throw Error(result.error);
       if(result.job.stage==='intake'){
         approval=result.result.evidence.intake;el('yes').disabled=false;el('yes').checked=false;
-      }else await load(await (await fetch('/sample.glb')).arrayBuffer(),'街区白模',true);
+      }else{
+        const model=await fetch('/sample.glb',{cache:'no-store'});
+        if(!model.ok)throw Error('本机样例白模暂不可用');
+        await load(await model.arrayBuffer(),'街区白模',result);
+      }
     }else{
       result=await session.dispatch({...req,inputId:session.inputId,params,...(stage==='post'?{}:{target:el('part').value})});
     }

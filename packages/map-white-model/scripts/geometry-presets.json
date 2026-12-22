@@ -1,0 +1,141 @@
+{
+  "schema": "architectural-geometry-presets/2",
+  "versions": [
+    1,
+    2
+  ],
+  "defaultVersion": 2,
+  "units": "Local Blender Z up. Dimensions and viewDistance in scene units. Legacy bevelFraction multiplies the smallest positive local extent. V2 uses a bounded width relative to physical dimensions in scene units. Profile dimensions are ratios at strength 2.",
+  "strength": {
+    "default": 2,
+    "min": 2,
+    "max": 4
+  },
+  "profiles": {
+    "lowpoly-cut": {
+      "label": "低多边形切面",
+      "dissolveAngle": 4,
+      "bevelFraction": 0.018,
+      "segments": 1,
+      "flat": true,
+      "weighted": false,
+      "setback": 0.066,
+      "floorPitch": 0.66,
+      "eave": 0.054,
+      "openingWidth": 0.6,
+      "openingHeight": 0.55,
+      "relief": 0.07,
+      "roofRise": 0.16,
+      "roofCurve": 1,
+      "bayPitch": 0.47,
+      "cornerSteps": 1,
+      "roofSteps": 1
+    },
+    "soft-miniature": {
+      "label": "圆润模型",
+      "dissolveAngle": 0,
+      "bevelFraction": 0.055,
+      "segments": 3,
+      "flat": false,
+      "weighted": true,
+      "setback": 0.037,
+      "floorPitch": 0.6,
+      "eave": 0.09,
+      "openingWidth": 0.69,
+      "openingHeight": 0.73,
+      "relief": 0.085,
+      "roofRise": 0.18,
+      "roofCurve": 2.8,
+      "bayPitch": 0.52,
+      "cornerSteps": 6,
+      "roofSteps": 6
+    },
+    "architectural-edge": {
+      "label": "建筑硬边",
+      "dissolveAngle": 0,
+      "bevelFraction": 0.008,
+      "segments": 2,
+      "flat": false,
+      "weighted": true,
+      "setback": 0.022,
+      "floorPitch": 0.44,
+      "eave": 0.027,
+      "openingWidth": 0.73,
+      "openingHeight": 0.67,
+      "relief": 0.044,
+      "roofRise": 0.049,
+      "roofCurve": 1.4,
+      "bayPitch": 0.3,
+      "cornerSteps": 2,
+      "roofSteps": 2
+    }
+  },
+  "automatic": "auto selects per object using role, dimensions and target component. With no profile selection the command still requires an explicit style recipe and exact targets.",
+  "parameterRanges": {
+    "setback": [
+      0,
+      0.085
+    ],
+    "floorPitch": [
+      0.32,
+      1
+    ],
+    "eave": [
+      0.02,
+      0.11
+    ],
+    "openingWidth": [
+      0.45,
+      0.8
+    ],
+    "openingHeight": [
+      0.45,
+      0.8
+    ],
+    "relief": [
+      0.02,
+      0.1
+    ],
+    "roofRise": [
+      0.035,
+      0.2
+    ],
+    "roofCurve": [
+      1,
+      3.5
+    ],
+    "bayPitch": [
+      0.22,
+      0.75
+    ],
+    "cornerSteps": [
+      1,
+      8
+    ],
+    "roofSteps": [
+      1,
+      8
+    ]
+  },
+  "detail": {
+    "near": {
+      "minScreenHeight": 220,
+      "maxTriangles": 5800
+    },
+    "mid": {
+      "minScreenHeight": 75,
+      "maxTriangles": 1900
+    },
+    "far": {
+      "minScreenHeight": 0,
+      "maxTriangles": 620
+    }
+  },
+  "references": [
+    "https://docs.blender.org/manual/en/2.93/modeling/modifiers/generate/bevel.html",
+    "https://docs.blender.org/manual/id/4.0/modeling/modifiers/generate/decimate.html",
+    "https://docs.blender.org/UATEST/manual/en/4.5/modeling/modifiers/normals/weighted_normal.html",
+    "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+    "https://threejs.org/docs/pages/BufferGeometry.html"
+  ]
+}

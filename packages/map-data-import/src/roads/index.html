@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:">
+<title>地图数据导入 · 道路分级与检查</title>
+<style>/*CSS*/</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 32 32" width="30" height="30"><path fill="#317e56" d="M1 7L11 2L21 7L31 2V25L21 30L11 25L1 30Z"/><path stroke="#fff" opacity=".72" d="M11 2V25M21 7V30M1 10H31M1 16H31M1 22H31"/></svg>地图数据导入 <small>离线版</small></div>
+<nav><button class="on" id="studio">路网检查</button><button id="report">数据核查</button></nav><div class="space"></div>
+<button class="link" id="demo">载入初始地图</button><button id="help">使用说明</button></header>
+<div class="second"><strong id="title">地图</strong><span id="status">读取中</span>
+<nav id="steps" aria-label="地图操作">
+<button id="importStep" title="导入 PBF、地图数据源或 v7 JSON"><i aria-hidden="true">0</i>导入数据</button>
+<button id="flat" aria-pressed="false"><i aria-hidden="true">1</i>网格平面</button>
+<button id="iso" class="on" aria-pressed="true"><i aria-hidden="true">2</i>白模检查</button>
+</nav>
+<input id="file" type="file" accept=".pbf,.json" hidden><div class="space"></div>
+<button id="sendRoads" title="导出当前道路显示文件，白模端添加 --road-view">交给白模</button><button class="primary" title="下载含源数据、视角与图层设置的扩展 v7" id="save">保存设定</button><button title="下载当前布局的纯 v7，等比路面按半格栅格化" id="pure">导出 JSON</button></div>
+<main>
+<aside id="left">
+<section id="roadPanel"><h3>路网版本</h3>
+<div class="versions"><button id="entire">完整路网</button><button id="major">仅主路</button></div>
+<label class="row">道路分级<select id="mode"><option value="all">全部道路与步道</option><option value="car">全部车行道路</option><option value="tertiary">支路及以上</option><option value="main">次干路及以上</option><option value="primary">主干路及以上</option><option value="express">仅快速路</option></select></label>
+<p id="roadNote"></p>
+<div class="row"><span>道路换算</span><b id="roadSize"></b></div><label id="snapRow"><input type="checkbox" id="snap">按 0.5 格取整预览</label>
+<p id="tileInfo"></p></section>
+<section><div class="row"><h2>网格转换</h2><button id="reset" class="mini">恢复初始</button></div>
+<div class="row"><b>比例尺</b><label><input type="number" value="10" min="10" max="200" step="1" id="meters" aria-label="米每格"> 米 / 格</label></div>
+<input aria-label="比例尺" type="range" id="scale" min="10" max="200" step="1" value="10"><div class="ends"><span>10 米/格</span><span>200 米/格</span></div>
+<p id="scaleNote">调节时固定镜头。点「全图」重新适配。</p>
+</section>
+<section class="density">
+<div class="row"><h3>建筑过滤</h3><button id="noFilter" class="mini">保留全部</button></div>
+<label class="row" for="minArea">最小占地<output id="areaV"></output></label>
+<input type="range" min="0" max="4" step="0.01" id="minArea" value="0.25" aria-label="最小占地平方格">
+<div class="ends"><span>0</span><span id="areaMax">4 平方格</span></div>
+<div id="remain" aria-live="polite"></div><p id="cutoff"></p>
+</section>
+
+<section><h3>建筑高度</h3>
+<label class="row">层高推算<input type="range" id="floor" min="2" max="6" step=".1" value="3"><output id="floorV">3 m</output></label>
+<label class="row">缺高占位<input type="range" id="fallback" min="1" max="60" value="6"><output id="fallbackV">6 m</output></label>
+<p id="rule">优先采用 OSM 高度，其次按楼层推算。压路建筑保留原位。</p></section>
+<section><h3>检查视角</h3>
+<div class="row">方位<div class="group"><button id="ccw" title="左转 90°">↶</button><output id="angle">45°</output><button id="cw" title="右转 90°">↷</button></div></div>
+<label class="row">俯角<input type="range" id="pitch" min="15" max="80" value="35"><output id="pitchV">35°</output></label>
+<div class="row"><label><input id="grid" type="checkbox" checked>网格线</label><label><input id="mark" type="checkbox">标出压路建筑</label></div>
+<p>放大后可见路块边界和单格网线。</p>
+</section>
+</aside>
+<div id="view">
+<canvas id="ground"></canvas><canvas id="solid"></canvas><canvas id="overlay" tabindex="0" aria-label="地图画布，白模下右键拖动旋转，方向键平移，加减键缩放"></canvas>
+<div class="tools"><button id="fit" title="让当前地图重新适配画布">全图</button><button id="minus" aria-label="缩小">−</button><output id="zoom">100%</output><button id="plus" aria-label="放大">+</button>
+<label><input id="models" type="checkbox" checked>白模</label><label><input id="roads" type="checkbox" checked>道路</label><label><input id="names" type="checkbox" checked>名称</label><button id="full">全屏查看</button></div>
+<svg id="axes" viewBox="0 -12 76 70"><g stroke-width="2"><line x1="38" y1="23" stroke="#c4543a"/><line x1="38" y1="23" stroke="#317ba6"/></g><text fill="#b64732">X</text><text fill="#276f99">Y</text></svg>
+<div id="empty" hidden>没有达到门槛的建筑，调低最小占地可恢复</div><div id="review" hidden><span id="reviewCount"></span><button id="backOver">上一处</button><button id="nextOver">下一处</button><button id="restore">退出并复原</button></div>
+<div class="bottom"><span class="tip">左键平移 · 右键旋转 · 滚轮缩放</span><div class="space"></div><div id="bar"></div></div>
+<div id="busy" role="status">正在读取地图…</div>
+</div>
+<aside id="right">
+<section id="gradeLegend"><div class="row"><h3>道路分级</h3><label id="colorBox"><input type="checkbox" id="colorRoad" checked>分级着色</label></div>
+<div id="gradeRows"></div><p id="gradeNote"></p><p id="roadOrigin"></p></section>
+<section><h3>整图概况</h3><div id="summary"></div></section>
+<section><h3 id="total">建筑体块</h3><div id="stats"></div>
+<label id="landOption"><input type="checkbox" id="land"><i></i>地标重点色与名称</label><div id="landPanel" hidden><p>紫色为地标，重叠名称可在下方定位。</p><div id="landList"></div></div><button id="over" class="wide">查看压路建筑</button></section>
+<section id="inspect"><h3>建筑检查</h3>
+<input type="search" id="search" placeholder="查名称或 OSM 编号" aria-label="搜索建筑"><div id="results"></div>
+<div id="details"></div></section>
+</aside>
+</main>
+<footer><span id="footerTitle">白模检查</span><span id="credit" title="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</span><div class="space"></div><span id="foot"></span></footer>
+<dialog><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="dialogTitle"></h2><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>const embedded='/*DATA*/';</script>
+<script>/*JS*/</script></body></html>

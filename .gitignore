@@ -5,3 +5,8 @@ runs/
 *.log
 .env*
 .DS_Store
+
+__pycache__/
+*.pyc
+prompt-check-*/
+.map-tools/

@@ -23,7 +23,7 @@ description: 几何编辑。对一个明确授权的刚性部件做局部三轴�
 
 ## 资料
 
-- [references/massing.md](https://github.com/wanghezhenwanghezhen/map-production-workflow/blob/8db8010711805d90f320b6a25339461c65aae0eb/references/massing.md)
-- [references/sheets.md](https://github.com/wanghezhenwanghezhen/map-production-workflow/blob/8db8010711805d90f320b6a25339461c65aae0eb/references/sheets.md)
+- [references/massing.md](../../packages/map-production-workflow/references/massing.md)
+- [references/sheets.md](../../packages/map-production-workflow/references/sheets.md)
 - [调用及版本说明](../../README.md)
 - [工序清单](manifest.json)

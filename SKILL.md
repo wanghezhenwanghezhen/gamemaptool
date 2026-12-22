@@ -14,3 +14,5 @@ description: 分阶段导入地图、生成白模并分析、编辑 Three.js 刚
 5. [后处理](skills/post/SKILL.md)使用场景、相机和已校验的渲染通道。
 
 模型只提供候选参数。对照[平台接入说明](README.md)核实宿主是否具备执行条件。只有收到实际运行回执才可声称已执行。保留原件和可复验记录。成图接受及发布由项目另行决定。
+
+城市规划请读[本仓配对工具](docs/city-tools.md)。[Prompt Lite](packages/prompt-lite) 使用同一个宿主与分发器。

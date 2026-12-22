@@ -1,0 +1,4 @@
+prompt-check-*/
+node_modules/
+.env*
+*.log

@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.png binary
 *.glb binary
+
+packages/map-data-import/** -text
+packages/map-white-model/** -text

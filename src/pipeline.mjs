@@ -5,10 +5,10 @@ import {verify,root,runtime,revision,sha,lock} from '../tools/sync.mjs';
 import {execute} from './router.mjs';
 export {openCity} from './city.mjs';
 const load=rel=>import(pathToFileURL(join(runtime,rel)));
-export const example=join(runtime,'white/examples/source.json');
+export const example=join(runtime,'map-white-model/examples/source.json');
 export async function sourceFromMap({format,input,calibration,mapId,floorHeight,out}){
   await verify();
-  const {sourceImport}=await load('intake/src/source-import.js');
+  const {sourceImport}=await load('map-data-import/src/source-import.js');
   return sourceImport({format,input,calibration,mapId,floorHeight,out});
 }
 // Source and output paths belong to a trusted host. Never take a path from a prompt.
@@ -19,14 +19,14 @@ export async function openMap({source=example,output=join(root,'runs'),...extra}
   if(snapshot.layout?.game?.policy==='city'||snapshot.layout?.game?.cityDesign!==undefined||snapshot.schema!=='map-edit-assist.source/1')
     throw Error('Unsupported source. City planning requires its matching paired pipeline. Keep the original intake and review records.');
   await verify();
-  const {sourceIntake}=await load('intake/src/production-cards.js');
-  const {sourceAnalysis}=await load('white/src/source-analysis.js');
-  const rules=await readFile(join(runtime,'workflow/references/order.md'),'utf8');
+  const {sourceIntake}=await load('map-data-import/src/production-cards.js');
+  const {sourceAnalysis}=await load('map-white-model/src/source-analysis.js');
+  const rules=await readFile(join(runtime,'map-production-workflow/references/order.md'),'utf8');
   await mkdir(output,{recursive:true});
   const folder=await mkdtemp(join(output,'map-'));
   const input=join(folder,'source.json'),intake=join(folder,'intake.json'),dest=join(folder,'white');
   await writeFile(input,bytes,{flag:'wx'});
-  const evidence={inputId,revision,workflow:lock.workflow.commit,order:sha(rules)};
+  const evidence={inputId,revision,workflow:sha(JSON.stringify(lock.modules.workflow.files)),order:sha(rules)};
   let status='new',receipt,working=false;
   const run={
     async intake(){

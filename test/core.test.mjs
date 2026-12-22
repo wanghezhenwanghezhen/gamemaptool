@@ -12,7 +12,7 @@ import {openMap} from '../src/pipeline.mjs';
 import {runtime,root} from '../tools/sync.mjs';
 const inputId='input';
 const host={inputId,allowed:{shading:['wall','glass'],geometry:['wall']},protected:['glass']};
-const read=(k,p)=>readFile(join(k==='hub'?root:join(runtime,'workflow'),p),'utf8');
+const read=(k,p)=>readFile(join(k==='hub'?root:join(runtime,'map-production-workflow'),p),'utf8');
 const base={stage:'shading',params:{color:'#123456'},target:'wall',inputId};
 test('five contexts and fixed aliases',async()=>{
   for(const stage of stages){

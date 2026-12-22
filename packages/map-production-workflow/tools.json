@@ -1,0 +1,17 @@
+{
+  "schema": "gamemaptool.work-order/1",
+  "tools": [
+    {
+      "package": "map-data-import",
+      "version": "1.4.0-rc.2",
+      "file": "work-order.mjs",
+      "sha256": "2772128b3828ddfa9952d9ec5f14c405ddad1f11314bafb9f8970bbb25302d37"
+    },
+    {
+      "package": "map-white-model",
+      "version": "1.4.0-rc.2",
+      "file": "work-order-model.mjs",
+      "sha256": "d91b415666b353d9a3b1aa0eeed7f82e263190e7898b4aaaf1c4ae5cde46ea13"
+    }
+  ]
+}
