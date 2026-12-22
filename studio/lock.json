@@ -1,0 +1,13 @@
+{
+  "origin": "wanghezhenwanghezhen/three-env-art-studio",
+  "base": "4a252409c9182ab50b9eb619a5da6bc6548e9ce6",
+  "files": {
+    "post.js": "0303948461a030704ad9437f70177f1cec94cba362067b543b8a584a76fe9107",
+    "solar-film.js": "816a948017503a49c04a510dfec38c665fbf24d66192474d08aa7a47182bbb70",
+    "map-art-kernel.js": "a48439831d7c4ac734ecfbd392736f87d561f1f1e6ee1cc9cd9910f9162ece47",
+    "subject-depth.js": "6383367b5ead4e09873ea384bc87817ffeb7cd52160263f9045f3870aa7af15f",
+    "style-channels.js": "87d4edf73209dd96e43d4fce6c7957f52a00018e4c8d0f75b43dcd1bba8eb069",
+    "style-paint.js": "a9ba78fd3dc2c0d9242cbb1bf9a4647e0940a7d29b3906e28a851be7d32f59e6",
+    "art-directions.js": "536d963a4f92dfcded349bdd2bd566dace09a68d4045b081a975480acd53de4d"
+  }
+}

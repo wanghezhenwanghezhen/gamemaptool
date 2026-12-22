@@ -36,7 +36,7 @@ export function indexParts(gltf,{previewMass=false,massKeys=new Set()}={}){
     const legacy=previewMass&&role==='building'&&ex.memberId&&!part&&!surface&&!instance&&!asset&&!ex.instanceId&&!ex.assetId;
     const shell=surface==='shell'&&(role!=='building'||!massKeys.has(key));
     const glass=[ex.materialIntent,o.userData.materialIntent].some(x=>typeof x==='string'&&/glass|glazing|玻璃/i.test(x));
-    parts.set(key,{mesh:o,role,protected:!!(o.isSkinnedMesh||o.isInstancedMesh||o.morphTargetInfluences||
+    parts.set(key,{mesh:o,role,geometryLocked:!!(ex.geometryLocked||o.userData.geometryLocked),protected:!!(o.isSkinnedMesh||o.isInstancedMesh||o.morphTargetInfluences||
       ex.protected||locked||conflict||(!legacy&&!complete)||shell||glass||o.material?.alphaTest>0||o.material?.userData?.protected||Array.isArray(o.material)||!o.material?.isMeshStandardMaterial||
       o.material.transparent||o.material.transmission>0||!['building','wall','facade','main-wall'].includes(role))});
   });
@@ -52,6 +52,7 @@ export function openScene({parts,inputId,allowed,protectedIds=[],post,render,ver
     const part=parts.get(job.target);
     if(!part||part.protected)throw Error('Missing or protected part');
     const geometry=job.stage==='geometry';
+    if(geometry&&part.geometryLocked)throw Error('Geometry locked');
     const key=geometry?'geometry':'material';
     const token=key+':'+job.target,mesh=part.mesh;
     const prev=active.get(token);

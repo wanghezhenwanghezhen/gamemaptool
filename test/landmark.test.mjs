@@ -88,3 +88,18 @@ test('new detail carries parent ownership and is detached by reset',()=>{
  assert.throws(()=>editor.attach(key,node.clone()));
  editor.reset();assert.equal(node.parent,null);
 });
+
+test('mixed plots keep protected ground and restore only selected buildings',()=>{
+ const map=new T.Group(),plot=demo(),tower=demo(),ground=plot.children[0].clone();
+ const shell=plot.children[0];shell.userData.role='building';
+ ground.userData={parcelId:'lot',memberId:'base',role:'ground',protected:true};
+ plot.userData.parcelId='lot';plot.add(ground);map.add(plot);
+ const spec={parcelId:'lot',rect:[0,0,2,2],metersPerUnit:2,revision:'r',modelRevision:'r'};
+ for(const replaceMembers of [undefined,[],['base'],['m','bad'],['m','m']]){
+   assert.throws(()=>placeOnMap(map,tower,{...spec,replaceMembers}));
+   assert.ok(ground.visible&&shell.visible&&plot.visible&&!map.parent);
+ }
+ const receipt=placeOnMap(map,tower,{...spec,replaceMembers:['m']});
+ assert.ok(plot.visible&&ground.visible&&!shell.visible);
+ receipt.undo();assert.ok(ground.visible&&plot.visible&&shell.visible&&!tower.parent);
+});

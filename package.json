@@ -1,7 +1,7 @@
 {
   "name": "gamemaptool",
-  "version": "0.2.0",
-  "description": "Five reproducible building map skills with one host router",
+  "version": "0.3.0",
+  "description": "Building and map workbench with five reusable production skills",
   "license": "Apache-2.0",
   "type": "module",
   "private": true,
@@ -9,7 +9,8 @@
   "scripts": {
     "sync": "node tools/sync.mjs",
     "test": "node --test test/*.test.mjs",
-    "start": "node tools/serve.mjs",
+    "start": "node tools/workbench.mjs",
+    "lab": "node tools/serve.mjs",
     "demo": "node tools/demo.mjs"
   },
   "dependencies": {"three": "0.160.1", "@resvg/resvg-js": "2.6.2"}

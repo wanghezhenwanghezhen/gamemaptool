@@ -165,7 +165,7 @@ export function landmarkRunner({editor,rows,recipeId,revision,modelHash,shape,fi
 }
 
 // The map is authored in horizontal game units. The replacement is in metres.
-export function placeOnMap(map,landmark,{parcelId,rect,metersPerUnit,revision,modelRevision}){
+export function placeOnMap(map,landmark,{parcelId,rect,metersPerUnit,revision,modelRevision,replaceMembers}){
   requireThat(parcelId&&revision&&revision===modelRevision&&Number.isFinite(metersPerUnit)&&metersPerUnit>0,'stale layout or scale');
   const [x,z,w,h]=rect;
   requireThat([x,z,w,h].every(Number.isFinite)&&w>0&&h>0,'bad plot');
@@ -179,14 +179,37 @@ export function placeOnMap(map,landmark,{parcelId,rect,metersPerUnit,revision,mo
     size.min.z>=-h*metersPerUnit/2&&size.max.z<=h*metersPerUnit/2,'footprint or contact');
   const parent=new T.Group(),model=new T.Group();
   requireThat(!map.parent&&!landmark.parent&&map!==landmark,'attach unattached roots only');
-  original.visible=false;
+  // A plot may also own protected pavement. Mixed plots require an explicit
+  // set of host-verified building leaf IDs. Never hide their common parent.
+  const hidden=[];
+  if(replaceMembers!==undefined){
+    requireThat(Array.isArray(replaceMembers)&&replaceMembers.length&&
+      replaceMembers.every(id=>typeof id==='string'&&id.trim()),'missing member selection');
+    const wanted=new Set(replaceMembers),seen=new Set();
+    requireThat(wanted.size===replaceMembers.length,'duplicate selection');
+    original.traverse(n=>{
+      const d=n.userData;
+      if(!n.isMesh||!wanted.has(d.memberId))return;
+      requireThat(d.role==='building'&&d.parcelId===parcelId&&!n.children.length&&!seen.has(d.memberId)&&
+        ![n.material].flat().some(m=>m?.userData?.protected),'invalid building leaf');
+      for(let a=n;a&&a!==map;a=a.parent)
+        requireThat(a.visible&&!a.userData.protected&&(!a.userData.parcelId||a.userData.parcelId===parcelId),'protected or hidden member');
+      hidden.push(n);seen.add(d.memberId);
+    });
+    requireThat(seen.size===wanted.size,'unresolved building member');
+  }else{
+    original.traverse(o=>requireThat(!o.userData.protected&&!['ground','boundary','paving','road'].includes(o.userData.role)&&
+      ![o.material].flat().some(m=>m?.userData?.protected),'mixed plot requires replaceMembers'));
+    hidden.push(original);
+  }
+  for(const o of hidden)o.visible=false;
   model.scale.setScalar(1/metersPerUnit);
   model.position.set(x+w/2,0,z+h/2);
   model.add(landmark);parent.add(map,model);
   parent.updateMatrixWorld(true);
   let attached=true;
   return {parent,original,model,box:size,
-    undo(){if(!attached)return;attached=false;original.visible=true;model.remove(landmark);parent.remove(map,model)}};
+    undo(){if(!attached)return;attached=false;for(const o of hidden)o.visible=true;model.remove(landmark);parent.remove(map,model)}};
 }
 
 // Axis-aligned support rectangles use [xmin,zmin,xmax,zmax]. Expand for

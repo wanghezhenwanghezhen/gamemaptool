@@ -1,7 +1,7 @@
 {
   "schema": "gamemaptool/1",
   "stage": "geometry",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "provider": "studio",
   "entry": "src/scene.mjs",
   "input": "静态内嵌 GLB，持久地块和成员标识、单材质活动槽、在宿主授权范围内的部件",

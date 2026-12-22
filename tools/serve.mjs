@@ -1,18 +1,18 @@
+import {studioResources,studioPath} from './studio.mjs';
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {join,extname} from 'node:path';
-import {root,runtime,lock,revision,verify,sha} from './sync.mjs';
+import {root,revision,verify,sha} from './sync.mjs';
 import {openMap,example} from '../src/pipeline.mjs';
 import {resolveSkill} from '../src/router.mjs';
 const host='127.0.0.1',port=Number(process.env.PORT||18986);
 const origin='http://'+host+':'+port;
 await verify();
 const sample=await readFile(example),inputId=sha(sample);
-const resources=new Map();
+const resources=await studioResources(root);
 const add=async (url,file)=>resources.set(url,await readFile(file));
 for(const f of ['index.html','app.mjs','style.css'])await add('/'+f,join(root,'demo',f));
 for(const f of ['router.mjs','scene.mjs','landmark.mjs','surfaces.mjs'])await add('/src/'+f,join(root,'src',f));
-for(const f of Object.keys(lock.studio.files))await add('/studio/'+f.split('/').pop(),join(runtime,'studio',f));
 for(const f of ['build/three.module.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/controls/OrbitControls.js','examples/jsm/utils/BufferGeometryUtils.js','examples/jsm/geometries/RoundedBoxGeometry.js'])
   await add('/three/'+f,join(root,'node_modules/three',f));
 resources.set('/meta',Buffer.from(JSON.stringify({inputId,revision,names:JSON.parse(sample).parcels.map(p=>p.name)})));
@@ -25,7 +25,7 @@ const server=http.createServer(async(req,res)=>{
     res.end(Buffer.isBuffer(data)?data:JSON.stringify(data));
   };
   if(req.headers.host!==host+':'+port)return send(403,{error:'Host'});
-  const url=req.url==='/'?'/index.html':req.url;
+  const url=req.url==='/'?'/index.html':studioPath(req.url,resources);
   if(req.method==='GET'){
     if(model&&url==='/sample.glb')return send(200,model,'model/gltf-binary');
     return resources.has(url)?send(200,resources.get(url),mime[extname(url)]):send(404,{error:'Unknown asset'});

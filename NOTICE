@@ -5,3 +5,6 @@ This distribution contains original integration code and documentation.
 The upstream projects and their pinned locations are listed in upstreams.lock.json.
 Three.js (MIT) and @resvg/resvg-js are installed separately via npm.
 Upstream assets and runtime code are not relicensed by this distribution.
+
+The studio/ modules are distributed by their author wanghezhenwanghezhen
+as part of GameMapTool. See studio/README.md for source lineage.
