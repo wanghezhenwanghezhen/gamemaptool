@@ -27,7 +27,7 @@ function back(from,to){
  to.push(state);state=from.pop();compare=false;focusOnly=false;view=0;syncView();status();detail();apply().catch(error)
 }
 $('undo').onclick=()=>back(past,future);$('redo').onclick=()=>back(future,past);
-$('reset').onclick=()=>{if(zone===1&&selected.editable)change({...pick(matKeys,init),...pick(geoKeys,init)});else if(zone===2)change({x:metaMap?.stagingX||0,z:0,yaw:0});else if(zone===3)change(pick([...postKeys,...matKeys],init));else{view=0;focusOnly=false;compare=false;syncView();frame();detail();status()}};
+$('reset').onclick=()=>{if(zone===1&&selected.editable)change({...pick(matKeys,init),...pick(geoKeys,init)});else if(zone===2)change({x:metaMap?.stagingX||0,z:0,yaw:0});else if(zone===3)change(pick([...postKeys,...matKeys,'packFx'],init));else{view=0;focusOnly=false;compare=false;syncView();frame();detail();status()}};
 function makeRecord(){return {schema:'gamemaptool.candidate/3',base:BASE,version:version+1,state:clone(state),mapHash:metaMap?.hash||'',site:siteData,scope:'本机候选',at:new Date().toISOString(),commit:M.sha,registrySHA:M.bookHash,postSHA:M.postHash,ops:clone(receipts)}}
 async function exportGLB(){
  await renderJob;
@@ -125,13 +125,14 @@ function detail(){
  }else html+=`<section><h3>画风包</h3><select id="style" aria-label="画风包">${styles.map((s,i)=>`<option value="${s}" ${s===state.style?'selected':''}>${styleLabels[i]}</option>`).join('')}</select>
  ${slider('画风强度','styleMix',0,1)}</section><section><h3>后处理</h3>${slider('曝光 EV','exposure',-2,2)}${slider('对比度','contrast',.5,2)}${slider('饱和度','saturation',0,2)}${slider('景深','dof',0,6)}
  ${btn('clearPost','还原后期')}</section>`;
+ if(state.packFx)html+='<section><h3>当前方案的效果</h3><div class="box">'+esc(planFx(state.packFx).name)+'<small>在专业工具中应用 · 可撤销</small></div></section>';
  target.innerHTML=html;
  $$('[data-tab]').forEach(b=>b.onclick=()=>{sub=+b.dataset.tab;detail()});
  $$('[data-color]').forEach(b=>b.onclick=()=>change({color:b.dataset.color}));
  if($('returnWall'))$('returnWall').onclick=()=>select(wall);
  if($('custom'))$('custom').onchange=e=>change({color:e.target.value.toUpperCase()});
  if($('style'))$('style').onchange=e=>change({style:e.target.value});
- if($('clearPost'))$('clearPost').onclick=()=>change(pick(postKeys,init));
+ if($('clearPost'))$('clearPost').onclick=()=>change(pick([...postKeys,'packFx'],init));
  if($('original'))$('original').onclick=()=>change(pick(matKeys,init));
 
  }

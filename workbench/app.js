@@ -45,23 +45,28 @@ function regionOf(slot){
  }
  return 'protected';
 }
-const init={color:wall.originalHex,roughness:+wall.roughness.toFixed(2),metalness:wall.metalness,width:1,height:1,depth:1,exposure:0,saturation:1,contrast:1,style:'none',styleMix:1,dof:0,x:0,z:0,yaw:0};
+const init={color:wall.originalHex,roughness:+wall.roughness.toFixed(2),metalness:wall.metalness,width:1,height:1,depth:1,exposure:0,saturation:1,contrast:1,style:'none',styleMix:1,dof:0,focusDistance:.5,scattering:0,packFx:'',x:0,z:0,yaw:0};
 const geoKeys=['width','height','depth'];
-const postKeys=['style','styleMix','exposure','contrast','saturation','dof'];
+const postKeys=['style','styleMix','exposure','contrast','saturation','dof','focusDistance','scattering'];
 const matKeys=['color','roughness','metalness'];
 let state={...init},past=[],future=[],version=0,saved=JSON.stringify(init),savedMap='',region='wall',sub=0,zone=3,view=0,compare=false,selected=wall,receipts=[],lastDoc=null,groundMap=null,metaMap=null,siteData=null,focusOnly=false,ready=false;
 function pick(keys,obj=state){return Object.fromEntries(keys.map(k=>[k,obj[k]]))}
 function safeRead(){const t=localStorage.getItem(KEY);if(t)return JSON.parse(t);
- if(!M.previousSHA)return null;
- const legacy=localStorage.getItem(['gamemaptool','4',BASE,M.bookHash,M.previousSHA].join('.'));
- if(!legacy)return null;
+ for(const prior of [M.previousSHA,M.legacySHA].filter(Boolean)){
+ const legacy=localStorage.getItem(['gamemaptool','4',BASE,M.bookHash,prior].join('.'));
+ if(!legacy)continue;
  const r=JSON.parse(legacy);
- must(r.commit===M.previousSHA&&!r.plans,'旧记录与样例不匹配');
- return {...r,commit:M.sha}}
+ must(r.commit===prior,'旧记录与样例不匹配');
+ const migrate=v=>({packFx:'',focusDistance:.5,scattering:0,...v});
+ r.state=migrate(r.state);
+ if(r.plans)for(const item of r.plans.rows)item.state=migrate(item.state);
+ return {...r,commit:M.sha};
+ }
+ return null}
 function checkSnapshot(r){
  must(r?.base===BASE&&r.registrySHA===M.bookHash&&r.commit===M.sha&&r.postSHA===M.postHash&&r?.schema==='gamemaptool.candidate/3'&&Number.isSafeInteger(r.version),'候选基准不一致');
  must((r.site==null&&r.mapHash==='')||(r.site&&/^[0-9a-f]{64}$/.test(r.mapHash)),'候选缺少匹配的地图指纹');
- const s=r.state;
+ const s=r.state;planFx(s.packFx);
  must(Object.keys(init).every(k=>typeof s[k]===typeof init[k]&&(!['number'].includes(typeof s[k])||Number.isFinite(s[k]))),'候选参数不完整');
  must(Math.max(Math.abs(s.x),Math.abs(s.z))<=50000&&Math.abs(s.yaw)<=180,'位移超出预览范围');
  for(const [stage,keys] of [['shading',matKeys],['post',postKeys]])plan({stage,inputId:BASE,params:pick(keys,s),...(stage==='shading'?{target:wall.key}:{})},{inputId:BASE,allowed:{shading:[wall.key]}});
@@ -108,7 +113,7 @@ function draw(values={}){
  if(view!==0||compare&&r.editable){restore.push([m,m.material]);m.material=view===1?gray:view===2?line:frozenRaw}
  }
  camera.updateMatrixWorld();
- try{post.render(scene,camera,compare||view!==0?{}:values,[0,65],{subject:root,time:0})}
+ try{post.render(scene,camera,planLighting(compare||view!==0?{}:values,!compare&&view===0),[0,65],{subject:root,time:0})}
  finally{for(const [m,mat,g] of restore.reverse()){m.material=mat;if(g)m.geometry=g}}
  const px=$('view').clientWidth*camera.zoom/(camera.right-camera.left),u=[.1,.5,1,2,5,10,20,50,100,500,1000,5000].filter(n=>n*px<100).pop()||.1;
  $('ruler').style.width=Math.min(130,u*px)+'px';$('measure').textContent=u+' m'

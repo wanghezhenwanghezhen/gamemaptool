@@ -38,7 +38,7 @@ function planEnter(n){
 function planSignature(){
  if(!pairState)return '';
  rememberSide();
- return JSON.stringify([pairState,pick([...postKeys,'x','z','yaw']),metaMap?.hash||'']);
+ return JSON.stringify([pairState,pick([...postKeys,'packFx','x','z','yaw']),metaMap?.hash||'']);
 }
 function planDirty(){
  return pairState?planSignature()!==storedSignature:JSON.stringify(state)!==saved||savedMap!==(metaMap?.hash||'');
@@ -110,7 +110,8 @@ async function persistPlan({name=currentName,id=currentId,quiet=false}={}){
    currentId=id;currentName=name;planBook=rows;pairState=clone(next);
    version=r.version;lastDoc=r;saved=JSON.stringify(state);savedMap=r.mapHash;
    storedSignature=planSignature();status();
-   if(!quiet)notify('已保存「'+name+'」第 '+entry.rev+' 版，仅在本机');
+   if(!quiet)notify('已保存「'+name+'」第 '+entry.rev+' 版');
+   if(M.planStore)queueArchive(entry,r.site);
    return true;
   };
   return navigator.locks?await navigator.locks.request(KEY,write):await write();
@@ -259,6 +260,7 @@ $('planMenu').onclick=()=>{
   el.innerHTML='<strong>'+esc(item.name)+'</strong><span>'+esc(active&&dirty()?'未保存':item.rev?describePlan(item):'草稿')+'</span><small>'+esc(item.siteName||'未绑定地图')+'　·　第 '+item.rev+' 版'+(item.at?'　'+esc(new Date(item.at).toLocaleString()):'')+'</small>';
   el.onclick=()=>switchPlan(item.id).catch(error);$('planRows').append(el);
  }
+ showArchiveTools();
  $('renamePlan').onclick=()=>namePlan(false);$('copyPlan').onclick=()=>namePlan(true)
 };
 document.addEventListener('gmt-flow-change',()=>{if(ready)status()});

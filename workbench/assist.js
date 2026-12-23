@@ -27,12 +27,26 @@
   const {i,s}=predict(point);
   return s>.045?seed[i][0]:null;
  };
- window.gameMapToolAnalyzePins=async({points,instruction})=>({
-  provider:'本机文本分类 · 不联网',
+ window.gmtRuleCheckPins=async({points,instruction})=>({
+  provider:'本机规则预检 · 未调用模型',
   analysis:points.map(p=>{
    const {i,s}=predict({...p,intent:instruction});
    const [topic,,advice]=s>.045?seed[i]:['需补充目标','','请补充希望改变的属性与预期结果。'];
    return p.number+'　'+p.label+' · '+topic+'\n'+p.role+'。'+p.access+'。\n'+(/只读|保护面/.test(p.access)?'先申请该部件的修改权限。':'')+advice;
   }).join('\n\n')
  });
+ // Only hosts that explicitly register a same-origin, local inference service enable model analysis.
+ window.gmtPinsUseModel=M.pinModel==='qwen3:4b'&&location.hostname==='127.0.0.1'&&location.protocol==='http:';
+ window.gameMapToolAnalyzePins=window.gmtPinsUseModel?async({points,instruction},signal)=>{
+  if(points.length>8)throw Error('一次分析最多 8 处，请在整体要求中指定编号分批分析。');
+  const res=await fetch('/api/game-map-tool/pins/analyze',{
+   method:'POST',mode:'same-origin',credentials:'same-origin',redirect:'error',signal,
+   headers:{'content-type':'application/json'},body:JSON.stringify({points,instruction})
+  });
+  if(!res.headers.get('content-type')?.includes('application/json'))throw Error('本机标注接口不可用，请稍后重试或选择规则预检。');
+  const data=await res.json();
+  if(!res.ok)throw Error(data.error||'本机推理服务不可用。');
+  if(data.model!==M.pinModel||!Number.isInteger(data.generated)||data.generated<1)throw Error('本机模型回执不匹配。');
+  return data;
+ }:window.gmtRuleCheckPins;
 })();

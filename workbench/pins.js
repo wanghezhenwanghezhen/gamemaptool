@@ -26,7 +26,7 @@
   <hr><label for="pinInstruction">整体要求</label>
   <textarea id="pinInstruction" placeholder="例如，让 1、2 的颜色一致，保留 3 的轮廓" maxlength="900"></textarea>
   <p id="pinScope" aria-live="polite"></p>
-  <div class="pinRow"><button id="pinCopy" class="border">复制完整请求</button><button id="pinAnalyze" class="primary">发送分析</button></div>
+  <div class="pinRow"><button id="pinCopy" class="border">复制完整请求</button><button id="pinLocal" type="button" class="border" hidden>规则预检</button><button id="pinAnalyze" type="button" class="primary">分析标注</button></div>
   <small id="pinProvider"></small><div id="pinAnswer" role="status" aria-live="polite"></div><textarea id="pinFallback" readonly hidden aria-label="待复制的标注请求"></textarea></div></div>
   <button id="pinResize" title="拖动或按方向键缩放" aria-label="调整标注窗口大小"></button>`;
  quick.id='pinQuick';quick.hidden=true;quick.setAttribute('role','group');quick.setAttribute('aria-labelledby','pinQuickTitle');
@@ -35,9 +35,13 @@
   <div><button id="pinQuickMore">全部标注</button><button id="pinQuickDone" class="primary" title="回车完成，Shift + 回车换行">完成</button></div>`;
  document.body.append(dlg,quick);
  let active=null,editing=null,drawPending=false,numeric='',timer,analysisTicket=0;
+ let controller;
+ const modelEnabled=window.gmtPinsUseModel===true;
+ $('pinAnalyze').textContent=modelEnabled?'本机模型分析':'规则预检';
+ $('pinLocal').hidden=!modelEnabled;
  const help=$('pinAnswer'),note=$('pinNote'),quickNote=$('pinQuickNote'),instruction=$('pinInstruction');
  function invalidate(){
-  analysisTicket++;$('pinAnalyze').disabled=false;help.textContent='';$('pinFallback').hidden=true;
+  controller?.abort();controller=null;analysisTicket++;$('pinAnalyze').disabled=false;help.textContent='';$('pinFallback').hidden=true;
  }
  // The review panel is non-modal. When the editor is itself modal, host both
  // layers inside it to keep the rest of that editor interactive.
@@ -309,13 +313,13 @@
   $('pinCaption').textContent='标注 '+(points.indexOf(p)+1)+' 的备注';
   $('pinNote').value=p.note;
   describeScope();
-  $('pinProvider').textContent=typeof window.gameMapToolAnalyzePins==='function'?'本机根据控件信息、命中部件和说明判断调整类型，不上传、不执行修改。':'当前已定位控件和表面。此环境未接入 AI，可复制请求。';
+  $('pinProvider').textContent=modelEnabled?'Qwen3 4B 仅读取本机标注、目标信息和备注，最多 8 处。不会上传画面或执行修改。':'此工作台未配置推理服务。规则预检仅按文字分类，可复制请求。';
   describePoint();if(focus)note.focus();
  }
  function describePoint(){
   if(!active)return;
   const hint=window.gmtPointTopic?.(active);
-  $('pinRole').textContent=active.role+(hint?' · 本机识别为'+hint:'');
+  $('pinRole').textContent=active.role+(hint?' · 规则提示　'+hint:'');
  }
  const review=document.createElement('button');
  review.id='pinReview';review.type='button';review.hidden=true;
@@ -400,22 +404,27 @@
    ].filter(Boolean).join('\n\n');
   return {points:rows,instruction:raw,message};
  }
- $('pinAnalyze').onclick=async()=>{
+ async function analyze(local=false){
   const body=request();if(!body)return;
   if(typeof window.gameMapToolAnalyzePins!=='function'){
    help.textContent='未接入 AI。请复制标注请求后交给可用的 AI。';return;
   }
+  controller?.abort();
+  controller=new AbortController();
   const ticket=++analysisTicket;
-  $('pinAnalyze').disabled=true;help.textContent='正在分析 '+body.points.length+' 处标注…';
+  $('pinAnalyze').disabled=true;help.textContent=(local||!modelEnabled?'规则预检':'正在用本机 Qwen3 分析（首次需加载模型）')+' · '+body.points.length+' 处标注…';
   try{
-   const result=await window.gameMapToolAnalyzePins(body);
+   const result=await (local?window.gmtRuleCheckPins:window.gameMapToolAnalyzePins)(body,controller.signal);
    if(ticket!==analysisTicket)return;
    if(typeof result?.analysis!=='string'||!result.analysis.trim())throw Error('未取得有效分析，请重试。');
-   help.textContent=clean(result.provider||'AI',72)+' · '+result.analysis.slice(0,12000);
+   help.textContent=clean(result.provider||'分析',72)+' · '+result.analysis.slice(0,12000);
+   help.scrollTop=0;help.scrollIntoView({block:'nearest'});
   }catch(e){
    if(ticket===analysisTicket)help.textContent='分析未完成。'+clean(e?.message||'请检查服务状态。',130);
-  }finally{if(ticket===analysisTicket)$('pinAnalyze').disabled=false}
- };
+  }finally{if(ticket===analysisTicket){controller=null;$('pinAnalyze').disabled=false}}
+ }
+ $('pinAnalyze').onclick=()=>analyze(false);
+ $('pinLocal').onclick=()=>analyze(true);
  $('pinCopy').onclick=async()=>{
   const body=request();if(!body)return;
   const text=body.message;

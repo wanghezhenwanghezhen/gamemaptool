@@ -32,7 +32,7 @@ window.gmtSceneFile=async id=>{
   must(response.ok,'二环场景未就绪');const bytes=await response.arrayBuffer();
   must(await hex(bytes)===(single?M.preview.buildingSHA:M.preview.ringSHA),'场景版本变化，请重新核验');return file(bytes);
  }
- await renderJob;rememberSide();
+ await renderJob;if(M.landscape&&id==='map')must(await window.gmtFlow.ready,'场地构件尚未就绪');rememberSide();
  const all=id==='map',solo=id==='active';
  const params=all?pairState.mounted:pairState.building;
  if(solo&&transferKeys.every(k=>params[k]===init[k]))return file(originalBytes);

@@ -1,7 +1,7 @@
 {
   "schema": "gamemaptool/1",
   "stage": "intake",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "provider": "intake",
   "entry": "src/pipeline.mjs",
   "input": "地图单位、地块 ID、来源、版本和可核实的事实。原始地图先由 sourceFromMap 生成 source/1",

@@ -40,3 +40,4 @@
  #flowDetail .flowAck{min-height:42px}
  #flowDetail .flowAck input{width:18px;height:18px}
 }
+#gmtFlow .flowSource{display:block;margin:.45rem 0;color:#32627d;font-size:12px;overflow-wrap:anywhere}

@@ -1,6 +1,6 @@
 # 地图数据导入 · Map Data Import
 
-本模块由 [GameMapTool v0.7.0](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.7.0/packages/map-data-import) 维护。旧独立仓库仅作兼容分发。在 GameMapTool 仓库根目录执行 `npm ci`，使用本仓两包及同一份根依赖。以下版本小节说明功能沿革。
+本模块由 [GameMapTool v0.8.0](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.8.0/packages/map-data-import) 维护。旧独立仓库仅作兼容分发。在 GameMapTool 仓库根目录执行 `npm ci`，使用本仓两包及同一份根依赖。以下版本小节说明功能沿革。
 
 ## 游戏城市地图规划 · 1.4.0-rc.2
 
@@ -11,7 +11,7 @@
 
 ## 城市道路与玩法试排 · 1.3.0
 
-[地图数据导入](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.7.0/packages/map-data-import)负责分级、宽度、校订、道路显示设置、建筑拣选和游戏拓扑。[白模分析](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.7.0/packages/map-white-model)按同一修订直接读取，输出白模、制作单、四图和可试走的审核页。两个完整包各自可独立使用。以下命令适用于 Node.js 22.13+，处理原始 OSM 另需按导入工具说明准备 GIS 环境。每次使用新的输出路径。
+[地图数据导入](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.8.0/packages/map-data-import)负责分级、宽度、校订、道路显示设置、建筑拣选和游戏拓扑。[白模分析](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.8.0/packages/map-white-model)按同一修订直接读取，输出白模、制作单、四图和可试走的审核页。两个完整包各自可独立使用。以下命令适用于 Node.js 22.13+，处理原始 OSM 另需按导入工具说明准备 GIS 环境。每次使用新的输出路径。
 
 ~~~sh
 npm ci
@@ -85,11 +85,11 @@ node packages/map-data-import/bin/map-data-import.js intake --input source.json 
 
 ## Codex 工单接入
 
-推荐使用 [地图白模工作流](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.7.0/packages/map-production-workflow)。将 [单链接说明](https://raw.githubusercontent.com/wanghezhenwanghezhen/gamemaptool/v0.7.0/packages/map-production-workflow/CODEX.md) 附在单次工单里即可查阅，无需全局安装。使用本仓同一版本的工单工具，先复核要求再设计。底模、地形和生产导出仍由宿主管理。
+推荐使用 [地图白模工作流](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.8.0/packages/map-production-workflow)。将 [单链接说明](https://raw.githubusercontent.com/wanghezhenwanghezhen/gamemaptool/v0.8.0/packages/map-production-workflow/CODEX.md) 附在单次工单里即可查阅，无需全局安装。使用本仓同一版本的工单工具，先复核要求再设计。底模、地形和生产导出仍由宿主管理。
 
 接收白模工单、场地约束与有依据的分体设计，生成带版本的地图快照。已有 Node.js 22.13+ 时，工单入口可以单文件运行。打开 [Codex 使用说明](CODEX.md) 获取可复制的提示词、离线入口及验证方法。
 
-把 OSM XML/PBF 或带图例的规划图整理成带修订的地图清单。可按栋匹配制作资料、发现缺项、对地标按阶段提问，并将已有补楼提案交给人审。导完即可单独使用 JSON 清单；需要预览或建模时，把文件交给[白模分析](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.7.0/packages/map-white-model)。
+把 OSM XML/PBF 或带图例的规划图整理成带修订的地图清单。可按栋匹配制作资料、发现缺项、对地标按阶段提问，并将已有补楼提案交给人审。导完即可单独使用 JSON 清单；需要预览或建模时，把文件交给[白模分析](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.8.0/packages/map-white-model)。
 
 ### 从已有地图规划接单
 
@@ -103,7 +103,7 @@ node .map-tools/work-order-model.mjs --strict --constraints review.json --input 
 
 一个工单保留一份地块模型。`sheets.json` 为逐栋白模初单，完整包的 `intake` 与分析命令另出每栋四阶段制作单。平台使用 `output/model.mjs` 和仅含入口的 `output/manifest.json`。已有底模或返修时两次白模命令都加 `--out 新候选目录`，经复核后由宿主导出。数字识别覆盖部分明确表述，不能替代原文和设计检查。
 
-如需先取证，导入时以 `--roster roster.json` 替代 `--design`，写 `roster-source.json`。可用完整包执行 `intake → research → evidence → intake --evidence … --review …`。按[逐栋取证流程](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.7.0/packages/map-production-workflow/references/research.md)复核来源和适用范围，设计阶段追加 `--roster-source roster-source.json --intake reviewed.json`。仅在获准时才使用付费接口。
+如需先取证，导入时以 `--roster roster.json` 替代 `--design`，写 `roster-source.json`。可用完整包执行 `intake → research → evidence → intake --evidence … --review …`。按[逐栋取证流程](https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.8.0/packages/map-production-workflow/references/research.md)复核来源和适用范围，设计阶段追加 `--roster-source roster-source.json --intake reviewed.json`。仅在获准时才使用付费接口。
 
 ## 安装
 
@@ -166,7 +166,7 @@ node packages/map-data-import/bin/map-data-import.js plan-image --input sample/p
 node packages/map-white-model/bin/map-white-model.js --input source.json --intake intake.json --out result
 ```
 
-对方可直接打开 `result/preview.html` 旋转白模、切换分析图，或打开 `result/production-review.html` 审阅逐栋制作单。[白模分析的安装与独立示例](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.7.0/packages/map-white-model#readme)
+对方可直接打开 `result/preview.html` 旋转白模、切换分析图，或打开 `result/production-review.html` 审阅逐栋制作单。[白模分析的安装与独立示例](https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.8.0/packages/map-white-model#readme)
 
 ## 取证、补楼与 Agent
 

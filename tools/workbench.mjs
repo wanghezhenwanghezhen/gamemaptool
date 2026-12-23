@@ -23,6 +23,9 @@ export async function buildWorkbench({profile=pavilion(),extension='',settings={
   for(const name of ['router','scene','context','surfaces','dispatch'])modules[name]=await text(join(root,'src',name+'.mjs'));
   const studio=await studioResources();
   for(const [url,bytes] of studio)modules[basename(url,'.js')]=bytes.toString();
+  for(const name of ['lighting-weather','environment-area-lut','solar-path','environment-shadows','environment-precipitation','style-sky','terrain-shadow'])
+    modules[name]=await text(join(root,'studio/web/src',name+'.js'));
+  modules['pack-shader']=await text(join(root,'studio/web/global-style/shader.mjs'));
   for(const name of Object.keys(modules)){
     const code=modules[name].replace(/from ['"]([^'"]+)['"]/g,(match,path)=>{
       if(!path.startsWith('.'))return match;
@@ -36,8 +39,8 @@ export async function buildWorkbench({profile=pavilion(),extension='',settings={
     for(const f of ['SKILL.md','manifest.json','prompt.md','example.json'])docs['hub/skills/'+stage+'/'+f]=await text(join(root,'skills',stage,f));
   for(const f of await readdir(join(runtime,'map-production-workflow/references')))
     if(f.endsWith('.md'))docs['workflow/references/'+f]=await text(join(runtime,'map-production-workflow/references',f));
-  const app=(await Promise.all(['app.js','actions.js','support.js','white.js','analysis.js','assist.js','pins.js','panels.js','flow.js','plans.js','scenes.js'].map(source))).join('\n');
-  const meta={retired:[],previousSHA:"75b72ca1b7a97931d448330c3075e19d3858733542b73694f9a3eb74887dfca2",...settings,book,docs,bookHash:sha(json(book)),postHash:sha(studio.get('/studio/post.js')),
+  const app=(await Promise.all(['app.js','actions.js','support.js','white.js','analysis.js','assist.js','pins.js','panels.js','flow.js','plans.js','scenes.js','pack-bridge.js','archive.js'].map(source))).join('\n');
+  const meta={retired:[],previousSHA:"bb3aa7ad8e8bff819b7171a9d66c54019c4b5b2720aa0a8946b139596590e9db",legacySHA:"75b72ca1b7a97931d448330c3075e19d3858733542b73694f9a3eb74887dfca2",...settings,book,docs,bookHash:sha(json(book)),postHash:sha(studio.get('/studio/post.js')),
     sha:sha(json([revision,app,modules,docs,extension])),revision};
   const pieces={'/*STYLE*/':(await Promise.all(['main.css','pins.css','panels.css','flow.css','plans.css'].map(source))).join('\n'),__MODULES__:json({imports}),__META__:json(meta),
     __MODEL__:model.toString('base64'),'/*APP*/':app+'\n'+extension+'\nboot().catch(e=>{$("loading").textContent="无法加载 · "+e.message;console.error(e)});'};

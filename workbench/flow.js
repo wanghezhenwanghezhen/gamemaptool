@@ -1,3 +1,4 @@
+import {mergeGeometries as mergePavingGeometries} from 'utils';
 // Per-map review of a placement proposal. Never grants production approval.
 ;(()=>{
  const steps=[
@@ -23,16 +24,143 @@
   composite:['轴测合成','俯视核图','全图对照'],
   visual:['通道中线','左侧视线','右侧视线']
  };
+ // The host opts in with a pinned, local manifest. Relative paths never come
+ // from user files or model metadata. A failed pin must not silently switch kits.
+ const edition=M.landscape?.sha||'';
+ let kit=null,kitProblem='',kitBusy=!!edition;
+ const members=new Map();
+ const pavingPlan=()=>kit.paving[variant('paving')].options[variant('components')];
+ const propPlan=()=>kit.layouts[variant('layout')].options[variant('assets')];
+ const digestRE=/^[0-9a-f]{64}$/;
+ async function verified(file,hash,size){
+  if(!digestRE.test(hash))throw Error('景观清单指纹无效');
+  const res=await fetch('./landscape/'+file,{redirect:'error',mode:'same-origin',cache:'no-cache'});
+  if(!res.ok)throw Error('缺少景观资源 '+file);
+  const bytes=await res.arrayBuffer();
+  if(bytes.byteLength>33554432||(size&&bytes.byteLength!==size)||await hex(bytes)!==hash)throw Error('景观资源版本不匹配 '+file);
+  return bytes;
+ }
+ async function loadKit(){
+  const index=JSON.parse(new TextDecoder().decode(await verified('manifest.json',edition)));
+  if(index.schema!=='gmt.local-landscape/1'||index.height!==.016||index.paving.length!==3||index.layouts.length!==3)throw Error('景观清单格式不支持');
+  const entries=Object.entries(index.models);
+  if(!entries.length||entries.length>40)throw Error('景观清单资源数量不符');
+  const queue=[...entries];
+  async function readNext(){
+   while(queue.length){
+    const [id,source]=queue.shift();
+    if(!/^[A-Z][0-9]{2,4}$/.test(id)||!['paving','asset'].includes(source.kind)||source.kind==='asset'&&!['placement','candidate'].includes(source.use))throw Error('景观构件未准入');
+    const bytes=await verified(id+'.glb',source.sha,source.bytes);
+    const header=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,new DataView(bytes).getUint32(12,true))));
+    if([...(header.buffers||[]),...(header.images||[])].some(v=>v.uri))throw Error('仅载入自包含景观模型');
+    const model=(await new GLTFLoader().parseAsync(bytes,'')).scene;
+    model.updateMatrixWorld(true);
+    const box=new T.Box3().setFromObject(model,true),pivot=box.getCenter(new T.Vector3());
+    if(box.isEmpty())throw Error('景观构件为空 '+id);
+    if(source.kind==='paving')pivot.y=box.max.y;
+    else{
+     pivot.fromArray(source.pivot);
+     if(Math.abs(box.min.y-pivot.y)>.002)throw Error('景观构件底点异常 '+id);
+    }
+    members.set(id,{model,pivot});
+   }
+  }
+  await Promise.all([readNext(),readNext(),readNext()]);
+  for(const group of index.paving){
+   if(group.options.length!==3)throw Error('铺地组合不完整');
+   for(const option of group.options){
+    if(!option.tiles.length||option.tiles.length>2048||option.tiles.some(t=>!members.has(t[0])))throw Error('铺地净件缺失');
+   }
+  }
+  for(const group of index.layouts){
+   if(group.options.length!==3)throw Error('排布组合不完整');
+   for(const option of group.options){
+    if(!option.items.length||option.items.some(t=>!members.has(t.code)))throw Error('景观实件缺失');
+   }
+  }
+  kit=index;
+  variants.paving=kit.paving.map(v=>v.name);
+  variants.layout=kit.layouts.map(v=>v.name);
+  variants.assets=kit.layouts[0].options.map(v=>v.name);
+  variants.lighting=['原材质 · 暖光','原材质 · 冷光','原材质 · 中性光'];
+  return true;
+ }
+ function bodyLayer(g,q,show){
+  const finish=kit.height;
+  g.userData={...g.userData,kit:edition};
+  if(show('paving')){
+   const item=kit.paving[variant('paving')].options[show('components')?variant('components'):0];
+   const batches=new Map();
+   for(const [id,x,z,turn] of item.tiles){
+    const {model,pivot}=members.get(id);
+    const pose=new T.Matrix4().makeRotationY(turn*Math.PI/2).setPosition(x,finish,z)
+     .multiply(new T.Matrix4().makeTranslation(-pivot.x,-pivot.y,-pivot.z));
+    model.traverse(o=>{
+     if(!o.isMesh)return;
+     if(!batches.has(o))batches.set(o,{id,parts:[]});
+     batches.get(o).parts.push(o.geometry.clone().applyMatrix4(pose.clone().multiply(o.matrixWorld)));
+    });
+   }
+   for(const [o,{id,parts}] of batches){
+    const geo=mergePavingGeometries(parts,false);
+    for(const part of parts)part.dispose();
+    if(!geo)throw Error('铺装网格无法合并');
+    const m=new T.Mesh(geo,o.material.clone());
+    m.name='flow-paving-'+id+'-'+o.name;
+    m.userData={protected:true,role:'paving',proposal:true,assetCode:id,sourceSHA:kit.models[id].sha,recipeSHA:item.proof,units:parts.length,kit:edition};
+    m.receiveShadow=true;g.add(m);
+   }
+   // The thin underlay backs the intentional joints. The real factory units
+   // retain their own UV, maps, surface heights, and side materials.
+   const base=new T.Mesh(new T.PlaneGeometry(9.6,4.8),new T.MeshStandardMaterial({color:0x66615c,roughness:.9}));
+   base.name='flow-joints';base.rotation.x=-Math.PI/2;base.position.y=finish-.007;
+   base.userData={protected:true,role:'joint-bed',proposal:true,kit:edition};base.receiveShadow=true;g.add(base);
+  }
+  if(show('assets')){
+   for(const [i,placed] of propPlan().items.entries()){
+    const id=placed.code,{model,pivot}=members.get(id);
+    const pose=new T.Matrix4().makeRotationY(placed.yaw).setPosition(...placed.at)
+     .multiply(new T.Matrix4().makeTranslation(-pivot.x,-pivot.y,-pivot.z));
+    model.traverse(o=>{
+     if(!o.isMesh)return;
+     const m=new T.Mesh(o.geometry.clone(),o.material.clone());
+     m.applyMatrix4(pose.clone().multiply(o.matrixWorld));
+     m.name='flow-props-'+id+'-'+i+'-'+o.name;
+     m.userData={protected:true,role:'landscape',proposal:true,assetCode:id,sourceSHA:kit.models[id].sha,point:i+1,recipeSHA:propPlan().proof,kit:edition};
+     m.castShadow=true;m.receiveShadow=true;g.add(m);
+    });
+   }
+  }
+  if(show('lighting')){
+   const shade=variant('lighting');
+   const light=new T.PointLight([0xffdc9a,0xdaeaff,0xfff3db][shade],[7,10,9][shade],5);
+   light.position.set(2.9,1.8,0);light.name='flow-light';g.add(light);
+  }
+  // Layout guides stay out of model exports.
+  if(!exportOnly&&active&&!popup.hidden&&zone===2&&enabled(byId(active))){
+   const guide=(pts,color)=>{
+    const geo=new T.BufferGeometry().setFromPoints(pts.map(([x,z])=>new T.Vector3(x,finish+.023,z)));
+    const m=new T.LineLoop(geo,new T.LineBasicMaterial({color}));m.name='review-guide';g.add(m);
+   };
+   if(active==='site')guide(kit.bounds,0x1b679b);
+   if(active==='layout')for(const [x,z] of q.points)guide([[x-.64,z-.64],[x+.64,z-.64],[x+.64,z+.64],[x-.64,z+.64]],0x166797);
+   if(active==='assembly'){
+    const w=q.width/2;
+    guide([[-w,-2.4],[w,-2.4],[w,2.4],[-w,2.4]],0x137954);
+   }
+  }
+ }
+ let exportOnly=false;
  const schema='gamemaptool.flow/1', stamp=()=>new Date().toISOString();
  const sitePrefix=()=>[BASE,metaMap?.hash||'',state.x,state.z,state.yaw,''].join('|');
  const siteKey=()=>sitePrefix()+geoKeys.map(k=>state[k]).join('|');
  const materialKey=()=>matKeys.map(k=>state[k]).join('|');
- const effectKey=()=>postKeys.map(k=>state[k]).join('|');
- const blank=()=>({schema,site:siteKey(),material:materialKey(),effects:effectKey(),steps:{},feedback:''});
+ const effectKey=()=>postKeys.slice(0,6).map(k=>state[k]).join('|')+(state.packFx||state.focusDistance!==.5||state.scattering?'|'+[state.focusDistance,state.scattering,state.packFx].join('|'):'');
+ const blank=()=>({schema,...(edition?{kit:edition}:{}),site:siteKey(),material:materialKey(),effects:effectKey(),steps:{},feedback:''});
  let record=blank(),active='',notice='',layer=null,paintKey='',lastMap=null,bounds=null;
  const entry=id=>record.steps[id]||{};
  const done=id=>!!entry(id).confirmedAt, variant=id=>entry(id).variant||0;
- const label=id=>variants[id][variant(id)];
+ const label=id=>kit&&id==='components'?pavingPlan().name:variants[id][variant(id)];
  const waiting=s=>s.needs.filter(k=>!done(k));
  const enabled=s=>!!metaMap&&!!groundMap&&!waiting(s).length;
  const changed=()=>document.dispatchEvent(new Event('gmt-flow-change'));
@@ -61,6 +189,11 @@
  }
  function sanitize(raw){
   const result=blank();
+  if(raw?.schema===schema&&(raw.kit||'')!==edition){
+   result.feedback=typeof raw.feedback==='string'?raw.feedback.slice(0,480):'';
+   if(Object.keys(raw.steps||{}).length)notice='景观资源版本已更新，请按实件重新确认。原验收反馈已保留。';
+   return result;
+  }
   if(raw?.schema===schema&&typeof raw.steps==='object'&&raw.steps){
    for(const k of ['site','material','effects'])result[k]=typeof raw[k]==='string'?raw[k]:'';
    result.feedback=typeof raw.feedback==='string'?raw.feedback.slice(0,480):'';
@@ -141,16 +274,19 @@
   const [tileW,tileD]=[[.8,.4],[.6,.6],[1.2,.6]][variant('paving')];
   const cols=Math.round(9.6/tileW),rows=Math.round(4.8/tileD);
   const width=[1.8,2.4,3][variant('assembly')];
-  const points=[
+  const points=kit?propPlan().items.map(o=>[o.at[0],o.at[2]]):[
     [[-3.4,-1.15],[3.4,-1.15],[-3.4,1.15],[3.4,1.15]],
     [[-2.8,-1.35],[3.5,-.7],[-3.5,.7],[2.8,1.35]],
     [[-3.8,-1.25],[-2.5,.1],[2.5,.1],[3.8,1.25]]
   ][variant('layout')];
-  const clearance=Math.min(...points.map(([u])=>Math.abs(u)-.68-width/2));
+  const clearance=kit?Math.min(...propPlan().items.map(o=>Math.min(Math.abs(o.bounds[0]),Math.abs(o.bounds[2]))-width/2))
+   :Math.min(...points.map(([u])=>Math.abs(u)-.68-width/2));
   return {w,d,x,z,angle,hit,clash,adjacent,tileW,tileD,cols,rows,points,width,clearance};
  }
  function blocker(q){
   if(!q)return '请先在前期分析中载入地图或白模。';
+  if(kitBusy)return '正在校验景观实件，请稍候。';
+  if(kitProblem)return kitProblem;
   if(q.hit)return '建筑与地图中 '+q.hit+' 个网格的包围盒相交。请调整位置再检查。';
   if(q.clash)return '当前铺地区与 '+q.clash+' 个网格的包围盒相交。可重选方向或调整建筑。';
   if(q.clearance<0)return '候选点位占用通行带，请调整位置。';
@@ -170,6 +306,7 @@
   const g=new T.Group();g.name='gmt-flow-layer';g.userData={scope:'local-design',protected:true,review:'candidate'};
   g.position.set(q.x,0,q.z);g.rotation.y=q.angle;
   layer=g;scene.add(g);
+  if(edition){if(kit)bodyLayer(g,q,show);return}
   // Merge small prisms by layer. Their measurements are indicative design
   // dimensions only. The imported map and its protected meshes stay intact.
   const source=new T.BoxGeometry(),cube=source.toNonIndexed(),p=cube.attributes.position;
@@ -242,10 +379,12 @@
   // Export may run from the building tab while its edits still await map
   // approval. Use the saved map placement and never persist this override.
   const old=record;
+  exportOnly=confirmedOnly;
   try{
+   if(confirmedOnly&&edition&&!kit&&(mounted||record)?.steps?.site?.confirmedAt)throw Error(kitProblem||'请等待景观资源校验完成');
    if(confirmedOnly&&mounted!==undefined)record=sanitize(mounted);
    syncLayer(confirmedOnly);
-  }finally{record=old}
+  }finally{record=old;exportOnly=false}
  }
  function syncLayer(confirmedOnly){
   if(!groundMap||!metaMap||!root){
@@ -258,7 +397,7 @@
   const matches=confirmedOnly?record.site.startsWith(sitePrefix()):record.site===siteKey();
   if(!matches||!done('site')&&preview!=='site'){release();return}
   const anchor=entry('site').anchor;
-  const key=preview+'|'+record.site+'|'+anchor+'|'+steps.map(s=>done(s.id)?variant(s.id):preview===s.id?'p'+variant(s.id):'-').join('');
+  const key=String(!!kit)+'|'+preview+'|'+record.site+'|'+anchor+'|'+steps.map(s=>done(s.id)?variant(s.id):preview===s.id?'p'+variant(s.id):'-').join('');
   if(key!==paintKey||groundMap!==lastMap){
    const q=survey();
    if(q&&anchor)[q.x,q.z]=anchor;
@@ -321,6 +460,28 @@
   }
  }
  function details(id,q){
+  if(edition&&!kit&&id!=='site')return '';
+  if(kit){
+   const pave=pavingPlan(),props=propPlan();
+   if(id==='paving'||id==='components'){
+    const parts=[...new Set(pave.tiles.map(t=>t[0]))];
+    return row('实铺范围','9.6 × 4.8 m')+row('铺装',label('paving'))+
+     row('拼接',pave.name)+row('模数',pave.module.join(' × ')+' mm')+row('纵横缝',pave.joints.join(' / ')+' mm')+
+     row('铺装净面积',pave.net.toFixed(2)+' m²')+row('完成面','基准面上 16 mm')+
+     parts.map(code=>row(code+' · '+kit.models[code].name,pave.tiles.filter(t=>t[0]===code).length+' 件')).join('')+
+     row('排砖校验',pave.proof.slice(0,12))+'<p>替换构件时保留原图。铺地模块已核对越界、重叠与窄切块。</p>';
+   }
+   if(id==='assets')return row('布点规则',label('layout'))+
+    props.items.map(({code},i)=>row('点 '+(i+1)+' · '+code,kit.models[code].name)).join('')+
+    row('装配记录',props.receipt.slice(0,12))+'<p>使用景观元素库的原始模型。重 roll 可更换实件组合，入库与正式验收另行处理。</p>';
+   if(id==='assembly')return row('拼接',pave.name)+row('实件组合',props.name)+
+    row('中央通行带',q.width.toFixed(1)+' m')+row('距通行带最小余量',q.clearance.toFixed(2)+' m')+
+    row('与地图障碍包围盒相交',q.clash+' 处')+row('装配复核',props.proof.slice(0,12))+
+    '<p>当前组合已通过 Blender 重开、接地与净空复核。请结合实际地图核对门口、高差和道路连通。</p>';
+   if(id==='lighting')return row('铺地',label('paving'))+row('实件组合',props.name)+
+    row('场地附加光',['暖色','冷色','中性'][variant(id)])+
+    '<p>保留构件的原始材质与贴图。附加光用于预览，不写入导出的模型。</p>';
+  }
   switch(id){
    case 'site':return (q?row('地图',metaMap.name)+row('要素',metaMap.count+' 项')+
     row('建筑投影包围盒',q.w.toFixed(2)+' × '+q.d.toFixed(2)+' m'):'')+
@@ -400,6 +561,7 @@
   const completed=steps.filter(s=>done(s.id)).length;
   panel.innerHTML='<div class="flowProgress"><b>流程设计</b><span>'+completed+' / '+steps.length+' 已确认</span></div>'+
    '<div class="flowMeter" aria-hidden="true"><div style="width:'+100*completed/steps.length+'%"></div></div>'+
+   '<small class="flowSource" role="status">'+esc(kitBusy?'正在校验景观实件…':kitProblem||(kit?'实件库已载入 · '+Object.keys(kit.models).length+' 个模型':'未配置实件库 · 仅几何示意'))+'</small>'+
    (!metaMap?'<p>先载入地图或白模，再确认场地。</p>':'')+
    (notice?'<p role="status">'+esc(notice)+'</p>':'')+
    '<div class="flowSteps">'+steps.map(s=>{
@@ -443,5 +605,18 @@
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&active&&!document.querySelector('dialog[open]')&&!e.isComposing){e.preventDefault();close()}
  });
- window.gmtFlow=Object.freeze({render,read,restore,invalidate,syncVisibility});
+ function recheckFrom(id){
+  if(!['site','lighting','composite'].includes(id))throw Error('复查步骤无效');
+  forget(id);active='';popup.hidden=true;reconcile();
+  notice='方案已调整，请从「'+byId(id).name+'」开始重新确认。';
+  refresh();changed();
+ }
+ const kitReady=edition?loadKit().catch(e=>{
+  kitProblem='景观实件不可用 · '+String(e?.message||'请重新载入').slice(0,100);
+  return false;
+ }).finally(()=>{
+  kitBusy=false;paintKey='';
+  if(ready)refresh();
+ }):Promise.resolve(true);
+ window.gmtFlow=Object.freeze({render,read,restore,invalidate,syncVisibility,recheckFrom,ready:kitReady});
 })();

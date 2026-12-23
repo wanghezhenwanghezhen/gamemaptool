@@ -70,7 +70,14 @@ try{
   await hub.locator('#apply').click();
   await hub.locator('#status').filter({hasText:'已试用'}).waitFor();
  }
- await click('#studioDialog button');
+ await hub.locator('#usePlan').click();
+ await page.locator('#studioDialog').waitFor({state:'hidden'});
+ await page.locator('#planState').filter({hasText:'未保存'}).waitFor();
+ await click('#undo');
+ await click('#planMenu');
+ assert.equal(await page.locator('#exportPlan').count(),1);
+ assert.equal(await page.locator('#importPlan').count(),1);
+ await click('#close');
  for(const selector of ['#home','#grid']){
   await page.locator(selector).click({button:'right'});
   await page.fill('#pinQuickNote','查看 '+selector);

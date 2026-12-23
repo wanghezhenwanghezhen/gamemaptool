@@ -247,6 +247,12 @@ function updateTitle(){
 }
 function setReady(ready){
  sourceReady=ready;
+ $('usePlan').hidden=!ticket||currentSource==='@upload';
+ $('usePlan').disabled=!ready;
+ if(ticket){
+  $('usePlan').title=ticket.name+' · '+(currentStage==='post'?'应用到方案画面':ticket.id!=='active'?'请先在加工场景选择当前制作的建筑':'仅当前可编辑主墙')+'，可撤销';
+  $('usePlan').textContent=currentStage==='post'?'应用到当前方案':'应用到方案主墙';
+ }
  $('apply').disabled=$('keep').disabled=$('export').disabled=!ready;
 }
 async function modelFile(src){
@@ -269,11 +275,17 @@ async function launch(){
  const src=sources.find(o=>o.key===chooser.value);
  check(src,'请选择要测试的对象。');
  const seq=++version,stage=currentStage,isSimple=scope==='global';
- frame=null;currentSource=src.key;
+ frame=null;currentSource=src.key;ticket=null;tried=null;initial=null;
  $('mount').replaceChildren();
  setReady(false);note('正在载入预览…');
  let file;
- try{file=await modelFile(src)}catch(e){if(seq===version)note(e.message,true);return}
+ try{
+  file=await modelFile(src);
+  if(seq!==version)return;
+  if(src.host&&file&&host.gmtOpenTicket){
+   const t=await host.gmtOpenTicket(src.id,file);if(seq!==version)return;ticket=t;
+  }
+ }catch(e){if(seq===version)note(e.message,true);return}
  if(seq!==version)return;
  if(file&&!isSimple&&!/\.glb$/i.test(file.name)){
   note('本项需要 GLB，请选择地图、建筑或本机 GLB。',true);return;
@@ -305,7 +317,8 @@ async function launch(){
     return;
    }
    if(stages.includes(data.stage)&&data.stage!==currentStage){currentStage=data.stage;pick=null;updateTitle()}
-   setReady(true);
+   if(isSimple&&data.stage==='shader')wallChoice(w);
+   initial=structuredClone(data);setReady(true);
    note(pick?'已载入。点“试用”查看变化。':'调节后可以存为新包。');
   };
   const field=d.getElementById(isSimple?'file':'modelFile');
@@ -328,7 +341,7 @@ async function launch(){
     if(initialLoad&&event.detail?.name===file.name){initialLoad=false;return}
     initialLoad=false;
     if(event.detail){
-     userFile=event.detail;refresh();currentSource=chooser.value='@upload';
+     ticket=null;userFile=event.detail;refresh();currentSource=chooser.value='@upload';
     }
     setReady(true);note('已读入所选文件。');
    });
@@ -341,7 +354,7 @@ async function openTool(stage,entry){
  const kind=entry?.scope||(stage==='post'?'building':'global');
  const changed=refresh();
  const reuse=!changed&&frame&&sourceReady&&scope===kind&&currentStage===stage&&chooser.value===currentSource;
- scope=kind;pick=entry;currentStage=stage;
+ scope=kind;pick=entry;tried=null;currentStage=stage;
  selectTab(true);updateTitle();
  if(!reuse)await launch();else note(entry?'点“试用”查看变化。':'调节后可以存为新包。');
 }
@@ -404,7 +417,7 @@ async function tryStage(item,st){
  await target.onchange({target});
  check(notice.textContent.includes('已读入'),notice.textContent||'编辑器未能确认导入。');
 }
-$('apply').onclick=safe(async()=>{
+async function applyPicked(){
  $('apply').disabled=true;
  try{
   const s=state(),raw=pick?.custom?packet(pick):null;
@@ -422,9 +435,54 @@ $('apply').onclick=safe(async()=>{
    }
    s.win.mapStylePack.apply(s.stage,patch);
   }else await tryStage(item,s);
-  if(frame?.contentWindow===s.win)note('已试用「'+item.name+'」。可继续调节，或另存为新包。');
+  check(frame?.contentWindow===s.win,'加工场景已更换');tried=pick;note('已试用「'+item.name+'」。可继续调节，或另存为新包。');
  }finally{$('apply').disabled=!sourceReady;}
+}
+$('apply').onclick=safe(applyPicked);
+// This action updates the open draft only, never an authorization or source asset.
+let ticket=null,tried=null,initial=null;
+function wallChoice(win){
+ const el=win.document.querySelector('#slot');
+ const match=el&&ticket&&currentSource==='active'&&[...el.options].filter(o=>o.text.endsWith(' · '+ticket.wall));
+ if(match?.length===1&&el.value!==match[0].value){
+  el.value=match[0].value;el.dispatchEvent(new win.Event('change',{bubbles:true}));
+ }
+}
+function componentDelta(current){
+ if(current.stage==='post'||scope==='global')return {};
+ const now=current.data.changes,delta={};
+ check(!now.semanticGeometry?.length&&!now.semanticMaterials?.length,'语义编辑必须先核对原始部件和工单权限。');
+ const before=initial?.changes?.entities||{};
+ for(const [id,v] of Object.entries(now.entities||{})){
+  const a=before[id]||{};
+  if(current.stage==='shader')check(v.style===a.style&&JSON.stringify(v.palette)===JSON.stringify(a.palette),'带调色板的整栋方案请另存为专用包。');
+  for(const [k,n] of Object.entries(v.values||v))if((a.values||a)[k]!==n){
+   check(delta[k]===undefined||delta[k]===n,'多个对象具有不同调整，不能合写到主墙。');delta[k]=n;
+  }
+ }
+ if(tried===pick&&pick){
+  const standard=packet(pick);
+  if(standard.schema==='gmt.parameters/1')return {...standard.values,...delta};
+ }
+ check(Object.keys(delta).length,'尚无可写入的部件变更。');return delta;
+}
+$('usePlan').onclick=safe(async()=>{
+ const el=$('usePlan');el.disabled=true;
+ try{
+  check(ticket&&sourceReady&&currentSource!=='@upload','当前预览没有关联项目，请从工作台选择加工场景。');
+  if(currentStage!=='post'){
+   check(currentSource==='active','请先在加工场景选择当前制作的建筑。白模与地图不开放部件写入。');
+   if(currentStage==='geometry')check(ticket.geometry,'此建筑几何受保护。可试用，不能写入方案。');
+  }
+  if(pick&&tried!==pick)await applyPicked();
+  const s=state(),sel=s.win.document.querySelector('#slot'),material=sel?.selectedOptions[0]?.text.split(' · ').at(-1);
+  check(currentSource===chooser.value&&s.stage===currentStage,'预览已变化，请重新载入');
+  await host.gmtUsePack({token:ticket.key,stage:s.stage,recipe:s.data,slot:s.slot,material,
+   delta:componentDelta(s),name:pick?.name||'调试参数',useSky:pick?.custom&&packet(pick).environment===true});
+  note('已应用到当前方案，保存后留存');
+ }finally{el.disabled=!sourceReady}
 });
+
 function result(){
  const s=state();
  if(scope==='global'){

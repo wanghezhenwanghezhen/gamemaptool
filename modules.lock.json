@@ -4,9 +4,9 @@
     "intake": {
       "path": "packages/map-data-import",
       "files": {
-        "CODEX.md": "fcb428156bec2b1da105efd82fdc60d2aebd99b6b1068c912749e10b615abdef",
+        "CODEX.md": "b6ea77874449d9b0a74d2d4d7a4dd9c92bac97cb2806f7b0ea7bd892bd22b8e9",
         "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-        "README.md": "62d227e504a26a187f517ee72a730a3e660d0457722fd616ac38f8e2ce78476f",
+        "README.md": "87f150dd59fea9a34280c7e7de8a4591cea3f5aaa88ffc4560ccd1bc35e55cb6",
         "THIRD-PARTY-NOTICES.md": "e3f2d0c494c4016faa22c8ee1c7e87ab14ef6233de6e5a84e7b6d928c4778881",
         "bin/map-data-import.js": "8284cbc277d399cf0102ce671e282d0cffe6eea0deff234b87d6ce2527274039",
         "bin/mcp.js": "80ae1e8864cf45a3b240e2a3e284a2116cb214aabc5f96f87703983775a44090",
@@ -14,7 +14,7 @@
         "examples/block.osm": "cc21fc0e32a14241b2bde47302347643f4382be10e430c78d868dc3d91a5fd98",
         "examples/calibration.json": "5f19b8f0113798314d97711f89d5c723f04543c1cd5745b1ee55ff5b5134e096",
         "examples/plan.png": "a652b873dd79757f99f04b6da9d2dfe6ff246760897ba41b0bb2dabe60325d80",
-        "package.json": "3c382cd2ea1f78c6621db173e7475a0b970ebab3fb285029324a357307716532",
+        "package.json": "1f9d6f1279021a3669da31e07ab45f332a612f225111e10e91bd1f7ef5f01f8f",
         "scripts/city_design.py": "8e15e97142a679bca230b20cbaf45550558ac8b274864cdaed83c1e210696d3b",
         "scripts/import_shop_catalog.py": "8838fee9bdeb8b4d0cbfcfbb024e1e31e9873ae76c26bfa7d5ba23308aeda05e",
         "scripts/map_data_import.py": "c53208f57f1e7758b06e87ecb6af844d78c0b60aad2c9151d14c26f0ca26641d",
@@ -72,16 +72,16 @@
     "white": {
       "path": "packages/map-white-model",
       "files": {
-        "CODEX.md": "91563ebb619ab94a155d601cff6b36a3b98ea7b671ab37e91c4d3eef57b7bb16",
+        "CODEX.md": "f590b7f8f15b58493fc75f6cac3ff75908b778bdb4f9322980d1130cfe1b9907",
         "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-        "README.md": "8eb238fa324e2dd8e13551e98cbf4051a5662b83b728e2e1b07e3f29a649753c",
+        "README.md": "11d4323298993749284928abcc5e68f050cdea448a645997d61c7bdc77811da3",
         "THIRD-PARTY-NOTICES.md": "39ffa89d19acbe572fa441968e454ad19e17c3d197f20b0f26379f5a1de698b9",
         "bin/map-white-model.js": "37f5e9a9d4793028a21af9cd191e86ea8d3f4375fe61f98de2f1e1df2a750303",
         "bin/mcp.js": "b11139dab47706c16a754c39d22c7b9481ce8f0685288318e8ab9a16297f6474",
         "bin/work-order-model.mjs": "d91b415666b353d9a3b1aa0eeed7f82e263190e7898b4aaaf1c4ae5cde46ea13",
         "examples/source.json": "112854820f5b43930405cb098dfe3707276502240903d5bfc85bc45c34d851a2",
         "licenses/resvg-js-LICENSE": "4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1",
-        "package.json": "c3b63597340a6df7efdc85fc8a904b8f7d176c4df7286c94b4c23993093cf159",
+        "package.json": "9c9ebf1179dfe576993fd202042708bab8a08b3ddd05689e30235b649e95c975",
         "scripts/geometry-presets.json": "517f8cfe40d5aeb926ec458330bb1a84abb7192a19d4e4a5d15584697f1be6dc",
         "scripts/gray-master.py": "6f5864895a5bf838daeb81e3b82923e6a41b163b4d904e375acc4b5650d740e2",
         "scripts/gray-style.py": "25c5e8167512d00dc35b537c18008dc7687b5841fe1a39360787c3037ae14917",
@@ -136,7 +136,7 @@
     "workflow": {
       "path": "packages/map-production-workflow",
       "files": {
-        "CODEX.md": "12b2818a5e13b72d16b9f3ddde6294590da7d9dbf69d36c3bb9dc6f101d74a3c",
+        "CODEX.md": "69d5eb94d6ae02193ec4ed08469161596ed233f60de84c01efa05f5c2f742554",
         "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
         "README.md": "eda65404cb66958df5e198e23334e137969b4b84e436d35b621d4ae112bcbdb0",
         "SKILL.md": "4fb16073c0f19561d5e2789ef34e3c5731c7f161fe2ed3151184d027e6d3eeee",

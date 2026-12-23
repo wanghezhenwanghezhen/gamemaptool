@@ -14,10 +14,11 @@
     <button id="packages" aria-pressed="true" aria-controls="library">参数包</button>
     <button id="preview" aria-pressed="false" aria-controls="bench">预览</button>
   </div>
-  <span id="local">仅保存到当前浏览器</span>
+  <span id="local">自建参数包保存在此浏览器</span>
   <div id="editorBar" hidden>
     <span id="title"></span>
-    <button id="apply" class="blue">试用</button>
+    <button id="apply">试用</button>
+    <button id="usePlan" class="blue" hidden>应用到当前方案</button>
     <button id="keep">存为新包</button>
     <button id="export">导出 JSON</button>
   </div>
@@ -34,7 +35,7 @@
   <details><summary>上传与使用范围</summary>
     <p>通用参数可用在整张地图或单栋建筑。点“复制”可另起名称。内置包改名只改本机显示，不会改变参数。</p>
     <p>仅上传本机 JSON，单包上限 2 MiB。已绑定来源、部件或多个材质槽的旧配方仍核对原文件和权限，改名不解除绑定。支持 map-style/1、env-art.stage/1、env-art.post v1 与 gmt.parameters/1。</p>
-    <p>调试只更新浏览器草稿，不回写工程或工单。按来源保存的旧配方可在预览中继续调节和导出。</p>
+    <p>试用只改预览。从工作台打开后可将兼容参数应用到当前方案，保存后留存。按来源保存的旧配方可在预览中继续调节和导出。</p>
   </details>
 </main>
 <section id="bench" hidden>

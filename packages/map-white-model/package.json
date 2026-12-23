@@ -37,5 +37,5 @@
   "dependencies": {
     "@resvg/resvg-js": "2.6.2"
   },
-  "homepage": "https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.7.0/packages/map-white-model"
+  "homepage": "https://github.com/wanghezhenwanghezhen/gamemaptool/tree/v0.8.0/packages/map-white-model"
 }

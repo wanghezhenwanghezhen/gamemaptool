@@ -49,3 +49,7 @@ article>p{min-height:38px}
 
 .items{max-height:clamp(174px,calc(100dvh - 373px),402px)}
 @media(max-width:710px){.items{max-height:233px}}
+
+#editorBar #usePlan{background:#1e649a;color:white;border-color:#195f96}
+#editorBar #usePlan:disabled{opacity:.48}
+@media(max-width:960px){#editorBar #title{display:none}#editorBar{flex-wrap:wrap}#editorBar button{padding-inline:9px}}
