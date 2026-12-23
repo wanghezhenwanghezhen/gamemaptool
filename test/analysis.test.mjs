@@ -29,6 +29,10 @@ test('analysis accepts only local snapshots, then rechecks the exact roster befo
   await post('intake',{kind:'sample'},403,'https://example.org');
   await post('intake',{kind:'sample',input:'other'},400);
   await post('white',{},400);
+  for(const estimates of [{},{'way/1':0},{'way/1':1001},{'way/1':'6'},{arbitrary:6}]){
+    await post('intake',{...packet('<osm/>','osm'),estimates},400);
+  }
+  await post('intake',{kind:'sample',estimates:{'way/1':6}},400);
   const text=await readFile(example,'utf8');
   const city=JSON.parse(text);city.layout.game={policy:'city'};
   await post('intake',packet(JSON.stringify(city)),400);
@@ -46,6 +50,7 @@ test('analysis accepts only local snapshots, then rechecks the exact roster befo
     const glb=Buffer.from(model,'base64');
     assert.equal(glb.toString('ascii',0,4),'glTF');
     assert.equal(sha(glb),recipe.modelSHA);
+    assert.deepEqual(recipe.buildingMeshes.slice().sort(),r.entities.map(e=>e.id).sort());
     assert.equal(recipe.steps[0].result.evidence.intake,body.approved);
     assert.equal(recipe.steps[1].result.evidence.model,recipe.modelSHA);
     assert.deepEqual(recipe.entities,r.entities);
@@ -64,6 +69,17 @@ test('analysis accepts only local snapshots, then rechecks the exact roster befo
     assert.equal(r.fileHash,sha(osm));
     assert.equal(r.importer.floorHeight,3);
     await approve(r);
-    t.diagnostic('OSM file, review and GLB export passed');
+    const unknown=packet(osm.replace('<tag k="height" v="8"/>',''),'osm');
+    const first=await post('intake',unknown);
+    assert.deepEqual(first.heightGaps,['way/101']);
+    await post('white',{ticket:first.ticket,inputId:first.inputId,approved:first.fingerprint},400);
+    await post('intake',{...unknown,estimates:{'way/102':6}},400);
+    const estimated=await post('intake',{...unknown,estimates:{'way/101':6}});
+    assert.equal(first.fileHash,estimated.fileHash);
+    assert.notEqual(first.fingerprint,estimated.fingerprint);
+    assert.equal(estimated.entities.find(e=>e.id==='way/101').heightSource,'design.placeholder');
+    assert.equal(estimated.entities.find(e=>e.id==='way/102').height,9);
+    await approve(estimated);
+    t.diagnostic('OSM height proposals preserve known levels, require review and generate meshes');
   }else t.diagnostic('OSM import requires MAP_IMPORT_PYTHON and was not run.');
 });

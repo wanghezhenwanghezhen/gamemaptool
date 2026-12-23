@@ -14,7 +14,7 @@ async function modelStore(key,bytes){
 async function loadWhite(bytes,recipe){
  const hash=await hex(bytes);
  must(hash===recipe.modelSHA&&recipe.approved===recipe.fingerprint&&recipe.steps[1].result.evidence.model===hash,'白模交接版本不同');
- const info={modelSHA:hash,source:recipe.fileHash,revision:recipe.inputId,roster:recipe.approved,count:recipe.entities.length,rosterNames:recipe.entities.map(e=>[e.id,e.name])};
+ const info={modelSHA:hash,source:recipe.fileHash,revision:recipe.inputId,roster:recipe.approved,count:recipe.entities.length,...(recipe.heightGaps?{buildings:recipe.buildingMeshes,trial:recipe.importer?.draftHeights||null}:{}),rosterNames:recipe.entities.map(e=>[e.id,e.name])};
  await modelStore(hash,bytes);
  await readMap({name:String(recipe.mapId).slice(0,100)+' · 白模',kind:'white',raw:JSON.stringify(info)},hash);
  resetPlacement();
@@ -39,6 +39,10 @@ async function restoreWhite(o,expected){
    m.userData.gmtBuilding=id;m.userData.gmtName=namesById.get(id)||id;
   }
  });
+ const seen=new Set();
+ obj.traverse(m=>{if(m.isMesh&&m.userData.gmtBuilding)seen.add(m.userData.gmtBuilding)});
+ if(info.buildings)must(info.buildings.every(id=>seen.has(id)),'已载入白模与建筑网格名单不一致');
+ if(!seen.size&&info.count>0)notify('地图只含场地。旧白模如缺失建筑，请重新导入并核对高度。',true);
  const box=new T.Box3().setFromObject(obj),c=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),span=Math.max(size.x,size.z);
  must(Number.isFinite(span)&&span>0&&span<50000,'白模范围无效');
  obj.position.set(-c.x,-box.min.y,-c.z);

@@ -45,8 +45,12 @@ function checkSource(source){
 }
 
 async function snapshot(body,folder,retired,denyName){
+  const estimates=body?.estimates;
+  if(estimates!==undefined)check(body.kind==='osm'&&estimates&&typeof estimates==='object'&&!Array.isArray(estimates)&&
+    Object.keys(estimates).length>0&&Object.keys(estimates).length<=64&&Object.entries(estimates).every(([id,value])=>
+    /^(way|relation)\/-?\d{1,20}$/.test(id)&&Number.isFinite(value)&&value>=.1&&value<=1000),'请填写每栋缺高建筑的试算值（0.1 至 1000 米）');
   check(exact(body,['kind'])&&body.kind==='sample'||
-    exact(body,['kind','text','sha256'])&&['source','osm'].includes(body.kind)&&typeof body.text==='string',
+    exact(body,estimates===undefined?['kind','text','sha256']:['kind','text','sha256','estimates'])&&['source','osm'].includes(body.kind)&&typeof body.text==='string',
     '请选择公开样例、source.json 或 OSM XML 单文件');
   const kind=body.kind;
   const input=kind==='sample'?await readFile(example):Buffer.from(body.text,'utf8');
@@ -61,7 +65,7 @@ async function snapshot(body,folder,retired,denyName){
       '仅支持 UTF-8 OSM XML，不允许实体声明');
     const raw=join(folder,'input.osm'),out=join(folder,'snapshot.json');
     await writeFile(raw,input,{flag:'wx'});
-    importer={format:'osm',mapId:'osm-'+fileHash.slice(0,16),floorHeight:3};
+    importer={format:'osm',mapId:'osm-'+fileHash.slice(0,16),floorHeight:3,...(estimates?{draftHeights:estimates}:{})};
     try{await sourceFromMap({...importer,input:raw,out});}
     catch{throw new Rejected('OSM 导入失败。请核对建筑轮廓、节点完整性和本机 MAP_IMPORT_PYTHON 环境。');}
     source=await readFile(out);
@@ -70,7 +74,12 @@ async function snapshot(body,folder,retired,denyName){
   const doc=checkSource(source);
   check(!(denyName&&new RegExp(denyName,'i').test(doc.mapId+' '+doc.title))&&
     !retired.includes(doc.source.sha256)&&!retired.includes(sha(source)),'该地图已停用');
-  return {source,kind,fileHash,importer,attribution:doc.source.attribution??'',mapId:doc.mapId};
+  const buildings=doc.parcels.filter(p=>p.planningAction==='building'&&!p.host);
+  const heightGaps=kind==='osm'?buildings.filter(p=>p.height==null&&p.heightSource==='unknown').map(p=>p.id):[];
+  if(estimates)check(!heightGaps.length,'还有建筑未指定试算高度，请核对完整名单。');
+  const heights=kind==='osm'?Object.fromEntries(buildings.map(p=>[p.id,{height:p.height,heightSource:p.heightSource}])):{};
+  const required=buildings.map(p=>p.id);
+  return {source,kind,fileHash,importer,heightGaps,heights,required,attribution:doc.source.attribution??'',mapId:doc.mapId};
 }
 
 async function runMap(folder,job,approved){
@@ -83,16 +92,28 @@ async function runMap(folder,job,approved){
   const fingerprint=sha(roster),payload=JSON.parse(roster);
   check(fingerprint===intake.result.evidence.intake&&inputId===payload.inputSha256&&
     payload.entities.length===intake.result.entities&&payload.entities.length>0,'名单与地图不匹配');
-  const entities=payload.entities.map(e=>({id:e.id,name:e.name,category:e.route?.category??'待分类'}));
+  const entities=payload.entities.map(e=>({id:e.id,name:e.name,category:e.route?.category??'待分类',...job.heights[e.id]}));
   const summary={kind:job.kind,mapId:job.mapId,fileHash:job.fileHash,importer:job.importer,
-    attribution:job.attribution,inputId,fingerprint,entities,revision:intake.result.sourceRevision};
+    attribution:job.attribution,inputId,fingerprint,entities,heightGaps:job.heightGaps,revision:intake.result.sourceRevision};
   if(!approved)return summary;
   check(approved===fingerprint&&inputId===job.inputId,'名单变化，请重新核对');
+  check(!job.heightGaps.length,'有缺高建筑。请补充数据或先核对试算名单。');
   map.approveRoster(approved);
   const white=await map.dispatch({stage:'white',inputId});
   const glb=await map.glb();
   check(glb.length<=32*1024*1024&&sha(glb)===white.result.evidence.model,'白模过大或指纹不一致');
-  const recipe={schema:'gamemaptool.analysis/1',status:'candidate',...summary,
+  const b=Buffer.from(glb);
+  const doc=JSON.parse(decode(b.subarray(20,20+b.readUInt32LE(12))));
+  const present=new Set();
+  for(const node of doc.nodes||[]){
+    for(const part of doc.meshes?.[node.mesh]?.primitives||[]){
+      const {parcelId,role}=part.extras||{};
+      if(parcelId&&!['ground','site','road','water'].includes(role)&&doc.accessors[part.attributes.POSITION]?.count>=3)present.add(parcelId);
+    }
+  }
+  const missing=job.required.filter(id=>!present.has(id));
+  check(!missing.length,'白模缺少建筑网格，请核对轮廓或高度 · '+missing.slice(0,4).join('、'));
+  const recipe={schema:'gamemaptool.analysis/1',buildingMeshes:[...present],status:'candidate',...summary,
     approved,steps:[intake,white],modelSHA:sha(glb)};
   return {recipe,model:glb.toString('base64')};
 }

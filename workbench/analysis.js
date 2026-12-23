@@ -22,7 +22,23 @@ async function requestAnalysis(stage,body){
  return result;
 }
 
-async function runAnalysis(file,approval){
+// A proposal never changes the source XML. A fresh intake binds the dimensions to a new fingerprint.
+function heightInputs(r){
+ const gaps=r.heightGaps||[];
+ if(!gaps.length)return '';
+ const names=new Map(r.entities.map(e=>[e.id,e.name]));
+ return '<h3>待核高度 · '+gaps.length+' 栋</h3>'+hint('原始数据缺高度和楼层。下列 6 米是两层试算值，可逐栋修改。只写入候选白模，保留来源缺口。')+
+ '<div class="box" style="max-height:210px;overflow:auto">'+gaps.map((id,i)=>
+  '<label style="display:flex;gap:6px;align-items:center;margin:6px 0"><span style="flex:1;overflow-wrap:anywhere">'+esc(names.get(id)||id)+'</span>'+
+  '<input data-height-index="'+i+'" style="width:75px" type="number" required min="0.1" max="1000" step="any" value="6">米</label>').join('')+'</div>'+
+ btn('estimateHeight','按试算高度重建名单','primary wide')+hint('已有可靠数据时，可直接更换修正后的 OSM。未确认试算前不生成缺栋白模。');
+}
+function heightLabel(e){
+ const src={'design.placeholder':'推定 · 待核','osm.height':'OSM 高度','inferred.levels':'楼层估算','unknown':'缺高度'}[e.heightSource];
+ return !src?'':'<br>'+esc(src)+(Number.isFinite(e.height)?' '+esc(String(e.height))+' 米':'');
+}
+
+async function runAnalysis(file,approval,estimates){
  const state=analysisDraft;
  if(state.busy||approval&&approval!==state.review)return;
  state.busy=approval?'正在生成白模…':'正在读取地图和名单…';
@@ -48,7 +64,9 @@ async function runAnalysis(file,approval){
          throw Error('该地图已停用');
        payload={kind:/\.json$/i.test(file.name)?'source':'osm',text,sha256};
      }
+     if(estimates)payload.estimates=estimates;
      const r=await requestAnalysis('intake',payload);
+     state.file=r.heightGaps?.length?file:null;
      if(payload.sha256&&payload.sha256!==r.fileHash)throw Error('返回的输入指纹不符');
      state.review=r;notify('请核对建筑名单');
    }
@@ -56,7 +74,7 @@ async function runAnalysis(file,approval){
    state.review=null;state.message=e.message||'请重新导入地图';error(e);
  }finally{
    state.busy='';renderAnalysis();
-   const focus=$('analysisLoad')||$('analysisCheck')||$('analysisFile');
+   const focus=$('analysisLoad')||$('estimateHeight')||$('analysisCheck')||$('analysisFile');
    focus?.focus();
  }
 }
@@ -77,7 +95,7 @@ function renderAnalysis(){
    html+=row('输入',({sample:'默认样例',osm:'OSM XML',source:'source.json'})[r.kind])+
      row('地图',r.mapId)+row('建筑名单',r.entities.length+' 项')+
      '<div class="box" style="max-height:185px;overflow:auto;overflow-wrap:anywhere" tabindex="0" aria-label="建筑名单">'+
-     r.entities.map(e=>'<div><strong>'+esc(e.name)+'</strong>'+esc(e.id)+' · '+esc(e.category)+'</div>').join('<hr>')+'</div>'+
+     r.entities.map(e=>'<div><strong>'+esc(e.name)+'</strong>'+esc(e.id)+' · '+esc(e.category)+heightLabel(e)+'</div>').join('<hr>')+'</div>'+
      '<details style="overflow-wrap:anywhere"><summary>名单指纹 · '+esc(r.fingerprint.slice(0,12))+'</summary>'+
      row('名单 SHA-256',r.fingerprint)+row('输入 SHA-256',r.fileHash)+'</details>';
    if(r.attribution)html+=hint(esc(r.attribution));
@@ -86,6 +104,8 @@ function renderAnalysis(){
        btn('analysisLoad','载入地图编辑','primary wide')+
        btn('analysisModel','下载白模 GLB')+btn('analysisRecipe','下载配方 JSON')+
        hint('白模仅供审核。地图分析与当前单体的编辑记录独立。');
+   }else if(r.heightGaps?.length){
+     html+=heightInputs(r);
    }else{
      html+=hint('名单保留 15 分钟。若信息有误，请更换源文件。')+
        '<label><input type="checkbox" id="analysisCheck"> 我已核对本次建筑名单</label>'+
@@ -96,6 +116,17 @@ function renderAnalysis(){
  $('analysisFile').onclick=()=>$('analysisInput').click();
  $('analysisInput').onchange=e=>{const file=e.target.files[0];if(file)runAnalysis(file)};
  $('analysisSample').onclick=()=>runAnalysis(null);
+ if(r?.heightGaps?.length&&!output){
+   $('estimateHeight').onclick=()=>{
+    const values={};
+    for(const field of el.querySelectorAll('[data-height-index]')){
+     if(!field.reportValidity())return;
+     values[r.heightGaps[Number(field.dataset.heightIndex)]]=field.valueAsNumber;
+    }
+    runAnalysis(analysisDraft.file,null,values);
+   };
+   return;
+ }
  if(r&&!output){
    const check=$('analysisCheck'),approve=$('analysisApprove');
    approve.disabled=true;

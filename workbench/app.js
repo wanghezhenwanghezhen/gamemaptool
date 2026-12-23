@@ -52,7 +52,7 @@ const matKeys=['color','roughness','metalness'];
 let state={...init},past=[],future=[],version=0,saved=JSON.stringify(init),savedMap='',region='wall',sub=0,zone=3,view=0,compare=false,selected=wall,receipts=[],lastDoc=null,groundMap=null,metaMap=null,siteData=null,focusOnly=false,ready=false;
 function pick(keys,obj=state){return Object.fromEntries(keys.map(k=>[k,obj[k]]))}
 function safeRead(){const t=localStorage.getItem(KEY);if(t)return JSON.parse(t);
- for(const prior of [M.previousSHA,M.legacySHA].filter(Boolean)){
+ for(const prior of [M.previousSHA,M.legacySHA,M.olderSHA].filter(Boolean)){
  const legacy=localStorage.getItem(['gamemaptool','4',BASE,M.bookHash,prior].join('.'));
  if(!legacy)continue;
  const r=JSON.parse(legacy);

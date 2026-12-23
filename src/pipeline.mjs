@@ -6,10 +6,10 @@ import {execute} from './router.mjs';
 export {openCity} from './city.mjs';
 const load=rel=>import(pathToFileURL(join(runtime,rel)));
 export const example=join(runtime,'map-white-model/examples/source.json');
-export async function sourceFromMap({format,input,calibration,mapId,floorHeight,out}){
+export async function sourceFromMap({format,input,calibration,mapId,floorHeight,draftHeight,draftHeights,out}){
   await verify();
   const {sourceImport}=await load('map-data-import/src/source-import.js');
-  return sourceImport({format,input,calibration,mapId,floorHeight,out});
+  return sourceImport({format,input,calibration,mapId,floorHeight,draftHeight,draftHeights,out});
 }
 // Source and output paths belong to a trusted host. Never take a path from a prompt.
 export async function openMap({source=example,output=join(root,'runs'),...extra}={}){

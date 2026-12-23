@@ -172,6 +172,7 @@ def import_osm(args):
     outlines=[(k,g) for k,(g,t,v) in converted.items() if t.get('building') not in (None,'no')]
     shapes=[g for _,g in outlines]
     tree=STRtree(shapes)
+    proposals = dict(getattr(args,'draft_heights',{}) or {})
     records=[]
     for key,(poly,tags,version) in sorted(converted.items()):
         if tags.get('building')=='no' or (not tags.get('building') and tags.get('building:part')=='no'):
@@ -182,11 +183,15 @@ def import_osm(args):
         raw=unit_number(tags.get('height'),'m?')
         levels=unit_number(tags.get('building:levels'))
         height,origin=(raw,'osm.height') if raw else ((levels*args.floor_height,'inferred.levels') if levels and args.floor_height else (args.draft_height,'design.placeholder' if args.draft_height else 'unknown'))
+        if key in proposals:
+            require(height is None,'Cannot replace a known height or floor count')
+            height,origin=proposals.pop(key),'design.placeholder'
         name=tags.get('name:zh') or tags.get('name') or key
         p=make_row(key,name,poly,height,origin)
         p.update(sourceRef='https://www.openstreetmap.org/'+key,osmVersion=version,rawTags=tags,
                  use=tags.get('building:use') or tags.get('amenity') or tags.get('shop') or tags.get('tourism'))
         records.append(p)
+    require(not proposals,'Unused draft height ID')
     network=[]
     for uid,tags,nodes in raw_roads:
         line=[list(project(x,y)) for _,x,y in nodes]
@@ -292,6 +297,7 @@ def main():
     ap.add_argument('--input',type=Path,required=True);ap.add_argument('--out',type=Path,required=True)
     ap.add_argument('--map-id',required=True);ap.add_argument('--city');ap.add_argument('--source-url');ap.add_argument('--crs')
     ap.add_argument('--draft-height',type=float,help='Explicit provisional height in output units')
+    ap.add_argument('--draft-heights',type=json.loads,help='Per-building provisional metres for missing OSM heights')
     ap.add_argument('--floor-height',type=float,help='Metres per storey for estimating from OSM levels')
     ap.add_argument('--calibration',type=Path);ap.add_argument('--rules',type=Path)
     ap.add_argument('--infill-proposals',type=Path,help='Existing georeferenced ridge/wing/store design proposals')
@@ -301,6 +307,11 @@ def main():
     ap.add_argument('--road-preview', type=Path, help='Optional standalone road inspector HTML (OSM only)')
     ap.add_argument('--landscape',action='store_true',help='Include projected water and park polygons for city design')
     args=ap.parse_args()
+    if args.draft_heights is not None:
+        require(args.format=='osm' and args.draft_height is None and isinstance(args.draft_heights,dict)
+                and 1<=len(args.draft_heights)<=64 and all(re.fullmatch(r'(?:way|relation)/-?\d{1,20}',k)
+                and type(h) in (int,float) and .1<=h<=1000 for k,h in args.draft_heights.items()),
+                'Invalid OSM height proposals')
     require(not args.landscape or args.format=='osm','--landscape needs OSM')
     preview = args.road_preview
     if preview:
@@ -336,6 +347,7 @@ def main():
         p['needs'] = ([ 'identity' ] if p['name']==p['id'] else []) + ([] if p.get('use') else ['use'])
         if p['heightSource'] in ('design.placeholder','inferred.levels','unknown'):p['needs'].append('height')
     options=dict(floorHeight=args.floor_height,draftHeight=args.draft_height)
+    if args.draft_heights:options['draftHeights']=args.draft_heights
     if args.road_clearance is not None:
         options['roadClearanceM']=args.road_clearance
     project=dict(mapId=args.map_id,profileVersion='source-preview/1',title=args.city or args.map_id,

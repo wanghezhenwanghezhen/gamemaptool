@@ -40,7 +40,7 @@ export async function buildWorkbench({profile=pavilion(),extension='',settings={
   for(const f of await readdir(join(runtime,'map-production-workflow/references')))
     if(f.endsWith('.md'))docs['workflow/references/'+f]=await text(join(runtime,'map-production-workflow/references',f));
   const app=(await Promise.all(['app.js','actions.js','support.js','white.js','analysis.js','assist.js','pins.js','panels.js','flow.js','plans.js','scenes.js','pack-bridge.js','archive.js'].map(source))).join('\n');
-  const meta={retired:[],previousSHA:"bb3aa7ad8e8bff819b7171a9d66c54019c4b5b2720aa0a8946b139596590e9db",legacySHA:"75b72ca1b7a97931d448330c3075e19d3858733542b73694f9a3eb74887dfca2",...settings,book,docs,bookHash:sha(json(book)),postHash:sha(studio.get('/studio/post.js')),
+  const meta={retired:[],previousSHA:"ffd0431788e77e1a629ed69f4514ad99e2b2cc4f312c8d0ef5f954a7b017a759",olderSHA:"75b72ca1b7a97931d448330c3075e19d3858733542b73694f9a3eb74887dfca2",legacySHA:"bb3aa7ad8e8bff819b7171a9d66c54019c4b5b2720aa0a8946b139596590e9db",...settings,book,docs,bookHash:sha(json(book)),postHash:sha(studio.get('/studio/post.js')),
     sha:sha(json([revision,app,modules,docs,extension])),revision};
   const pieces={'/*STYLE*/':(await Promise.all(['main.css','pins.css','panels.css','flow.css','plans.css'].map(source))).join('\n'),__MODULES__:json({imports}),__META__:json(meta),
     __MODEL__:model.toString('base64'),'/*APP*/':app+'\n'+extension+'\nboot().catch(e=>{$("loading").textContent="无法加载 · "+e.message;console.error(e)});'};

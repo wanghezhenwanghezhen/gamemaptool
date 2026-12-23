@@ -1,26 +1,26 @@
 {
   "intake": {
-    "prompt": "https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.8.0/skills/intake/SKILL.md 导入当前已登记的规划快照，只生成名单候选，等待确认。",
+    "prompt": "https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.8.1/skills/intake/SKILL.md 导入当前已登记的规划快照，只生成名单候选，等待确认。",
     "params": {}
   },
   "white": {
-    "prompt": "https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.8.0/skills/white/SKILL.md 使用已确认的同版名单生成白模和四项报告。",
+    "prompt": "https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.8.1/skills/white/SKILL.md 使用已确认的同版名单生成白模和四项报告。",
     "params": {}
   },
   "geometry": {
-    "prompt": "https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.8.0/skills/geometry/SKILL.md 将当前选定刚性对象的高度系数设为 1.05，保留底部标高。",
+    "prompt": "https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.8.1/skills/geometry/SKILL.md 将当前选定刚性对象的高度系数设为 1.05，保留底部标高。",
     "params": {
       "height": 1.05
     }
   },
   "shading": {
-    "prompt": "https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.8.0/skills/shading/SKILL.md 仅把选中对象的基色试为 #B793D0，保留其他对象和原件。",
+    "prompt": "https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.8.1/skills/shading/SKILL.md 仅把选中对象的基色试为 #B793D0，保留其他对象和原件。",
     "params": {
       "color": "#B793D0"
     }
   },
   "post": {
-    "prompt": "https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.8.0/skills/post/SKILL.md 将当前相机曝光调为 +0.2 EV，画风选 cinema，景深 0.3。",
+    "prompt": "https://github.com/wanghezhenwanghezhen/gamemaptool/blob/v0.8.1/skills/post/SKILL.md 将当前相机曝光调为 +0.2 EV，画风选 cinema，景深 0.3。",
     "params": {
       "style": "cinema",
       "exposure": 0.2,
